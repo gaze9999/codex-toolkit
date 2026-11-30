@@ -150,6 +150,18 @@
     },
     {
       "category": "Productivity",
+      "name": "codex-reverse-media-search",
+      "policy": {
+        "authentication": "ON_USE",
+        "installation": "AVAILABLE"
+      },
+      "source": {
+        "path": "./marketplace/plugins/codex-reverse-media-search",
+        "source": "local"
+      }
+    },
+    {
+      "category": "Productivity",
       "name": "codex-game-development",
       "policy": {
         "authentication": "ON_USE",

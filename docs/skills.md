@@ -22,6 +22,7 @@
 | 開發工具 | [Maintainability Review](../skills/maintainability-review/SKILL.md) | 查核孤兒檔案, 未使用成員, 重複片段與函式複雜度, 交付有依據的候選 diff |
 | AI 與媒體 | [AI Application Engineering](../skills/ai-application-engineering/SKILL.md) | 實作或診斷 LLM, Agent, Tool Calling, RAG, Embedding 與 model runtime |
 | AI 與媒體 | [ComfyUI Workflow](../skills/comfyui-workflow/SKILL.md) | 維護可重現的 Stable Diffusion / ComfyUI graph, model 與硬體設定 |
+| AI 與媒體 | [Reverse Media Search](../skills/reverse-media-search/SKILL.md) | 從圖片或影片影格查找網路出處 |
 | AI 與媒體 | [Editorial Illustration](../skills/editorial-illustration/SKILL.md) | 依固定 editorial illustration 視覺方向處理使用者提供的圖片 |
 | Frontend 與遊戲 | [Angular Development](../skills/angular-development/SKILL.md) | 依實際 Angular 與 TypeScript runtime 分配 Component, Service, state 與資料轉換責任 |
 | Frontend 與遊戲 | [UI UX Design](../skills/ui-ux-design/SKILL.md) | 核對原始需求, 畫面與資料, 按需選 [設計來源](../skills/ui-ux-design/references/design-sources.md), [設計基礎與範本](../skills/ui-ux-design/references/design-foundations.md), [元件術語與規格](../skills/ui-ux-design/references/component-patterns.md), 條件式檢查 [即時表格](../skills/ui-ux-design/references/detail-review.md#streaming-tables-and-details) 的列身分, 排序, 焦點與無障礙 |

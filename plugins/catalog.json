@@ -242,6 +242,16 @@
       ]
     },
     {
+      "id": "reverse-media-search",
+      "batch": "5",
+      "status": "ready",
+      "skills": [
+        "reverse-media-search"
+      ],
+      "runtime_profiles": [],
+      "resources": []
+    },
+    {
       "id": "game-development",
       "batch": "5",
       "status": "ready",

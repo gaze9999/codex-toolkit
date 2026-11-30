@@ -20,6 +20,7 @@ Read the project's `AGENTS.md` first; when it names plugins, use those. Otherwis
 | Interaction design, internationalization, accessibility and browser verification | `codex-interface-quality` | `ui-ux-design`, `internationalization-engineering`, `accessibility-engineering`, `playwright-cli` | `playwright`, `edge-devtools`, `chrome-devtools` |
 | Data visualization, 2D motion and Three.js inside a web project | `codex-visual-development` | `data-visualization`, `visual-development` | `echarts`, `excalidraw`; standalone `visual-runtime` CLI/MCP |
 | Editorial illustration, Stable Diffusion and ComfyUI workflows | `codex-creative-imaging` | `editorial-illustration`, `comfyui-workflow` | none |
+| Reverse image search for pictures, animations and video clips | `codex-reverse-media-search` | `reverse-media-search` | Rust CLI, FFmpeg tools for video |
 | Unity projects and game economy balance | `codex-game-development` | `unity-development`, `game-balance-simulation` | none |
 | LLM, agent, tool-calling, RAG and embedding applications | `codex-ai-engineering` | `ai-application-engineering` | `openai-docs` |
 | AdGuard, uBlock, DNS and hosts filter rules | `codex-network-filters` | `network-filter-rules` | none |
