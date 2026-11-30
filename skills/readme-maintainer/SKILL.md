@@ -2,7 +2,7 @@
 name: readme-maintainer
 description: Create or substantially restructure a repository README from verified project evidence. Use for README-focused work, not routine documentation sync, license decisions or downloadable reports.
 metadata:
-  version: "0.4.20"
+  version: "0.4.21"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---

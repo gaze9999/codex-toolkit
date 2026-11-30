@@ -3,7 +3,7 @@ name: maintainability-review
 description: Review source maintainability using local code-health candidates for orphan files, unused exports or members, duplicate code, branch counts and long functions. Use for scoped cleanup reviews of comments, call chains and forwarding. Return evidence and a proposed diff without editing the project.
 metadata:
   short-description: Review unused code, duplicate regions, and complex functions
-  version: "0.2.0"
+  version: "0.2.2"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---

@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "18deda2bef9875c7624ac04a598d4e7bf87b26d96d57c73e478209610e8d1005",
+      "sha256": "92c995de0e61fc2b1e6dc5a90102753276e084ec25a960789b7acaa9ca36e400",
       "source": null
     },
     "LICENSE": {
@@ -9,15 +9,15 @@
       "source": "LICENSE"
     },
     "assets/codex-research.png": {
-      "sha256": "22b213e5ca8829e827e6ca94d68cbc0115b5e00e8f48267816bc2f7c526d8fdc",
+      "sha256": "68dea37bacf94099e1da52ad946cb3ca994e957592da1c8e20561bcf94c90268",
       "source": "assets/branding/plugins/codex-research.png"
     },
     "plugin.json": {
-      "sha256": "d1100253c710e4880b9d8d15720df645a5c111a3cb614eef7f39219f0d878486",
+      "sha256": "b1fbac8ebd6a8111c3fc2d97483f0d7dfcd46e281a57726c73d48f34368efa81",
       "source": "plugins/research/plugin.json"
     },
     "skills/research-learning-synthesis/SKILL.md": {
-      "sha256": "3a55a1c784cf4d5ffaeed3c55bb0f8a334465adf8bfe6367cf289e3de9f35f54",
+      "sha256": "2f855b421c35bc80ddd9993fbbb1e531fae75ea2ed8a4b45f890f27c018ea808",
       "source": "skills/research-learning-synthesis/SKILL.md"
     },
     "skills/research-learning-synthesis/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/research-learning-synthesis/agents/openai.yaml"
     },
     "skills/research-learning-synthesis/assets/icon-small.png": {
-      "sha256": "c47a669086ef65dab37cb277dea23b3def6b16f1eedf22fa010765a29ac05e0e",
+      "sha256": "6733394e62d01ec68c137a8263221e55a2d2881d7e553e6f739d7154a4561aa0",
       "source": "skills/research-learning-synthesis/assets/icon-small.png"
     },
     "skills/research-learning-synthesis/assets/icon-small.svg": {
-      "sha256": "6c280573c06f8a74165c91c4ead7d1a65d5a412bdc4dd5c47ad3fe3c723c4d96",
+      "sha256": "948666b5e74e9bb17b538219f6be60d8a3379b9fe3bdf9271a852b50c4a3481d",
       "source": "skills/research-learning-synthesis/assets/icon-small.svg"
     },
     "skills/research-learning-synthesis/assets/icon.png": {
-      "sha256": "22b213e5ca8829e827e6ca94d68cbc0115b5e00e8f48267816bc2f7c526d8fdc",
+      "sha256": "eb7ec72fd6ceea2f7e9695b84b16a67c958d4139c2b28a706a338fc449a43afc",
       "source": "skills/research-learning-synthesis/assets/icon.png"
     },
     "skills/research-learning-synthesis/assets/icon.svg": {
-      "sha256": "6c280573c06f8a74165c91c4ead7d1a65d5a412bdc4dd5c47ad3fe3c723c4d96",
+      "sha256": "948666b5e74e9bb17b538219f6be60d8a3379b9fe3bdf9271a852b50c4a3481d",
       "source": "skills/research-learning-synthesis/assets/icon.svg"
     },
     "skills/research-learning-synthesis/references/source-selection.md": {
@@ -58,6 +58,6 @@
     "context7"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.1.5"
+  "toolkit_version": "0.48.2",
+  "version": "0.1.6"
 }

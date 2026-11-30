@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "72625d8cd2ae946bac54595e84aa1880a0a5009e9a2fd5935c194cf84816be1e",
+      "sha256": "b3b100a0904b2671c9054a876429fdd7bbe483a27e10c2f0035126b16a985b6a",
       "source": null
     },
     "LICENSE": {
@@ -9,15 +9,15 @@
       "source": "LICENSE"
     },
     "assets/codex-visual-development.png": {
-      "sha256": "cb61bb676872bacc2fc83c3ad542aaa9f0d68e7378fc05b22c4eac47feafb7ec",
+      "sha256": "c089aae6061e9e93a18101ad31a7056d6ebd3f6c4bd8caa7584d0dc500e4ca95",
       "source": "assets/branding/plugins/codex-visual-development.png"
     },
     "plugin.json": {
-      "sha256": "600e9c6484cef2acbf3c6fd8e34af56c5bb45edbcf87017a0a0d105ec63eff9c",
+      "sha256": "797b2301ae80ec12a7b68c38573bbc8363a73e80b5e778d8b46fc5ac9c842695",
       "source": "plugins/visual-development/plugin.json"
     },
     "skills/data-visualization/SKILL.md": {
-      "sha256": "0e740b515a16203e530bb9c5bf03b6011e89232b68a123a05bfd83d15bcbc26c",
+      "sha256": "cae5b9c4f828433b365e55f020b4621f55e427b64bb249bf901554c417b8c42f",
       "source": "skills/data-visualization/SKILL.md"
     },
     "skills/data-visualization/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/data-visualization/agents/openai.yaml"
     },
     "skills/data-visualization/assets/icon-small.png": {
-      "sha256": "991c2c86b6a3b6b11f45bbf6615c285344d65f4f8b1e442af4e85fc13de2140f",
+      "sha256": "776fc4c5cf7ef6aa1ca08b7383f03e3b3fcedc89595c48b7b8422647d062da62",
       "source": "skills/data-visualization/assets/icon-small.png"
     },
     "skills/data-visualization/assets/icon-small.svg": {
-      "sha256": "7d694bceb8f4832e614ae211a45f31d7c7db22f81e1e7ab2528e2a2502649ff3",
+      "sha256": "7a6cc3af39abfc659b1035596378569c295dcac0d72fc962b259582bd39e0210",
       "source": "skills/data-visualization/assets/icon-small.svg"
     },
     "skills/data-visualization/assets/icon.png": {
-      "sha256": "cb61bb676872bacc2fc83c3ad542aaa9f0d68e7378fc05b22c4eac47feafb7ec",
+      "sha256": "e6ac3ab316eeeddd43848bf4cd9b1bbf8716546cf67dff2013f74784bf66619a",
       "source": "skills/data-visualization/assets/icon.png"
     },
     "skills/data-visualization/assets/icon.svg": {
-      "sha256": "7d694bceb8f4832e614ae211a45f31d7c7db22f81e1e7ab2528e2a2502649ff3",
+      "sha256": "7a6cc3af39abfc659b1035596378569c295dcac0d72fc962b259582bd39e0210",
       "source": "skills/data-visualization/assets/icon.svg"
     },
     "skills/data-visualization/references/chart-selection.md": {
@@ -49,7 +49,7 @@
       "source": "skills/data-visualization/references/delivery-and-verification.md"
     },
     "skills/visual-development/SKILL.md": {
-      "sha256": "f82df9676f1970f7e2fe88edc296af71345caa7e2c9afe30811d0460cf564767",
+      "sha256": "79b07e3e9a83573db21177f69e6a5fd4a5d605f78782f6fde8807c28a596edc3",
       "source": "skills/visual-development/SKILL.md"
     },
     "skills/visual-development/agents/openai.yaml": {
@@ -61,19 +61,19 @@
       "source": "skills/visual-development/assets/example.html"
     },
     "skills/visual-development/assets/icon-small.png": {
-      "sha256": "bacef8674718856bde1c53d5963b79d58879eccbee285727019e5bdeaa4d614b",
+      "sha256": "25644489bdd0445ad4a85c8a426163b9a8601bbbb2a55d5867da333b314fb768",
       "source": "skills/visual-development/assets/icon-small.png"
     },
     "skills/visual-development/assets/icon-small.svg": {
-      "sha256": "bbfac06bc5ebafb9b4da64ba260e88df815b37d82de2f712cf7e7b977dddd3b3",
+      "sha256": "44d2fdd5e68a6d718fc940536e120e9c68eed538c9e1c9a646dca2c051a6259a",
       "source": "skills/visual-development/assets/icon-small.svg"
     },
     "skills/visual-development/assets/icon.png": {
-      "sha256": "0e751d5901d3dd4e2a710500ab62a9d5c037e55b81a1ffc077ba86a9431e6d8b",
+      "sha256": "a8b686464d0802acc0e67d1424ef02b1234b4ca6da0f1b4ddb1b144dda9d30bd",
       "source": "skills/visual-development/assets/icon.png"
     },
     "skills/visual-development/assets/icon.svg": {
-      "sha256": "bbfac06bc5ebafb9b4da64ba260e88df815b37d82de2f712cf7e7b977dddd3b3",
+      "sha256": "44d2fdd5e68a6d718fc940536e120e9c68eed538c9e1c9a646dca2c051a6259a",
       "source": "skills/visual-development/assets/icon.svg"
     },
     "skills/visual-development/assets/three-scene.mjs": {
@@ -102,6 +102,6 @@
     "excalidraw"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.6.1"
+  "toolkit_version": "0.48.2",
+  "version": "0.6.2"
 }

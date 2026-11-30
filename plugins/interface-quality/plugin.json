@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-interface-quality",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "設計介面互動, 實作無障礙與多語支援, 並以瀏覽器驗證操作流程",
   "author": {
     "name": "gaze9999"
@@ -12,8 +12,8 @@
       "interface": {
         "displayName": "介面品質",
         "shortDescription": "設計介面互動, 實作無障礙與多語支援, 並以瀏覽器驗證操作流程",
-        "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/codex-interface-quality.png",
+        "composerIcon": "./assets/codex-interface-quality.png",
         "brandColor": "#EF8A3C",
         "websiteURL": "https://github.com/gaze9999/codex-toolkit"
       }

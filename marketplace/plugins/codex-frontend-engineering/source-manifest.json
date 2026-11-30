@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "63406c931c44deecb8332f0b56c70621c6db814edb7fd6f32ec5248707ea9e2a",
+      "sha256": "008656e3248b7a86404703380a0f9eae9dd7f9430c54944e38c633525f011481",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-frontend-engineering.png": {
-      "sha256": "1023fa9bf39b2f1f7b719b931f01893310ec03dd9fef02231909ed8d5eb0f380",
+      "sha256": "f105051647a589b4e16a676d69eedb06f83e06921a51b15406af13949dd872e0",
       "source": "assets/branding/plugins/codex-frontend-engineering.png"
     },
     "plugin.json": {
-      "sha256": "72eac658e72fc7ddc424cbb191a5e19339b9eb28873fb728063dccca2c6880ee",
+      "sha256": "7e3af3367bc8c5740da3577d65037209cf41191523c3627d37ee227909b25384",
       "source": "plugins/frontend-engineering/plugin.json"
     },
     "resources/references/angular-style.md": {
@@ -21,7 +21,7 @@
       "source": "plugins/frontend-engineering/resources/references/angular-style.md"
     },
     "skills/angular-development/SKILL.md": {
-      "sha256": "d53bce30a58ee2ae8b0b590fc4fe8ff644be74824cf8f00b140f29109b789f8c",
+      "sha256": "b41ba04eb3e6e7e8836f68169688c78818afc40c677890630e8cadc6cf3ec90a",
       "source": "skills/angular-development/SKILL.md"
     },
     "skills/angular-development/agents/openai.yaml": {
@@ -29,19 +29,19 @@
       "source": "skills/angular-development/agents/openai.yaml"
     },
     "skills/angular-development/assets/icon-small.png": {
-      "sha256": "183862818edb63c0d7b73d2605fcb0c49c6e609c8bf8957cedc794be5a96281e",
+      "sha256": "bf2ee6d654a89fdbfb2faee61616d8fb8678858ca49341fbeea85a71a304333d",
       "source": "skills/angular-development/assets/icon-small.png"
     },
     "skills/angular-development/assets/icon-small.svg": {
-      "sha256": "d7e21352d96996fc3342f14a843466d72231295e2014f1dcf1730e4b3658d081",
+      "sha256": "9e19d2f78fabb4be235862911898144482d4e432ce80f2c61a0618e9b074711a",
       "source": "skills/angular-development/assets/icon-small.svg"
     },
     "skills/angular-development/assets/icon.png": {
-      "sha256": "ced8b333df1f16a8668eec40f36d97ee25756e47aa3e46fe3481c7fcf1e2c749",
+      "sha256": "9ef9b1e1c365ee27f040925943263c4fd3b8386c0c08d8be88a26625c5f83b1e",
       "source": "skills/angular-development/assets/icon.png"
     },
     "skills/angular-development/assets/icon.svg": {
-      "sha256": "d7e21352d96996fc3342f14a843466d72231295e2014f1dcf1730e4b3658d081",
+      "sha256": "9e19d2f78fabb4be235862911898144482d4e432ce80f2c61a0618e9b074711a",
       "source": "skills/angular-development/assets/icon.svg"
     },
     "skills/angular-development/references/angular-style.md": {
@@ -85,7 +85,7 @@
       "source": "skills/angular-development/scripts/maintainability_ast.cjs"
     },
     "skills/angular-member-order/SKILL.md": {
-      "sha256": "56f859857e25f3f7987a98aede3666edeb52c4c75edb3ecaf51aa5ca73805ec8",
+      "sha256": "d0c017666ceca82124028c1d6cb04850a739eec08864235ca8106eecab2ac300",
       "source": "skills/angular-member-order/SKILL.md"
     },
     "skills/angular-member-order/agents/openai.yaml": {
@@ -93,19 +93,19 @@
       "source": "skills/angular-member-order/agents/openai.yaml"
     },
     "skills/angular-member-order/assets/icon-small.png": {
-      "sha256": "66c0ec9b3f6e6dfda74cfd3a32f600bd740415200413ce0f7c3f8cf39cbe18b5",
+      "sha256": "671a8fced6ccdffc13c2d27793ddf12d146cb4f5d0e8640facd74acef834c01e",
       "source": "skills/angular-member-order/assets/icon-small.png"
     },
     "skills/angular-member-order/assets/icon-small.svg": {
-      "sha256": "c7a8474e8845a4016eb7f5a94fda0956e5fd4b585913d0b9cbf1d755cc4a009f",
+      "sha256": "f2d12373db496391be3921d3560de331cc104e8ec8b8ff4abeee01e2ba11915a",
       "source": "skills/angular-member-order/assets/icon-small.svg"
     },
     "skills/angular-member-order/assets/icon.png": {
-      "sha256": "18a5eba03d115552cc6a35896d78b94f2bf47e69f33d7ebb35c35d83933afdb8",
+      "sha256": "3356d627cb868c5d19bd259b7551fe14bbb9c076f02b9529bc5e1bcc11191413",
       "source": "skills/angular-member-order/assets/icon.png"
     },
     "skills/angular-member-order/assets/icon.svg": {
-      "sha256": "c7a8474e8845a4016eb7f5a94fda0956e5fd4b585913d0b9cbf1d755cc4a009f",
+      "sha256": "f2d12373db496391be3921d3560de331cc104e8ec8b8ff4abeee01e2ba11915a",
       "source": "skills/angular-member-order/assets/icon.svg"
     },
     "skills/angular-member-order/references/signal-io-migration.md": {
@@ -117,7 +117,7 @@
       "source": "skills/angular-member-order/scripts/generate_component_member_order_prompt.py"
     },
     "skills/react-development/SKILL.md": {
-      "sha256": "f99ca4eafdff64486a66a42c755bcf3028f61844b8b0384f23c8f838c3daa98d",
+      "sha256": "86b72a691984161d0040f188bf3eff4ca9d4d0ebe59108cf5848fc3035cd7875",
       "source": "skills/react-development/SKILL.md"
     },
     "skills/react-development/agents/openai.yaml": {
@@ -125,19 +125,19 @@
       "source": "skills/react-development/agents/openai.yaml"
     },
     "skills/react-development/assets/icon-small.png": {
-      "sha256": "9b576070399538dafcf5f3c31c71728d33550594188f6abca4cff3a4ca93fdc2",
+      "sha256": "7b6652db4456424b2dee5b5d7e712c1ddbc80924b1e40f65d04a8be055eea78d",
       "source": "skills/react-development/assets/icon-small.png"
     },
     "skills/react-development/assets/icon-small.svg": {
-      "sha256": "a9ef3c445ad7ef25ffc91aaa29c2dfa401eedf4f2fccf93fa4c8318fae9806cc",
+      "sha256": "b150f7b071f96c3fa9bb8a8f85158d0af6fdda90abdbc1386715f00a75d6662e",
       "source": "skills/react-development/assets/icon-small.svg"
     },
     "skills/react-development/assets/icon.png": {
-      "sha256": "1a16e890088c8ced28a89f7e997067aef0cf8f2635a0442d2f9bf44773049500",
+      "sha256": "734799e099743c604d9243326c220a9b5a7b67e18fd72f6d333468cb71e1023a",
       "source": "skills/react-development/assets/icon.png"
     },
     "skills/react-development/assets/icon.svg": {
-      "sha256": "a9ef3c445ad7ef25ffc91aaa29c2dfa401eedf4f2fccf93fa4c8318fae9806cc",
+      "sha256": "b150f7b071f96c3fa9bb8a8f85158d0af6fdda90abdbc1386715f00a75d6662e",
       "source": "skills/react-development/assets/icon.svg"
     },
     "skills/react-development/references/server-hydration.md": {
@@ -149,7 +149,7 @@
       "source": "skills/react-development/references/state-effects.md"
     },
     "skills/vue-development/SKILL.md": {
-      "sha256": "0386a1386bc8ecb1d7ded26e1c4189d9e3bbdfea0cdaedfb3eef142e9d81cb99",
+      "sha256": "96d661dfce9b30d40f546d461af0ad0e544d273e3f5fd107f1cdeae91ed908f9",
       "source": "skills/vue-development/SKILL.md"
     },
     "skills/vue-development/agents/openai.yaml": {
@@ -157,19 +157,19 @@
       "source": "skills/vue-development/agents/openai.yaml"
     },
     "skills/vue-development/assets/icon-small.png": {
-      "sha256": "72ebaa7a77603b91888f6b5e87542a6b2888a478504a7f9875d82d8672def17d",
+      "sha256": "758799ea4d332bb45777107827c82a5860f3733278ab7c279176dcbe9544f3ba",
       "source": "skills/vue-development/assets/icon-small.png"
     },
     "skills/vue-development/assets/icon-small.svg": {
-      "sha256": "9b21e08b12feddc063e87d910f2a11a521396acc816f124f85a0f2ae1c2f9db5",
+      "sha256": "eeb73f2b0bc5eb771b56b22c7efe385fa7377fbc45c2c5589fa68d3e77806936",
       "source": "skills/vue-development/assets/icon-small.svg"
     },
     "skills/vue-development/assets/icon.png": {
-      "sha256": "4dd5af0cc4009a5fef629c454975357324449a725604e86e0afc5bdc5c6661f9",
+      "sha256": "9c2283b990752af55d1198990fe3d0c2414ff28f3eb8723265363bf226cd16bc",
       "source": "skills/vue-development/assets/icon.png"
     },
     "skills/vue-development/assets/icon.svg": {
-      "sha256": "9b21e08b12feddc063e87d910f2a11a521396acc816f124f85a0f2ae1c2f9db5",
+      "sha256": "eeb73f2b0bc5eb771b56b22c7efe385fa7377fbc45c2c5589fa68d3e77806936",
       "source": "skills/vue-development/assets/icon.svg"
     },
     "skills/vue-development/references/nuxt-ssr.md": {
@@ -190,6 +190,6 @@
     "spartan"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.11.0"
+  "toolkit_version": "0.48.2",
+  "version": "0.11.1"
 }

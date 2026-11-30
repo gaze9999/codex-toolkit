@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "93b8bbd1f2d96172a59ba72b1b8a7f6a7404f22be3ccfa5f2e029b9195e06cc5",
+      "sha256": "6603484d168dad54c942d3003af16a0c0c6b14edc863b3a24b70635a0629ee6d",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-multilingual-proofreading.png": {
-      "sha256": "b2ad1618e044117b3f08b9683ea198351914273fa09492a7d7ce116a1d3bc715",
+      "sha256": "4591c69de5340758f10a5f7f8ebdd66accd3524af29a7b61e88246e8a8d34ecd",
       "source": "assets/branding/plugins/codex-multilingual-proofreading.png"
     },
     "plugin.json": {
-      "sha256": "0e58c68d0a7683d6505929eb901125f04a6063aefd345244f6d2faac72cb458c",
+      "sha256": "616ae4e26f0644cbf26021803828c937ee4f630ef0b0966ad807d061c38b5ee3",
       "source": "plugins/multilingual-proofreading/plugin.json"
     },
     "resources/proofreading/authored-style.cjs": {
@@ -73,7 +73,7 @@
       "source": "plugins/multilingual-proofreading/resources/proofreading/zh-tw/terms.yml"
     },
     "skills/multilingual-proofreading/SKILL.md": {
-      "sha256": "132741c9970fbcb2248bccba2ced0a54d85c1d7eceaed2f06376e706fb892798",
+      "sha256": "81439ecdb525f9bf66ab6710573f61e8070b1ac7df84bea2156dc39a662fcf65",
       "source": "skills/multilingual-proofreading/SKILL.md"
     },
     "skills/multilingual-proofreading/agents/openai.yaml": {
@@ -81,19 +81,19 @@
       "source": "skills/multilingual-proofreading/agents/openai.yaml"
     },
     "skills/multilingual-proofreading/assets/icon-small.png": {
-      "sha256": "a50505cf550e3f405be2153bb8d1643aa859ba0650f554156c466fba30900502",
+      "sha256": "be341ae892d62903403b817df001e7a819ad4971593d42d93922c7796d49f541",
       "source": "skills/multilingual-proofreading/assets/icon-small.png"
     },
     "skills/multilingual-proofreading/assets/icon-small.svg": {
-      "sha256": "f4ac197008f6373c7385ac16811816f47bd27e519c7b822e92109913c85f1907",
+      "sha256": "3d27bc61a65fd8a0f1fc29eac3b37afc56407e7e01473dbf28da2dc644543915",
       "source": "skills/multilingual-proofreading/assets/icon-small.svg"
     },
     "skills/multilingual-proofreading/assets/icon.png": {
-      "sha256": "b2ad1618e044117b3f08b9683ea198351914273fa09492a7d7ce116a1d3bc715",
+      "sha256": "98b3ad91ef01a18354546a983f5c9753d5e68b56dfaf37707ea32df36fc41802",
       "source": "skills/multilingual-proofreading/assets/icon.png"
     },
     "skills/multilingual-proofreading/assets/icon.svg": {
-      "sha256": "f4ac197008f6373c7385ac16811816f47bd27e519c7b822e92109913c85f1907",
+      "sha256": "3d27bc61a65fd8a0f1fc29eac3b37afc56407e7e01473dbf28da2dc644543915",
       "source": "skills/multilingual-proofreading/assets/icon.svg"
     },
     "skills/multilingual-proofreading/references/output-style.md": {
@@ -114,6 +114,6 @@
     "cspell"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.2.12"
+  "toolkit_version": "0.48.2",
+  "version": "0.2.13"
 }

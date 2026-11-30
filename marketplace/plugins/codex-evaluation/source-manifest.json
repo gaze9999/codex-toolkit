@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "9a103f33c771d3c950b8bc82d8d19e2a48a2671c91a63a83d23bed93fb697f3b",
+      "sha256": "7f9e3d3a425941c882841dd30f1c6af2a58b8e2a5c00b3adf0dd98938312b48e",
       "source": null
     },
     "LICENSE": {
@@ -9,15 +9,15 @@
       "source": "LICENSE"
     },
     "assets/codex-evaluation.png": {
-      "sha256": "64a59097ca3308219e644fbf96ba5b58e20b4163b751e435f1ee26b2c3430bb2",
+      "sha256": "de7e2a79ab3f8720862f9530d7f49c26d0c3fef2dcba2ce77fc1f7a11b5f13df",
       "source": "assets/branding/plugins/codex-evaluation.png"
     },
     "plugin.json": {
-      "sha256": "df44388b3e956d70234675544bcca1711f4589d50692e58bcc1eb983f314d717",
+      "sha256": "609f1951080c990868fb68161321ffe5bac497cec2a7721c05eedc4ff6adc416",
       "source": "plugins/evaluation/plugin.json"
     },
     "skills/decisions-evaluation/SKILL.md": {
-      "sha256": "c9e15ae01aab24e810318f56ce09494fee811aac0dffbc8f4e49a71c4529261b",
+      "sha256": "f75e8c7d07a285a86e487ebd3de9216ca24eaee1dca9e19d916fddb2b891f810",
       "source": "skills/decisions-evaluation/SKILL.md"
     },
     "skills/decisions-evaluation/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/decisions-evaluation/agents/openai.yaml"
     },
     "skills/decisions-evaluation/assets/icon-small.png": {
-      "sha256": "ceb1812dc76de3bd8aa439651872812c7062606b71f760dda334b8b7f21e551a",
+      "sha256": "5c76382eb9039da7655ce9ffad6fcc0c91f76c25e6f257640cd20b3e9b9d79fc",
       "source": "skills/decisions-evaluation/assets/icon-small.png"
     },
     "skills/decisions-evaluation/assets/icon-small.svg": {
-      "sha256": "c20bc8a7b21b9c3a898dc842d92156ef3596120e2f5707b01730ac328e5c4388",
+      "sha256": "046f0cdc1052bb55f4db6a3eba1f82085b67ed947a17e59b944c072da3e18350",
       "source": "skills/decisions-evaluation/assets/icon-small.svg"
     },
     "skills/decisions-evaluation/assets/icon.png": {
-      "sha256": "64a59097ca3308219e644fbf96ba5b58e20b4163b751e435f1ee26b2c3430bb2",
+      "sha256": "9dda6c9f052eb66397c55a68064b4fd7809ef636e927b72f0fef90f13e679cc3",
       "source": "skills/decisions-evaluation/assets/icon.png"
     },
     "skills/decisions-evaluation/assets/icon.svg": {
-      "sha256": "c20bc8a7b21b9c3a898dc842d92156ef3596120e2f5707b01730ac328e5c4388",
+      "sha256": "046f0cdc1052bb55f4db6a3eba1f82085b67ed947a17e59b944c072da3e18350",
       "source": "skills/decisions-evaluation/assets/icon.svg"
     },
     "skills/decisions-evaluation/references/usage.md": {
@@ -53,7 +53,7 @@
       "source": "skills/jev-evaluation/README.md"
     },
     "skills/jev-evaluation/SKILL.md": {
-      "sha256": "956e43ec1528db7940f6303799ca41eeebbe721cdba849e372e6209c24fe6231",
+      "sha256": "c65b82279204dc78950a7cbb50a10ae55fd074e03441e92651576f60f4ed10d8",
       "source": "skills/jev-evaluation/SKILL.md"
     },
     "skills/jev-evaluation/agents/openai.yaml": {
@@ -61,19 +61,19 @@
       "source": "skills/jev-evaluation/agents/openai.yaml"
     },
     "skills/jev-evaluation/assets/icon-small.png": {
-      "sha256": "ca9d1be82f3f0a7bd7476d20c76bb673354adf01aa2ddce5acb9ac4657fa15f6",
+      "sha256": "5781b7d8cf78afb44c17612466fd64477e6360a42d800d5983546ed5c37bf5a2",
       "source": "skills/jev-evaluation/assets/icon-small.png"
     },
     "skills/jev-evaluation/assets/icon-small.svg": {
-      "sha256": "8204aec235dcd8bf2624343482803368124c910653a13194b4ccbf5f94a3ae16",
+      "sha256": "0b1dd979dfef6d22c2a4a85b04e8008251490d097e1b7075ee9de99349436ae4",
       "source": "skills/jev-evaluation/assets/icon-small.svg"
     },
     "skills/jev-evaluation/assets/icon.png": {
-      "sha256": "2bb3091876cb0266824e1c43f44898a0d1307ecb5456f30674f6965753f52ebd",
+      "sha256": "f76a6402b5b6c0b45058aea81447d6670e17ea8f51ad1448e39adfdae57f53c6",
       "source": "skills/jev-evaluation/assets/icon.png"
     },
     "skills/jev-evaluation/assets/icon.svg": {
-      "sha256": "8204aec235dcd8bf2624343482803368124c910653a13194b4ccbf5f94a3ae16",
+      "sha256": "0b1dd979dfef6d22c2a4a85b04e8008251490d097e1b7075ee9de99349436ae4",
       "source": "skills/jev-evaluation/assets/icon.svg"
     },
     "skills/jev-evaluation/pyproject.toml": {
@@ -121,6 +121,6 @@
     "jev"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.2.1"
+  "toolkit_version": "0.48.2",
+  "version": "0.2.2"
 }

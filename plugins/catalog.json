@@ -201,7 +201,7 @@
       ],
       "resources": [
         {
-          "source": "skills/ui-ux-design/assets/icon.png",
+          "source": "assets/branding/plugins/codex-interface-quality.png",
           "target": "assets"
         }
       ]

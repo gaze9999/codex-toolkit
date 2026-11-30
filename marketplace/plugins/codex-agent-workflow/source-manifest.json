@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "6b38d63d0410c8401ab65ac655929cb134ac51c6e67a38e4001d078079c67857",
+      "sha256": "7fbc3b5050dbe4ce69855d249da625fb8eed59e9242036a8908784241c9abad1",
       "source": null
     },
     "LICENSE": {
@@ -9,15 +9,15 @@
       "source": "LICENSE"
     },
     "assets/codex-agent-workflow.png": {
-      "sha256": "696159255160b92f6b8deec0284e9a6e56e40c45288eb0331548411ff3ce4e3f",
+      "sha256": "1bbcaf98094fa1136972cc7dc179c74675c59d35fb80a953f1a28bcf69148c99",
       "source": "assets/branding/plugins/codex-agent-workflow.png"
     },
     "plugin.json": {
-      "sha256": "2b854ce62bde3960ceed9dbc2afe45eeeb2562cbab6d512be7e71da2497d9801",
+      "sha256": "dd66cb30ef9ec7191a67d6fce94b02369437a60bd04fec20c4c42a933f589db6",
       "source": "plugins/agent-workflow/plugin.json"
     },
     "skills/agent-governance/SKILL.md": {
-      "sha256": "e2da75c5534da65ec19938435b93afe7ad96b89b8f92b6e8f8ac9228fe8c04b4",
+      "sha256": "bb7ce532461746ec013d662e3ed8678bbeb48aba340072d657db848078b1f2d9",
       "source": "skills/agent-governance/SKILL.md"
     },
     "skills/agent-governance/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/agent-governance/agents/openai.yaml"
     },
     "skills/agent-governance/assets/icon-small.png": {
-      "sha256": "546e8d16476fcb474fa072c529d9bf3db40213deae8f15462a72ac832aa70c90",
+      "sha256": "dc3ccc140d5816b54b8472c096ecc5b297cef58bae5f4895fb3bf05ee9575584",
       "source": "skills/agent-governance/assets/icon-small.png"
     },
     "skills/agent-governance/assets/icon-small.svg": {
-      "sha256": "5a6893edd2827a61dc700f0eadfc690bab3093c387fa88759089e9b57f96beb5",
+      "sha256": "31bf0db08738d994ec5194d2ec60b8c3728b53aa4a24e2a046f07a0fd88313de",
       "source": "skills/agent-governance/assets/icon-small.svg"
     },
     "skills/agent-governance/assets/icon.png": {
-      "sha256": "181bfcea7bf45081b38c9003a9d1115792679ff88b3ba7951d1a0a5602b496b3",
+      "sha256": "0ef07fb773b3a2cc2e0ccd22f34db49b5a053b229c8f57f636cef235ff2d919e",
       "source": "skills/agent-governance/assets/icon.png"
     },
     "skills/agent-governance/assets/icon.svg": {
-      "sha256": "5a6893edd2827a61dc700f0eadfc690bab3093c387fa88759089e9b57f96beb5",
+      "sha256": "31bf0db08738d994ec5194d2ec60b8c3728b53aa4a24e2a046f07a0fd88313de",
       "source": "skills/agent-governance/assets/icon.svg"
     },
     "skills/agent-governance/assets/project-starter/README.md": {
@@ -157,7 +157,7 @@
       "source": "skills/agent-governance/references/task-execution-and-reporting.md"
     },
     "skills/coding-prompt/SKILL.md": {
-      "sha256": "385d266011f3a72401cc3018a3d481388da7a2816f2ae2b72e82e335c165ca95",
+      "sha256": "066776da58a556820862ac7942c304467d72b81ef529e2ed1cd9d635ba06154a",
       "source": "skills/coding-prompt/SKILL.md"
     },
     "skills/coding-prompt/agents/openai.yaml": {
@@ -165,19 +165,19 @@
       "source": "skills/coding-prompt/agents/openai.yaml"
     },
     "skills/coding-prompt/assets/icon-small.png": {
-      "sha256": "59be3c7b00ca5bc3c304dcf6beaa6de0d22585d308e1994aab49f2bb3f6c27e1",
+      "sha256": "7b9e730ab7716a849cf982a904510fa53115713b949c789375167a4be3814d64",
       "source": "skills/coding-prompt/assets/icon-small.png"
     },
     "skills/coding-prompt/assets/icon-small.svg": {
-      "sha256": "2d6eefc9037150db33191e3b6ee959f16694777fa0a86a3d12b41c6b42dc9e45",
+      "sha256": "33679dedb728bc6b0cfb52143916b087b8de81ea7f0d1b2db66042dd49242d42",
       "source": "skills/coding-prompt/assets/icon-small.svg"
     },
     "skills/coding-prompt/assets/icon.png": {
-      "sha256": "be468554d2939afa0c51f1b7ef4132ee6fd0b2b0a9ca4b37381669e7312345e6",
+      "sha256": "3d12140a0f0571fa121361ddbb99d0966d2e1c4b5e36e9f502c708fecaa39feb",
       "source": "skills/coding-prompt/assets/icon.png"
     },
     "skills/coding-prompt/assets/icon.svg": {
-      "sha256": "2d6eefc9037150db33191e3b6ee959f16694777fa0a86a3d12b41c6b42dc9e45",
+      "sha256": "33679dedb728bc6b0cfb52143916b087b8de81ea7f0d1b2db66042dd49242d42",
       "source": "skills/coding-prompt/assets/icon.svg"
     },
     "skills/coding-prompt/references/prompt-patterns.md": {
@@ -193,7 +193,7 @@
       "source": "skills/task-guide/README.md"
     },
     "skills/task-guide/SKILL.md": {
-      "sha256": "4d6a43fcee83b8c89cb615a0e1cd05961791d2ce27d5cc358cbf6a76d175e384",
+      "sha256": "38a31758bb5273561b96cae437dedda31a26ad16ca70ff025f532bc1a2c721cb",
       "source": "skills/task-guide/SKILL.md"
     },
     "skills/task-guide/agents/openai.yaml": {
@@ -213,19 +213,19 @@
       "source": "skills/task-guide/assets/history.example.json"
     },
     "skills/task-guide/assets/icon-small.png": {
-      "sha256": "91fc938ae34b0817db8c5d22247fff14f4f2f4e90216141dcbf3c7f2e08ee43b",
+      "sha256": "1fe14f62dc6bf621af23630848830d2dfdd64e8d4d9b5541487ad16141add6e1",
       "source": "skills/task-guide/assets/icon-small.png"
     },
     "skills/task-guide/assets/icon-small.svg": {
-      "sha256": "45bfc78089f7e9482e41f7aa15b13988e8f8e08bc4139769377c5a615b711c22",
+      "sha256": "3de788fbe89809c24f59e7dfb543dee774a7231fc8975c419af90b65a3bb9550",
       "source": "skills/task-guide/assets/icon-small.svg"
     },
     "skills/task-guide/assets/icon.png": {
-      "sha256": "fe9c4724e5012c36f1a2c3fe33e80448a063f47b6d96028bcd06bad520262adc",
+      "sha256": "dd5ec95e3e9c1ea6a3165068ab192426a56c4bd20307852dbbcd30110557b5ea",
       "source": "skills/task-guide/assets/icon.png"
     },
     "skills/task-guide/assets/icon.svg": {
-      "sha256": "45bfc78089f7e9482e41f7aa15b13988e8f8e08bc4139769377c5a615b711c22",
+      "sha256": "3de788fbe89809c24f59e7dfb543dee774a7231fc8975c419af90b65a3bb9550",
       "source": "skills/task-guide/assets/icon.svg"
     },
     "skills/task-guide/assets/plan.md": {
@@ -273,7 +273,7 @@
       "source": "skills/task-guide/scripts/record_history.py"
     },
     "skills/task-routing/SKILL.md": {
-      "sha256": "ead616bc37907cc349368e0d3552ebf3d77d329246adb2198ebf99d5c4ac8476",
+      "sha256": "e01c188ef43964c19f46b16cafc4ffb4aec3a39257cb32742cbfacb047a3f098",
       "source": "skills/task-routing/SKILL.md"
     },
     "skills/task-routing/agents/openai.yaml": {
@@ -281,19 +281,19 @@
       "source": "skills/task-routing/agents/openai.yaml"
     },
     "skills/task-routing/assets/icon-small.png": {
-      "sha256": "6ff03e80e9d972966837a5328de67ffe330b1db8b234f3e6654e476adbec80c0",
+      "sha256": "cc8fb78abca3b9c0458047cbcf05091ae93bf3973b25fc0fdd84669715b04a53",
       "source": "skills/task-routing/assets/icon-small.png"
     },
     "skills/task-routing/assets/icon-small.svg": {
-      "sha256": "21318ea28ccc9a6551c860bc92a3fd145de4d4f7bf8e2ff4d34ee88c5dc6d778",
+      "sha256": "c3f04bfc26c67fd8e78295ffb142d390c44483a43f42a57bcc4453a1992bc33d",
       "source": "skills/task-routing/assets/icon-small.svg"
     },
     "skills/task-routing/assets/icon.png": {
-      "sha256": "9c8891874c3e2c9b30ce0a2a490c14c0c3318c8c4856c9a2caa26fa6c0bd42fc",
+      "sha256": "9befb0242140c69b0e2bd3d80e3e5f2e583372e877582f7dcf4686594428a557",
       "source": "skills/task-routing/assets/icon.png"
     },
     "skills/task-routing/assets/icon.svg": {
-      "sha256": "21318ea28ccc9a6551c860bc92a3fd145de4d4f7bf8e2ff4d34ee88c5dc6d778",
+      "sha256": "c3f04bfc26c67fd8e78295ffb142d390c44483a43f42a57bcc4453a1992bc33d",
       "source": "skills/task-routing/assets/icon.svg"
     },
     "skills/task-routing/references/workflow.md": {
@@ -301,7 +301,7 @@
       "source": "skills/task-routing/references/workflow.md"
     },
     "skills/token-count/SKILL.md": {
-      "sha256": "6c12b27545560fcf1d6991c98116df301abd65014c1a2ab480967ba509b48b86",
+      "sha256": "bd20176c84e549d16fdf15e000694cbd913ac2778fe8b454ae6bb9d267997980",
       "source": "skills/token-count/SKILL.md"
     },
     "skills/token-count/agents/openai.yaml": {
@@ -309,19 +309,19 @@
       "source": "skills/token-count/agents/openai.yaml"
     },
     "skills/token-count/assets/icon-small.png": {
-      "sha256": "f935483f1cb54cfae56023cb9beb3ca42162c7d39b219ae9306383a2a1168559",
+      "sha256": "e78b9b28093999aec46b16b0a278092691171fb0db18e9840e5c1d8c4c2d5e97",
       "source": "skills/token-count/assets/icon-small.png"
     },
     "skills/token-count/assets/icon-small.svg": {
-      "sha256": "b00d2aec380d22e73a5b8ae4a86ac6cf639f32c168733baae66d2e466a066583",
+      "sha256": "2b4532469e3397e763ceecaf044392aa84cddde4e8830935e269808ebe97990f",
       "source": "skills/token-count/assets/icon-small.svg"
     },
     "skills/token-count/assets/icon.png": {
-      "sha256": "b3116d583ebba3465d822d91afa6aaedc23b61f79a460418bb893b7871b9097b",
+      "sha256": "5759b8318b85083e5572bb274ddbbddc0e7e109cf3ddeba03cd9f2fd8f2336f5",
       "source": "skills/token-count/assets/icon.png"
     },
     "skills/token-count/assets/icon.svg": {
-      "sha256": "b00d2aec380d22e73a5b8ae4a86ac6cf639f32c168733baae66d2e466a066583",
+      "sha256": "2b4532469e3397e763ceecaf044392aa84cddde4e8830935e269808ebe97990f",
       "source": "skills/token-count/assets/icon.svg"
     },
     "skills/token-count/references/context-budget.md": {
@@ -335,6 +335,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.6.9"
+  "toolkit_version": "0.48.2",
+  "version": "0.6.10"
 }

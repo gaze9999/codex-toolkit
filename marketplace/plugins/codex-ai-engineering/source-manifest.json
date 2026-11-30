@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "3c185b0c363805e95afb2165653da427ef11a3d9d2ee8ec6e6338960d1d825d7",
+      "sha256": "934730c3370758c47afc7cee800fcac5f45bf35094bb6a2711b5ad94b80d4e17",
       "source": null
     },
     "LICENSE": {
@@ -9,15 +9,15 @@
       "source": "LICENSE"
     },
     "assets/codex-ai-engineering.png": {
-      "sha256": "686218c06fb04aee47f09b23d4bbc23e44ec71adf1e831bbb66418c35093844e",
+      "sha256": "937d96915ca5363ff306236fb67baaf23d7526fa1d1df11922e6594b8956828e",
       "source": "assets/branding/plugins/codex-ai-engineering.png"
     },
     "plugin.json": {
-      "sha256": "c26df0e67ef0d2de0a13a1ce3525fa11a35edb9419b0efc8a3bb51811c913dfa",
+      "sha256": "3fa8d8351ad95c8cfaaa73f0d2d0acee886c4bdc9517208df316658ab67fda28",
       "source": "plugins/ai-engineering/plugin.json"
     },
     "skills/ai-application-engineering/SKILL.md": {
-      "sha256": "7d06b35889c3618a5bf5390b958f3d17fb4c098af2cef227818bd435eadab28e",
+      "sha256": "8d659329c60f23f5ad8fc3c4d3a338711b6ce8b8c14414b253c3b28b73f96555",
       "source": "skills/ai-application-engineering/SKILL.md"
     },
     "skills/ai-application-engineering/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/ai-application-engineering/agents/openai.yaml"
     },
     "skills/ai-application-engineering/assets/icon-small.png": {
-      "sha256": "f150ef7aedc920ef48ab7322e17569508395bba71d18f984937829cdaf39e815",
+      "sha256": "ed83f7f23d35926c69f46e41f03c729e7ffec77a2a73479e8be9d0255a209815",
       "source": "skills/ai-application-engineering/assets/icon-small.png"
     },
     "skills/ai-application-engineering/assets/icon-small.svg": {
-      "sha256": "3ad5aa9932d54ffaaf8dc3234e837b118fff30b6500a498c7c03c69b02bcd544",
+      "sha256": "9099c8be101e53a93314df9d3f733e3004ec81d4b8706220c34b429ba9d0819b",
       "source": "skills/ai-application-engineering/assets/icon-small.svg"
     },
     "skills/ai-application-engineering/assets/icon.png": {
-      "sha256": "686218c06fb04aee47f09b23d4bbc23e44ec71adf1e831bbb66418c35093844e",
+      "sha256": "1ddc3f8e8bdd566562b07fd956675ecbeab678b8a03bd0c168ba0cf87cab7e8b",
       "source": "skills/ai-application-engineering/assets/icon.png"
     },
     "skills/ai-application-engineering/assets/icon.svg": {
-      "sha256": "3ad5aa9932d54ffaaf8dc3234e837b118fff30b6500a498c7c03c69b02bcd544",
+      "sha256": "9099c8be101e53a93314df9d3f733e3004ec81d4b8706220c34b429ba9d0819b",
       "source": "skills/ai-application-engineering/assets/icon.svg"
     },
     "skills/ai-application-engineering/references/agent-tool-systems.md": {
@@ -65,6 +65,6 @@
     "openai-docs"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.48.1",
-  "version": "0.1.6"
+  "toolkit_version": "0.48.2",
+  "version": "0.1.7"
 }
