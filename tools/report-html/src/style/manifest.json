@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "format": "static",
-  "version": "0.30.0",
+  "version": "0.34.0",
   "classes": [
     "wb-workbench",
     "wb-page",
@@ -59,8 +59,8 @@
   },
   "assets": {
     "styles.css": {
-      "bytes": 28959,
-      "sha256": "705a88edd0c8817a944d23ef4062d49d019d4810dd3192d159d7c71f972a1e6b"
+      "bytes": 38762,
+      "sha256": "3cf11c7f77467e57acb3c31b86b71002e3e1600789df54dfd411f1965d1a5c0e"
     }
   }
 }

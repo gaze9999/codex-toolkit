@@ -23,6 +23,23 @@ fn sample() -> Value {
     })
 }
 
+fn expected_build_style() -> (String, String) {
+    let override_dir = option_env!("REPORT_HTML_STYLE_DIR").filter(|dir| !dir.is_empty());
+    let dir = PathBuf::from(override_dir.unwrap_or("src/style"));
+    let manifest: Value =
+        serde_json::from_slice(&fs::read(dir.join("manifest.json")).unwrap()).unwrap();
+    let css = fs::read_to_string(dir.join(manifest["entry"]["styles"].as_str().unwrap())).unwrap();
+    let version = manifest["version"].as_str().unwrap_or("(未標示版本)");
+    let hash = format!("{:x}", Sha256::digest(css.as_bytes()));
+    let revision = &hash[..12];
+    let label = if override_dir.is_some() {
+        format!("外觀套件 {version} (建置時內嵌, SHA-256 {revision})")
+    } else {
+        format!("內建樣式 {version} (SHA-256 {revision})")
+    };
+    (css, label)
+}
+
 fn temp(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("report-html-test-{}-{name}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
@@ -50,10 +67,15 @@ fn renders_cards_tables_and_escapes_every_value() {
     assert!(page.contains("Unused<span class=\"rh-count\">2</span>"));
     assert!(page.contains("<td><code>src/a.ts</code></td><td class=\"rh-num\">4</td>"));
     assert!(page.contains("<th scope=\"col\">why</th>") && page.contains("Nothing kept"));
-    // The built-in styles are the bundled static package: no product name or comment, page width from its tokens
-    assert!(page.contains("內建樣式 ") && page.contains("var(--wb-page-width,1180px)"));
-    let css = &page[page.find("<style>").unwrap()..page.find("</style>").unwrap()];
-    assert!(!css.contains("/*") && !css.contains("Workbench UI"));
+    let (css, label) = expected_build_style();
+    assert!(page.contains(&label) && page.contains(&css));
+    if option_env!("REPORT_HTML_STYLE_DIR")
+        .unwrap_or("")
+        .is_empty()
+    {
+        assert!(css.contains("var(--wb-page-width,1180px)"));
+        assert!(!css.contains("/*") && !css.contains("Workbench UI"));
+    }
 }
 
 #[test]
@@ -324,12 +346,7 @@ fn write_puts_every_format_in_one_new_folder_and_reports_the_files() {
         .collect();
     assert_eq!(names, ["report.json", "report.md", "report.html"]);
     let style = all.style.as_deref().unwrap();
-    let revision = style
-        .strip_prefix("內建樣式 ")
-        .and_then(|rest| rest.split_once(" (SHA-256 "))
-        .and_then(|(_, rest)| rest.strip_suffix(')'))
-        .expect("built-in style label carries its version and revision");
-    assert!(revision.len() == 12 && revision.chars().all(|c| c.is_ascii_hexdigit()));
+    assert_eq!(style, expected_build_style().1);
     // A tool's own Markdown replaces the generated one
     assert_eq!(
         fs::read_to_string(all.out.join("report.md")).unwrap(),
