@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-projection-check",
+  "version": "0.1.2",
+  "description": "量測等軸測投影的軸線, 透視消失點與前景遮蔽範圍",
+  "author": {
+    "name": "gaze9999"
+  },
+  "repository": "https://github.com/gaze9999/codex-toolkit",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "圖片投影幾何檢查",
+        "shortDescription": "量測等軸測投影的軸線, 透視消失點與前景遮蔽範圍",
+        "brandColor": "#EF8A3C",
+        "websiteURL": "https://github.com/gaze9999/codex-toolkit",
+        "logo": "./assets/codex-projection-check.png",
+        "composerIcon": "./assets/codex-projection-check.png"
+      }
+    }
+  },
+  "homepage": "https://github.com/gaze9999/codex-toolkit"
+}

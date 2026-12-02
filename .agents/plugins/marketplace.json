@@ -195,6 +195,18 @@
         "path": "./marketplace/plugins/codex-network-filters",
         "source": "local"
       }
+    },
+    {
+      "category": "Productivity",
+      "name": "codex-projection-check",
+      "policy": {
+        "authentication": "ON_USE",
+        "installation": "AVAILABLE"
+      },
+      "source": {
+        "path": "./marketplace/plugins/codex-projection-check",
+        "source": "local"
+      }
     }
   ]
 }

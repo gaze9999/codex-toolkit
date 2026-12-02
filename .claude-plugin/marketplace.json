@@ -66,6 +66,11 @@
       "source": "./marketplace/plugins/codex-network-filters"
     },
     {
+      "description": "量測等軸測投影的軸線, 透視消失點與前景遮蔽範圍",
+      "name": "codex-projection-check",
+      "source": "./marketplace/plugins/codex-projection-check"
+    },
+    {
       "description": "綜合研究資料與學習路徑, 搭配網頁搜尋、網頁擷取、arXiv、Reddit 與函式庫文件查詢",
       "name": "codex-research",
       "source": "./marketplace/plugins/codex-research"
@@ -86,5 +91,5 @@
       "source": "./marketplace/plugins/codex-visual-development"
     }
   ],
-  "version": "0.49.3"
+  "version": "0.50.0"
 }

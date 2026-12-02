@@ -303,6 +303,21 @@
           "target": "assets"
         }
       ]
+    },
+    {
+      "id": "projection-check",
+      "batch": "5",
+      "status": "ready",
+      "skills": [
+        "projection-check"
+      ],
+      "runtime_profiles": [],
+      "resources": [
+        {
+          "source": "assets/branding/plugins/codex-projection-check.png",
+          "target": "assets"
+        }
+      ]
     }
   ],
   "management": "Codex /plugins",

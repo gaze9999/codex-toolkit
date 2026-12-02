@@ -1,0 +1,52 @@
+{
+  "files": {
+    ".claude-plugin/plugin.json": {
+      "sha256": "360a9f097feb1c9b715d548aa797266dfbcca28b8981966511d57ef4a774efe1",
+      "source": null
+    },
+    "LICENSE": {
+      "sha256": "36ab10d16367d6b2785377b28f7aaf7958e276e52e0725e24b93b14ea9acc82a",
+      "source": "LICENSE"
+    },
+    "assets/codex-projection-check.png": {
+      "sha256": "91c68f768908b5e6472745f70b361cf1ff57e221294346b35b20e94dc6c6bad0",
+      "source": "assets/branding/plugins/codex-projection-check.png"
+    },
+    "plugin.json": {
+      "sha256": "d464d9f25187cd5f7f81cf6ffc2a559a1c4ca96c96a119061dfc5358f02ca06b",
+      "source": "plugins/projection-check/plugin.json"
+    },
+    "skills/projection-check/SKILL.md": {
+      "sha256": "ca96a27d31bac681b3a39f95046ad20f252b1dc2b53d38f9d68eed85a7d49e97",
+      "source": "skills/projection-check/SKILL.md"
+    },
+    "skills/projection-check/agents/openai.yaml": {
+      "sha256": "c7e55b0d0d78797005ce4790cad5f7660efa773511224efc44e4792d9e92a771",
+      "source": "skills/projection-check/agents/openai.yaml"
+    },
+    "skills/projection-check/assets/icon-small.png": {
+      "sha256": "c16732357d24ffbded21b5bc4e1d740685c28c56809e9ae8281b761f3d478b83",
+      "source": "skills/projection-check/assets/icon-small.png"
+    },
+    "skills/projection-check/assets/icon.png": {
+      "sha256": "91c68f768908b5e6472745f70b361cf1ff57e221294346b35b20e94dc6c6bad0",
+      "source": "skills/projection-check/assets/icon.png"
+    },
+    "skills/projection-check/requirements.txt": {
+      "sha256": "9dc11c747727f7380dab74004d17311aaccfc8ac019bd2767222242e07c11b88",
+      "source": "skills/projection-check/requirements.txt"
+    },
+    "skills/projection-check/scripts/projection.py": {
+      "sha256": "724a1c47748df9bf5251f7b8249e0aa2bcaea121551292a2c3dffbb396e2588c",
+      "source": "skills/projection-check/scripts/projection.py"
+    }
+  },
+  "license": "MIT",
+  "plugin": "codex-projection-check",
+  "producer": "codex-toolkit.marketplace.v1",
+  "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
+  "runtime_profiles": [],
+  "source_state": "canonical-file-hashes",
+  "toolkit_version": "0.50.0",
+  "version": "0.1.2"
+}
