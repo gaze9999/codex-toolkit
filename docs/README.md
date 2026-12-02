@@ -13,6 +13,7 @@
 | 工具 | [開發產物清理](../tools/work-artifact-cleanup/README.md) | 預覽, 隔離與清除開發快取及中間產物 |
 | 工具 | [Markdown 檢查](../tools/markdown-checks/README.md) | 結構差異, context brief 檢查, 變更影響分類與雜湊保護的同步寫入 |
 | 使用教學 | [Local Documents](usage/local-documents.md) | 擷取, OCR, Markdown 定位與安全寫入 |
+| 使用教學 | [維基百科跨語言查詢](usage/wikipedia.md) | 查詢各語言版本並以指定語言整理原文 |
 | 使用教學 | [Jev](usage/jev.md) | 候選 context 排序, 有限評估與診斷 |
 
 操作說明放在根目錄 `docs/`, Skill 內部指令, 專案範本與套件 metadata 所需的 README 留在所屬來源
