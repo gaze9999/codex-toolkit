@@ -1,4 +1,6 @@
 interface:
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon.png"
   display_name: "以圖搜來源"
   short_description: "用圖片、動態 WebP、GIF 或影片影格找出相符網頁與原始出處"
   default_prompt: "Use $reverse-media-search to find the web source of this image or clip and verify the strongest matching pages."

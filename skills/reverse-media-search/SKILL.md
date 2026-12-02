@@ -3,7 +3,7 @@ name: reverse-media-search
 description: Find public web sources for pictures, animated WebP, GIF or video clips. Inspect the timeline, ask how finely to sample it, and verify candidate pages or X-hosted videos using matching frames and timestamps.
 metadata:
   short-description: Trace images and clips to matching web media and posts
-  version: "0.3.0"
+  version: "0.3.1"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---

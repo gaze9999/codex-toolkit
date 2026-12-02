@@ -249,7 +249,12 @@
         "reverse-media-search"
       ],
       "runtime_profiles": [],
-      "resources": []
+      "resources": [
+        {
+          "source": "assets/branding/plugins/codex-reverse-media-search.png",
+          "target": "assets"
+        }
+      ]
     },
     {
       "id": "game-development",
@@ -301,5 +306,6 @@
     }
   ],
   "management": "Codex /plugins",
-  "guide": "docs/plugins.md"
+  "guide": "docs/plugins.md",
+  "require_icons": true
 }

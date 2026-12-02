@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "e07288782a8dac576a43f6aadfd75cdccb1d867f6b02e0cb972ff95471b4e325",
+      "sha256": "8543e119eb15150a6be09958609bacfced61eaefd536e0aa959307806d8220f0",
       "source": null
     },
     "LICENSE": {
@@ -13,11 +13,11 @@
       "source": "assets/branding/plugins/codex-interface-quality.png"
     },
     "plugin.json": {
-      "sha256": "81692c7b7cb9ccac06072e8772d765246f5ac440be8347b3364819c5f1e97d79",
+      "sha256": "9fa9add45c27dd5ad279fbb578bec73a7054c41c2f06f627e9edc90dd75ab18c",
       "source": "plugins/interface-quality/plugin.json"
     },
     "skills/accessibility-engineering/SKILL.md": {
-      "sha256": "8e66a577911ac6630c09c1cbc022d4597f542858d6d83bf516609893edf687d1",
+      "sha256": "b99ac83d0e3d3089ecc8876b5a2e88e0f206f9a1677ed6ee2f5de0c344009386",
       "source": "skills/accessibility-engineering/SKILL.md"
     },
     "skills/accessibility-engineering/agents/openai.yaml": {
@@ -25,19 +25,19 @@
       "source": "skills/accessibility-engineering/agents/openai.yaml"
     },
     "skills/accessibility-engineering/assets/icon-small.png": {
-      "sha256": "4d052493b9a62b0e83b214627345be015a356a3b80c6b64a0fe9a7876bc9e678",
+      "sha256": "c3a35c4c74ec0ba17667645092fe43da1e35b85c39b2f3b154b833d7d082c031",
       "source": "skills/accessibility-engineering/assets/icon-small.png"
     },
     "skills/accessibility-engineering/assets/icon-small.svg": {
-      "sha256": "152bb5cef1965d84f198e34e4820b5b19a24cedff0a94cddaabaa5557bce9859",
+      "sha256": "e4a1761ae47cb03bc544b52149961117e964c8f2a2eecdf97b151bc73b25be45",
       "source": "skills/accessibility-engineering/assets/icon-small.svg"
     },
     "skills/accessibility-engineering/assets/icon.png": {
-      "sha256": "7a64642163ce9767640756d7f9fae4b29f1d51335fc2c762693173991345aa5c",
+      "sha256": "0d7c9f37a524eeb1651e06d3d17185a44bd6875ab278e01ebd3aee73d4f7ae38",
       "source": "skills/accessibility-engineering/assets/icon.png"
     },
     "skills/accessibility-engineering/assets/icon.svg": {
-      "sha256": "152bb5cef1965d84f198e34e4820b5b19a24cedff0a94cddaabaa5557bce9859",
+      "sha256": "e4a1761ae47cb03bc544b52149961117e964c8f2a2eecdf97b151bc73b25be45",
       "source": "skills/accessibility-engineering/assets/icon.svg"
     },
     "skills/accessibility-engineering/references/platform-integration.md": {
@@ -49,7 +49,7 @@
       "source": "skills/accessibility-engineering/references/validation.md"
     },
     "skills/internationalization-engineering/SKILL.md": {
-      "sha256": "b3b3df64dd0e75b7b29755088fb171ac324788c902b414fba1a3127f0502ad44",
+      "sha256": "d3ea019b7fa33334b3d033a5638b8bfa686a35ca33b808b7c3a308a6dfe415cc",
       "source": "skills/internationalization-engineering/SKILL.md"
     },
     "skills/internationalization-engineering/agents/openai.yaml": {
@@ -57,19 +57,19 @@
       "source": "skills/internationalization-engineering/agents/openai.yaml"
     },
     "skills/internationalization-engineering/assets/icon-small.png": {
-      "sha256": "0f67ce80527964364cac6d0a1e3a29ab8fe2360d20003f769f21cb17db9c20d0",
+      "sha256": "cb5f981f5e0558efdc3a0ad4dd2c34e2bbab65e8bb0c1c6a14ea0b5821e7afb1",
       "source": "skills/internationalization-engineering/assets/icon-small.png"
     },
     "skills/internationalization-engineering/assets/icon-small.svg": {
-      "sha256": "83b44a2046e28803c902f77ceec02359fa022ec455939d3b50ff3ede5d5ab16b",
+      "sha256": "2eae601ebc1de17c6b62f86a2a27ff5e52750a432d0b2d24048e07f8640b0152",
       "source": "skills/internationalization-engineering/assets/icon-small.svg"
     },
     "skills/internationalization-engineering/assets/icon.png": {
-      "sha256": "d11c0924207687a15c9f950179a34fe67ae2d5e97d96d5fed0bef0c0d92bcd86",
+      "sha256": "514a496c7af9219b44ea7aedfda39332e878046f30ff3900484d0d2e57087771",
       "source": "skills/internationalization-engineering/assets/icon.png"
     },
     "skills/internationalization-engineering/assets/icon.svg": {
-      "sha256": "83b44a2046e28803c902f77ceec02359fa022ec455939d3b50ff3ede5d5ab16b",
+      "sha256": "2eae601ebc1de17c6b62f86a2a27ff5e52750a432d0b2d24048e07f8640b0152",
       "source": "skills/internationalization-engineering/assets/icon.svg"
     },
     "skills/internationalization-engineering/references/platform-integration.md": {
@@ -81,7 +81,7 @@
       "source": "skills/internationalization-engineering/references/validation.md"
     },
     "skills/playwright-cli/SKILL.md": {
-      "sha256": "14f8b7f25e72ee7f3b359411cbb3994fe99806d1d4ba6f67e7e4b923d7ef2de1",
+      "sha256": "5c73e289e403fa34e2b6e09d8e556e42d6b40de59d124d44662a74874d8562f1",
       "source": "skills/playwright-cli/SKILL.md"
     },
     "skills/playwright-cli/agents/openai.yaml": {
@@ -89,19 +89,19 @@
       "source": "skills/playwright-cli/agents/openai.yaml"
     },
     "skills/playwright-cli/assets/icon-small.png": {
-      "sha256": "29e7070852261307beaf1a6c70a89a47145ce649a13f20547eead8138703aea6",
+      "sha256": "fd99b6a988cb8948eb921509e0e398023633fed7e0af8912ce831bac6f659496",
       "source": "skills/playwright-cli/assets/icon-small.png"
     },
     "skills/playwright-cli/assets/icon-small.svg": {
-      "sha256": "c6763b99ab2db3e49a15b5f6a8e64cdc38b010e7d9aa48b9ff5868b387342b20",
+      "sha256": "3cd25aee252039190604e3592c57242dcf13404fd5065c0853913c482b764900",
       "source": "skills/playwright-cli/assets/icon-small.svg"
     },
     "skills/playwright-cli/assets/icon.png": {
-      "sha256": "b0e3e1a8467eb6e65cbac13fc037bfd5a06318420d6a2178f24b040a928a11c6",
+      "sha256": "f2ab4d53481746670bf3e84637cc6de7f00f6971a1ffbd1a5e47a15b52d92fa8",
       "source": "skills/playwright-cli/assets/icon.png"
     },
     "skills/playwright-cli/assets/icon.svg": {
-      "sha256": "c6763b99ab2db3e49a15b5f6a8e64cdc38b010e7d9aa48b9ff5868b387342b20",
+      "sha256": "3cd25aee252039190604e3592c57242dcf13404fd5065c0853913c482b764900",
       "source": "skills/playwright-cli/assets/icon.svg"
     },
     "skills/playwright-cli/references/commands.md": {
@@ -109,7 +109,7 @@
       "source": "skills/playwright-cli/references/commands.md"
     },
     "skills/ui-ux-design/SKILL.md": {
-      "sha256": "3129eb32f755809d05e58d982ac5b21228eb9e2f3f31c20063fe085d669c2a8e",
+      "sha256": "470fe3c76065ae9a4ffda4d603399bf9fee224828caebe8dcbca3c8c61d6eaa0",
       "source": "skills/ui-ux-design/SKILL.md"
     },
     "skills/ui-ux-design/agents/openai.yaml": {
@@ -117,19 +117,19 @@
       "source": "skills/ui-ux-design/agents/openai.yaml"
     },
     "skills/ui-ux-design/assets/icon-small.png": {
-      "sha256": "21ebb9358039d4bc811ab6a0b09df464fc64b8bcbad5a116163259fc21f25655",
+      "sha256": "7a3dd9e707c1e204e197aca34bfe47c230890713b52664617efe27ef9adc2c39",
       "source": "skills/ui-ux-design/assets/icon-small.png"
     },
     "skills/ui-ux-design/assets/icon-small.svg": {
-      "sha256": "e79afcf439c73a448cc10124f4016a9e008a409d90689738daa0706ae6f241f7",
+      "sha256": "95cb2a0831b7ff8f83a79e6f67d4285bb59b772d89533e3be16d810a708daf26",
       "source": "skills/ui-ux-design/assets/icon-small.svg"
     },
     "skills/ui-ux-design/assets/icon.png": {
-      "sha256": "48857e60ef991d55ddd4378d1faff039f91a5ef4269be6b1d5b4cc9b99e2f6d4",
+      "sha256": "21e3ef8c035f472f961aff89c366776af99ec400214a79366aec65ed261c86e0",
       "source": "skills/ui-ux-design/assets/icon.png"
     },
     "skills/ui-ux-design/assets/icon.svg": {
-      "sha256": "e79afcf439c73a448cc10124f4016a9e008a409d90689738daa0706ae6f241f7",
+      "sha256": "95cb2a0831b7ff8f83a79e6f67d4285bb59b772d89533e3be16d810a708daf26",
       "source": "skills/ui-ux-design/assets/icon.svg"
     },
     "skills/ui-ux-design/assets/microinteraction-brief.md": {
@@ -167,6 +167,6 @@
     "chrome-devtools"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.49.2",
-  "version": "0.1.1"
+  "toolkit_version": "0.49.3",
+  "version": "0.1.2"
 }

@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "6bc61d595a09768974986974ae7ae8f9dd16db6be81806848bd522ae5934d9a2",
+      "sha256": "edfec089edafd44f06831755ef848eaccc4c334ac4f83a8e3816c1ddcc24e317",
       "source": null
     },
     "LICENSE": {
@@ -13,11 +13,11 @@
       "source": "assets/branding/plugins/codex-creative-imaging.png"
     },
     "plugin.json": {
-      "sha256": "480e34e48ff07a5bc10181a922a70ddb23aa5d18d16f280fcfa3f7ded983f1fc",
+      "sha256": "a55dfb1023af1df9a791f650ba91ea97c4f90e9f057ba585ef15799c81735195",
       "source": "plugins/creative-imaging/plugin.json"
     },
     "skills/comfyui-workflow/SKILL.md": {
-      "sha256": "1f2f61c26f3db3dfde093e94b88e0a70a9ae6c5c578ff0fabb78414613468bef",
+      "sha256": "16887bf41f0e561fea1aec448bd179407c8b47106f33c5ad983153992a6a8150",
       "source": "skills/comfyui-workflow/SKILL.md"
     },
     "skills/comfyui-workflow/agents/openai.yaml": {
@@ -25,23 +25,23 @@
       "source": "skills/comfyui-workflow/agents/openai.yaml"
     },
     "skills/comfyui-workflow/assets/icon-small.png": {
-      "sha256": "a0afd3003628c14f9739a33ce207324326a631b08414e1eddd254b199da63574",
+      "sha256": "f2e2f649e479b334bbbe7badb143146778223561e91dd0c705ad5a4e8911314a",
       "source": "skills/comfyui-workflow/assets/icon-small.png"
     },
     "skills/comfyui-workflow/assets/icon-small.svg": {
-      "sha256": "0262e69be3cf64533cab7706b63532b47b1ff220f88d38328dfa19f65cac7f84",
+      "sha256": "2985ec3d93f8f91b627f2e8ba40b7a790736a4d82900857aea97e4792e011154",
       "source": "skills/comfyui-workflow/assets/icon-small.svg"
     },
     "skills/comfyui-workflow/assets/icon.png": {
-      "sha256": "c10f07be4adcb992069b2ae7e2a5c3f1ebaea6deb1d68b82cd06e92f1f0ce18a",
+      "sha256": "409346b4d751924f26fc1df8cae9d51a70afca1cc1f1e6190de7af1b48161a79",
       "source": "skills/comfyui-workflow/assets/icon.png"
     },
     "skills/comfyui-workflow/assets/icon.svg": {
-      "sha256": "0262e69be3cf64533cab7706b63532b47b1ff220f88d38328dfa19f65cac7f84",
+      "sha256": "2985ec3d93f8f91b627f2e8ba40b7a790736a4d82900857aea97e4792e011154",
       "source": "skills/comfyui-workflow/assets/icon.svg"
     },
     "skills/editorial-illustration/SKILL.md": {
-      "sha256": "6010cfe66fca18c0b1df8a4758c672578661445c989357167fbed04ab16c552d",
+      "sha256": "7bb3c38bfd29940fe735119e9793a6b139fd630511924589b1f9512026cab93d",
       "source": "skills/editorial-illustration/SKILL.md"
     },
     "skills/editorial-illustration/agents/openai.yaml": {
@@ -49,19 +49,19 @@
       "source": "skills/editorial-illustration/agents/openai.yaml"
     },
     "skills/editorial-illustration/assets/icon-small.png": {
-      "sha256": "65916d73e34793ea3a6ab9cfadb7b7a0ec3789f3cb1e6f43517942853e599705",
+      "sha256": "553a6f093cbfff263dfce54b87d2d5f7bafc6fe0a4846d1a7f4ac34810bb218a",
       "source": "skills/editorial-illustration/assets/icon-small.png"
     },
     "skills/editorial-illustration/assets/icon-small.svg": {
-      "sha256": "54a1edd23ddfeca1b35225d62a44fa5325301c194584bf6d2b61aae2d12a25f6",
+      "sha256": "c8817ea185c35df1dc570f452731d715672fe553a702395d6bbea0b3dfa5665b",
       "source": "skills/editorial-illustration/assets/icon-small.svg"
     },
     "skills/editorial-illustration/assets/icon.png": {
-      "sha256": "ab6cf7a898a348e846f4ff1d59206e62d022b29bbfc730835f6d9bd40a433eed",
+      "sha256": "06f66a005b5410414d99adf524475945a1816d6864fa8cad67aa3d55faca436f",
       "source": "skills/editorial-illustration/assets/icon.png"
     },
     "skills/editorial-illustration/assets/icon.svg": {
-      "sha256": "54a1edd23ddfeca1b35225d62a44fa5325301c194584bf6d2b61aae2d12a25f6",
+      "sha256": "c8817ea185c35df1dc570f452731d715672fe553a702395d6bbea0b3dfa5665b",
       "source": "skills/editorial-illustration/assets/icon.svg"
     },
     "skills/editorial-illustration/references/base-prompt.md": {
@@ -75,6 +75,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.49.2",
-  "version": "0.1.4"
+  "toolkit_version": "0.49.3",
+  "version": "0.1.5"
 }

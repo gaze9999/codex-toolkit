@@ -1,24 +1,44 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "82d5cc9cb20bc8eb37c843d03b42c257d0a84f6b8d2f81ea8f7ad3e059a8d004",
+      "sha256": "6591bc8930bb025c30dd4386cff5cf572c54bfc7b14f1cb6254155cf901d6403",
       "source": null
     },
     "LICENSE": {
       "sha256": "36ab10d16367d6b2785377b28f7aaf7958e276e52e0725e24b93b14ea9acc82a",
       "source": "LICENSE"
     },
+    "assets/codex-reverse-media-search.png": {
+      "sha256": "2e7c341a36621428c932c86b101dee02caac9739b11ecd6b4a2b363ca9d64402",
+      "source": "assets/branding/plugins/codex-reverse-media-search.png"
+    },
     "plugin.json": {
-      "sha256": "c9fb6878a35f8ad496eb304f184315a581f79460625abb23f6f5aad6d8fa7ce3",
+      "sha256": "3b767c7a65fda1058c3a310f35fa0e297e4ec3d6fafc967b4727bf86559f1c69",
       "source": "plugins/reverse-media-search/plugin.json"
     },
     "skills/reverse-media-search/SKILL.md": {
-      "sha256": "2ba8b14bf7ba62061d2481a332e66d761fdce067f9d75b45992e546358f99fa2",
+      "sha256": "8e2ccfcb9ba90c453ea216a0cd8668ab60372a6b8d9fe4ff553e6724effdc893",
       "source": "skills/reverse-media-search/SKILL.md"
     },
     "skills/reverse-media-search/agents/openai.yaml": {
-      "sha256": "365a51a74631096a6e408a131a9b0db71376f1725e08aeb6d5d2cd28804762c4",
+      "sha256": "f4acac2cb46e44538505a4a9b823ed96afc319d3e75c6ffedaeadbbc434638c9",
       "source": "skills/reverse-media-search/agents/openai.yaml"
+    },
+    "skills/reverse-media-search/assets/icon-small.png": {
+      "sha256": "66f9d64c031a4a1a2b40ba6ff60d16ebe0f85f99882f95ad59203c8ae4c2c1ab",
+      "source": "skills/reverse-media-search/assets/icon-small.png"
+    },
+    "skills/reverse-media-search/assets/icon-small.svg": {
+      "sha256": "85af2587cc7b8e5cae5bc68f9bb50a21d1664d39c1d50565b5b1d488489f9f25",
+      "source": "skills/reverse-media-search/assets/icon-small.svg"
+    },
+    "skills/reverse-media-search/assets/icon.png": {
+      "sha256": "2e7c341a36621428c932c86b101dee02caac9739b11ecd6b4a2b363ca9d64402",
+      "source": "skills/reverse-media-search/assets/icon.png"
+    },
+    "skills/reverse-media-search/assets/icon.svg": {
+      "sha256": "85af2587cc7b8e5cae5bc68f9bb50a21d1664d39c1d50565b5b1d488489f9f25",
+      "source": "skills/reverse-media-search/assets/icon.svg"
     },
     "skills/reverse-media-search/cli/Cargo.lock": {
       "sha256": "98578e443120b4d56831b4d504318a6cdaa05aa78bbafda76d7b28ee5f714031",
@@ -39,6 +59,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.49.2",
-  "version": "0.1.0"
+  "toolkit_version": "0.49.3",
+  "version": "0.1.1"
 }
