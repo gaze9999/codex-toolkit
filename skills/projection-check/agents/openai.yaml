@@ -2,7 +2,7 @@ interface:
   icon_small: "./assets/icon-small.png"
   icon_large: "./assets/icon.png"
   display_name: "圖片投影幾何檢查"
-  short_description: "量測圖片中的等軸測投影軸線與透視消失點, 計算前景遮蔽的邊長及面積"
+  short_description: "量測圖片中的等軸測投影軸線與透視消失點, 計算前景遮蔽範圍與欄杆, 窗框與曲面紋飾間距"
   default_prompt: "Use $projection-check to measure the projection geometry and occlusion of this image."
 policy:
   allow_implicit_invocation: true

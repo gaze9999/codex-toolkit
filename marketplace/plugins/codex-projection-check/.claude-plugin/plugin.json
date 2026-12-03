@@ -2,12 +2,12 @@
   "author": {
     "name": "gaze9999"
   },
-  "description": "量測等軸測投影的軸線, 透視消失點與前景遮蔽範圍",
+  "description": "量測等軸測投影的軸線, 透視消失點, 前景遮蔽, 重複構件與曲面紋飾間距",
   "displayName": "圖片投影幾何檢查",
   "homepage": "https://github.com/gaze9999/codex-toolkit",
   "icon": "./assets/codex-projection-check.png",
   "license": "MIT",
   "name": "codex-projection-check",
   "repository": "https://github.com/gaze9999/codex-toolkit",
-  "version": "0.1.2"
+  "version": "0.6.4"
 }

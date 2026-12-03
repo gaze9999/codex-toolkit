@@ -66,7 +66,7 @@
       "source": "./marketplace/plugins/codex-network-filters"
     },
     {
-      "description": "量測等軸測投影的軸線, 透視消失點與前景遮蔽範圍",
+      "description": "量測等軸測投影的軸線, 透視消失點, 前景遮蔽, 重複構件與曲面紋飾間距",
       "name": "codex-projection-check",
       "source": "./marketplace/plugins/codex-projection-check"
     },
@@ -91,5 +91,5 @@
       "source": "./marketplace/plugins/codex-visual-development"
     }
   ],
-  "version": "0.50.0"
+  "version": "0.51.0"
 }
