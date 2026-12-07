@@ -11,4 +11,4 @@ The JavaScript, CSS, SVG and parser implementations are maintained locally.
 External component libraries and design documentation are behavioral references,
 not runtime dependencies or copied source distributions.
 
-The copyright holder authorizes distribution of the static styles.css and manifest.json from versions 0.30.0 and 0.34.0 in report-html. Those assets retain the terms above.
+The copyright holder authorizes distribution of the static styles.css and manifest.json from versions 0.30.0, 0.34.0 and 0.36.0 in report-html. Those assets retain the terms above.
