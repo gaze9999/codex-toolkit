@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "e92be9d3510e83c4461565167db84340e53987d90172a7ab4193eaf672e1be15",
+      "sha256": "5b6bbac35c37a62ef6245e0b0b47f172c34e952af1c9099b98af1811772eb160",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +13,7 @@
       "source": "assets/branding/plugins/codex-frontend-engineering.png"
     },
     "plugin.json": {
-      "sha256": "ab5e844616d688b4ab17c6abef2b2ced1e9f45cb57480471bae0a2a7523f0f07",
+      "sha256": "f710f2e3eb628dc014f685ce0d7e9c62dc2ce13f930f5bed96c7aa9aefabab5c",
       "source": "plugins/frontend-engineering/plugin.json"
     },
     "resources/references/angular-style.md": {
@@ -21,7 +21,7 @@
       "source": "plugins/frontend-engineering/resources/references/angular-style.md"
     },
     "skills/angular-development/SKILL.md": {
-      "sha256": "5111034271a84bdcaa11769406e36463edd6fc564ef1837d51a4099ce0b05b67",
+      "sha256": "d6525be396de644dbfbb4ee3fe00cc612f99680e2bf11ddf51be7aac35e9aad2",
       "source": "skills/angular-development/SKILL.md"
     },
     "skills/angular-development/agents/openai.yaml": {
@@ -85,7 +85,7 @@
       "source": "skills/angular-development/scripts/maintainability_ast.cjs"
     },
     "skills/angular-member-order/SKILL.md": {
-      "sha256": "2dde4ca52b9351c7258ecb8a5cdd889dd8d83cb38d9f5c7d2ae75a2e56147308",
+      "sha256": "da0323ffdd85411cf009c0f76fa4b356f04b1e97c5ed8d316ff4b050980f2e51",
       "source": "skills/angular-member-order/SKILL.md"
     },
     "skills/angular-member-order/agents/openai.yaml": {
@@ -111,6 +111,10 @@
     "skills/angular-member-order/references/signal-io-migration.md": {
       "sha256": "954dec987fb2544d730edc0d59e99c16c32fdedee5098c924ac65ca9c46ae813",
       "source": "skills/angular-member-order/references/signal-io-migration.md"
+    },
+    "skills/angular-member-order/scripts/check_member_order.cjs": {
+      "sha256": "87c46aefde093ec3ba2c2121bcac2bef48b5bad18458c2821bf4bbc5a7c4f101",
+      "source": "skills/angular-member-order/scripts/check_member_order.cjs"
     },
     "skills/angular-member-order/scripts/generate_component_member_order_prompt.py": {
       "sha256": "4b7a62e0a9f5d7fd913c5854088db180cb65e270578c533e60ab0ce74eab9581",
@@ -190,6 +194,6 @@
     "spartan"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.51.1",
-  "version": "0.11.2"
+  "toolkit_version": "0.52.0",
+  "version": "0.12.0"
 }

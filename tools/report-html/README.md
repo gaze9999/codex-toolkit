@@ -60,6 +60,7 @@ report-html meta --rows meta.json
 
 | 區塊 `kind` | 欄位 | 呈現 |
 | --- | --- | --- |
+| `gallery` | `items: [{"src":"evidence/detail.png","alt":"入口細節"}]` | 以報告所在目錄為基準載入 PNG、JPEG、WebP 或 GIF, HTML 顯示圖與說明, Markdown 輸出圖片連結 |
 | `table` | `columns` (`key`, `label`, `kind` 為 `text`/`number`/`code`/`source`, `lang`), `rows`, `filters: [{ key, label }]` | 可搜尋的條紋表格, 欄位太多時表格橫向捲動, 文字在詞的邊界換行, 每格至少 5em 寬, 超過 48 個顯示寬度 (中日韓文字算 2) 的句子至少 14em 寬, 長文字可展開閱讀全文, `filters` 依該欄的不重複值產生下拉篩選並與搜尋同時作用, 分頁數字為列數 |
 | `cards` | `items: [{ value, label, note, tone, title }]` | 卡片格, `title` 是滑鼠提示, 分頁數字為卡片數 |
 | `flow` | `columns` (欄名), `nodes: [{ id, column, label, detail, tone }]`, `edges: [{ from, to }]` | 由左到右的流程圖, 滑鼠移入或以 Tab 聚焦節點時顯示 `detail`, 指向不存在節點的連線略過, Markdown 輸出為 Mermaid 流程圖, `tone` 成為節點外框顏色 |

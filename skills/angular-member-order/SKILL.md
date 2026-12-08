@@ -3,7 +3,7 @@ name: angular-member-order
 description: Organize Angular component class members by responsibility and feature flow while preserving decorators, comments, initialization behavior, and public interfaces. Use when reordering or standardizing members in one or more .component.ts files, optionally migrating decorator inputs and outputs to signal APIs when explicitly requested, or when generating a scoped handoff prompt for that work.
 metadata:
   short-description: Safe Angular component member ordering
-  version: "0.4.19"
+  version: "0.5.0"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---
@@ -19,6 +19,12 @@ Organize only the requested Angular component classes. Do not treat this as perm
 - Signal I/O mode: only when explicitly requested, also migrate eligible decorator-based inputs and outputs to Angular signal APIs; read [references/signal-io-migration.md](references/signal-io-migration.md) before editing or generating the prompt
 
 In either mode, discover applicable project instructions and inspect the current Git status and relevant diff before acting. Preserve concurrent changes and narrow the file set to the requested feature, application, or directory.
+
+## Mechanical precheck
+
+Run `node scripts/check_member_order.cjs <file.ts> [...files]` with the script path resolved from this Skill. The checker uses the source workspace's existing TypeScript package and recognizes Angular component declarations regardless of the file name or project. It reports JSON with the two neighboring recognized members, their groups, lines, confidence and reason. Exit 0 means analysis ran; exit 2 means at least one input could not be analyzed. It does not rewrite source.
+
+Confidence is a routing heuristic, not a probability. `0.9` marks an explicit group inversion, `0.65` marks context or initializer uncertainty, and `0.35` marks a direct initializer reference between the members. A direct reference is a reason to inspect before moving either declaration. The check does not infer template event order or guarantee that a move is safe. Use the project's conventions and initializer dependencies for a focused review when an ordering change could affect behavior.
 
 ## Order class members
 

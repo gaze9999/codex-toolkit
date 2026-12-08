@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "20e5d622d427ddf128adf8b31d30b9eee87cd552cb07492ed2f45df91a6813a7",
+      "sha256": "afef099d3d4e238c080c0bfe74e87e1d35969d0c480d70565e58b00f69f5a3d6",
       "source": null
     },
     "LICENSE": {
@@ -13,11 +13,11 @@
       "source": "assets/branding/plugins/codex-projection-check.png"
     },
     "plugin.json": {
-      "sha256": "5eae2810008e4fca39912eb75eb10a394b70a925790f035fb05d9e505283aea2",
+      "sha256": "8bd9c57d86e3494a38c6cdbdc689f99b7f2b9463e8a04278f109d8f16dd08761",
       "source": "plugins/projection-check/plugin.json"
     },
     "skills/projection-check/SKILL.md": {
-      "sha256": "43c204f54f5fddc05dae4b7f3d9a8f6a176b79ab9a237ac81aac5e2e67dfa42b",
+      "sha256": "355ed06c65a9f97980cdaff939da9b0b1709c2359a26c7ffb3114140c3789d24",
       "source": "skills/projection-check/SKILL.md"
     },
     "skills/projection-check/agents/openai.yaml": {
@@ -33,11 +33,11 @@
       "source": "skills/projection-check/assets/icon.png"
     },
     "skills/projection-check/cli/Cargo.lock": {
-      "sha256": "9e3f0f6e0de60163db5c8686442018a42898bd80e81002d0592d24434b204d02",
+      "sha256": "79215231654acb23fc5de679c1f809358fce08e069d5dd62c5ec0bb972a975dd",
       "source": "skills/projection-check/cli/Cargo.lock"
     },
     "skills/projection-check/cli/Cargo.toml": {
-      "sha256": "8ebb231f87cc47e558e4299007317ae384447b4552da44616c2854ea6ebf8cb3",
+      "sha256": "b78bbcdc0df4279eefa04320e36b5d3dee426e87f40c85cf84aaa3d45437626d",
       "source": "skills/projection-check/cli/Cargo.toml"
     },
     "skills/projection-check/cli/src/fit.rs": {
@@ -49,7 +49,7 @@
       "source": "skills/projection-check/cli/src/geometry.rs"
     },
     "skills/projection-check/cli/src/main.rs": {
-      "sha256": "c8d6db905b5a03db5d80d9a9040936b720c92e03e53bd8b9fe8f2983447b2009",
+      "sha256": "9065aff86f9cae8f5e5fc68aba012fe1beeaf35786555bdee6b3ee7e2a600bd9",
       "source": "skills/projection-check/cli/src/main.rs"
     },
     "skills/projection-check/cli/src/spacing.rs": {
@@ -79,6 +79,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.51.1",
-  "version": "0.6.4"
+  "toolkit_version": "0.52.0",
+  "version": "0.7.0"
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "format": "static",
-  "version": "0.36.0",
+  "version": "0.37.0",
   "classes": [
     "wb-workbench",
     "wb-page",
@@ -27,6 +27,7 @@
     "wb-filter",
     "wb-toolbar",
     "wb-muted",
+    "wb-evidence-gallery",
     "wb-stack",
     "wb-stack-",
     "wb-grid",
@@ -59,8 +60,8 @@
   },
   "assets": {
     "styles.css": {
-      "bytes": 40798,
-      "sha256": "5e52889abe51ed9082a6c5803696aa58626dd1a03edd06841b5ff1aefabe670e"
+      "bytes": 41122,
+      "sha256": "99157a73e6dad0b5bf74de291069ab77f8badfec41a201058cbcd2c7271a6c35"
     }
   }
 }

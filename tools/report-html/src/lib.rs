@@ -391,6 +391,44 @@ fn matrix(section: &Value) -> Result<(String, usize), String> {
     Ok((format!("<div class=\"rh-matrix\"><div class=\"wb-scroll\"><table class=\"wb-table wb-count-matrix\"><thead><tr><th scope=\"col\">{corner}</th>{head}</tr></thead><tbody>{body}</tbody></table></div><div class=\"wb-detail\" aria-live=\"polite\">{hint}</div></div>"), rows.len()))
 }
 
+/// A gallery reads sibling raster files when the report is opened.
+fn gallery(section: &Value) -> Result<Vec<(String, String)>, String> {
+    items(&section["items"], "gallery items")?
+        .iter()
+        .map(|item| {
+            let path = item["src"].as_str().ok_or("gallery item needs src")?;
+            let alt = item["alt"]
+                .as_str()
+                .filter(|a| !a.trim().is_empty())
+                .ok_or("gallery item needs alt text")?;
+            if path
+                .split('/')
+                .any(|s| s.is_empty() || s == "." || s == "..")
+                || path
+                    .chars()
+                    .any(|c| c.is_control() || matches!(c, ':' | '%' | '\\' | '?' | '#'))
+                || !path.rsplit_once('.').is_some_and(|(_, ext)| {
+                    ["png", "jpg", "jpeg", "webp", "gif"]
+                        .contains(&ext.to_ascii_lowercase().as_str())
+                })
+            {
+                return Err("gallery src must be a relative raster image path".into());
+            }
+            let url = path
+                .bytes()
+                .map(|c| {
+                    if c.is_ascii_alphanumeric() || b"/-._~".contains(&c) {
+                        (c as char).to_string()
+                    } else {
+                        format!("%{c:02X}")
+                    }
+                })
+                .collect::<String>();
+            Ok((url, alt.to_owned()))
+        })
+        .collect()
+}
+
 /// One section body by kind (table by default) and the count shown on its tab.
 fn block(
     id: &str,
@@ -403,6 +441,16 @@ fn block(
             table(id, section, search, placeholder)?,
             Some(items(&section["rows"], "section rows")?.len()),
         ),
+        "gallery" => {
+            let images = gallery(section)?;
+            let mut html = String::from("<div class=\"wb-evidence-gallery\">");
+            for (url, alt) in &images {
+                let alt = escape(alt);
+                html.push_str(&format!("<figure><img src=\"{url}\" alt=\"{alt}\" loading=\"lazy\"><figcaption>{alt}</figcaption></figure>"));
+            }
+            html.push_str("</div>");
+            (html, Some(images.len()))
+        }
         "cards" => cards(section).map(|(html, n)| (html, Some(n)))?,
         "flow" => flow(section).map(|(html, n)| (html, Some(n)))?,
         "matrix" => matrix(section).map(|(html, n)| (html, Some(n)))?,
@@ -427,11 +475,7 @@ fn block(
             format!("<p class=\"rh-text\">{}</p>", text(&section["text"])),
             None,
         ),
-        other => {
-            return Err(format!(
-                "Unknown section kind {other:?}; use table, cards, flow, matrix, list or text"
-            ))
-        }
+        other => return Err(format!("Unknown section kind {other:?}")),
     };
     let count = match &section["count"] {
         Value::Null => count,
@@ -793,6 +837,16 @@ fn markdown_block(section: &Value) -> Result<String, String> {
         text
     };
     match section["kind"].as_str().unwrap_or("table") {
+        "gallery" => {
+            for (url, alt) in gallery(section)? {
+                let alt = escape(&alt)
+                    .replace('\\', "\\\\")
+                    .replace('[', "\\[")
+                    .replace(']', "\\]")
+                    .replace(['\n', '\r'], " ");
+                out.push_str(&format!("![{alt}]({url})\n\n"));
+            }
+        }
         "table" => {
             let columns = items(&section["columns"], "section columns")?;
             if columns.is_empty() {
@@ -926,11 +980,24 @@ fn markdown_block(section: &Value) -> Result<String, String> {
             }
             out.push_str(&table(head, lines));
         }
-        other => {
-            return Err(format!(
-                "Unknown section kind {other:?}; use table, cards, flow, matrix, list or text"
-            ))
-        }
+        other => return Err(format!("Unknown section kind {other:?}")),
     }
     Ok(out)
+}
+
+#[cfg(test)]
+mod evidence_gallery_tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn relative_image_and_alt() {
+        let s = json!({"kind":"gallery","items":[{"src":"proof/a b.png","alt":"Crop <1>"}]});
+        let html = block("s", &s, "", "").unwrap().0;
+        assert!(html.contains("proof/a%20b.png"));
+        assert!(html.contains("Crop &lt;1&gt;"));
+        assert!(markdown_block(&s).unwrap().contains("proof/a%20b.png"));
+        for src in ["../a.png", "https://example.com/a.png", "/%2e/a.png"] {
+            assert!(gallery(&json!({"items":[{"src":src,"alt":"a"}]})).is_err());
+        }
+    }
 }

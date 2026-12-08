@@ -2,7 +2,7 @@
 name: angular-development
 description: Implement, diagnose, refactor or review Angular components, forms, templates, feature models/helpers and application integration using the detected Angular/TypeScript/RxJS versions. Use architecture guidance only when ownership, DI, routing or cross-runtime boundaries are affected.
 metadata:
-  version: "0.5.13"
+  version: "0.5.14"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---
@@ -17,6 +17,8 @@ Inspect the affected feature, actual Angular/TypeScript/RxJS versions, compiler/
 - Derive values rather than synchronize competing flags. Respect subscription cancellation, signal dependencies and async teardown. Do not migrate APIs, state libraries or framework versions as incidental cleanup.
 - For uncertain APIs, use available authoritative version-specific documentation. Keep public questions separate from private project content, no fixed MCP/provider requirement.
 - For maintenance analysis, trace actual imports, templates, selector consumers and the complete changed call chain. Lexical identifier counts do not establish unused imports. Keep boundary validation and shared component ownership. Choose Playwright for interaction, DevTools for console/network/performance evidence and supported symbol navigation only when references are unclear.
+
+For changed Angular component classes, run the angular-member-order mechanical precheck if available. Use the source workspace's TypeScript version. Review candidates where initialization or component behavior may change, or when the user asks for member organization.
 
 ## Load only the affected mode
 

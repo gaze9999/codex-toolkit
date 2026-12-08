@@ -3,7 +3,7 @@ name: projection-check
 description: Measure repeated patterns on round vessels and spacing in railings, windows and grids, isometric axes, perspective vanishing points and foreground occlusion in an image. Measure projected edge lengths and silhouette coverage using visible structural edges and annotated foreground polygons.
 metadata:
   short-description: Measure projection geometry and occlusion
-  version: "0.6.4"
+  version: "0.7.0"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---
@@ -32,6 +32,8 @@ Use simple non-self-intersecting polygons. Occluders and the optional silhouette
 For isometric geometry, provide three distinct parallel families and at least two separated visible lines per family. The three undirected axes should be 60 degrees apart, including after rotation. Direction checks cannot establish equal foreshortening without known equal real-world lengths. For perspective, mark each family as finite (converging) or parallel (vanishing point at infinity). Supply at least three independent lines per finite family. Check one, two or three converging families as the composition requires. Distinct physical directions should have distinct vanishing points. Nearly parallel observations leave a finite point unresolved. Inspect the fitted points, angular residuals and unmeasured directions before describing the scene as a whole.
 
 Line candidate extraction uses the OpenCV detector illustrated in its [upstream sample](https://github.com/opencv/opencv/blob/4.x/samples/cpp/lsd_lines.cpp).
+
+For a parallel scene with measured ground axes, add optional `"ground_axes_deg":[54.05,161.43]` to an isometric scene. Supply angles counter-clockwise from horizontal in display coordinates. The core matches all three observed families to these two axes and vertical within the requested tolerance. Omit this field for the original 60-degree gap test.
 
 ## Detailed analysis
 

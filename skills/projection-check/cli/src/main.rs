@@ -30,6 +30,7 @@ struct Scene {
     #[serde(default)]
     surface_bands: Vec<surface::Band>,
     scale_tolerance_pct: Option<f64>,
+    ground_axes_deg: Option<[f64; 2]>,
 }
 #[derive(Deserialize)]
 struct Family {
@@ -43,6 +44,28 @@ struct Family {
 struct Reference {
     edge: usize,
     length: f64,
+}
+
+/// Match all three observed image-coordinate orientations to distinct expected axes.
+fn axis_error(mut observed: [f64; 3], ground: [f64; 2]) -> f64 {
+    observed.sort_by(f64::total_cmp);
+    let expected = [
+        (-ground[0]).rem_euclid(180.),
+        (-ground[1]).rem_euclid(180.),
+        90.,
+    ];
+    (0..3)
+        .map(|shift| {
+            let mut sorted = expected;
+            sorted.sort_by(f64::total_cmp);
+            (0..3)
+                .map(|i| {
+                    let d = (observed[i] - sorted[(i + shift) % 3]).abs();
+                    d.min(180. - d)
+                })
+                .fold(0., f64::max)
+        })
+        .fold(f64::INFINITY, f64::min)
 }
 
 fn run() -> Result<Value, Box<dyn std::error::Error>> {
@@ -90,6 +113,22 @@ fn run() -> Result<Value, Box<dyn std::error::Error>> {
     if let Some(limit) = scene.scale_tolerance_pct {
         if mode != "isometric" || limit < 0. {
             return Err("invalid scale tolerance".into());
+        }
+    }
+    if let Some(ground) = scene.ground_axes_deg {
+        let diff = |a: f64, b: f64| {
+            let d = (a - b).abs();
+            d.min(180. - d)
+        };
+        if mode != "isometric"
+            || ground
+                .iter()
+                .any(|v| !(0. ..180.).contains(v) || diff(*v, 90.) <= tolerance)
+            || diff(ground[0], ground[1]) <= tolerance
+        {
+            return Err(
+                "expected two distinct ground axes in [0,180), separated from vertical".into(),
+            );
         }
     }
     let mut scales = vec![];
@@ -188,7 +227,14 @@ fn run() -> Result<Value, Box<dyn std::error::Error>> {
                 axes[2] - axes[1],
                 axes[0] + 180. - axes[2],
             ];
-            inconsistent |= gaps.iter().any(|g| (g - 60.).abs() > tolerance);
+            if let Some(ground) = scene.ground_axes_deg {
+                let error = axis_error([axes[0], axes[1], axes[2]], ground);
+                inconsistent |= error > tolerance;
+                report["ground_axes_deg"] = json!(ground);
+                report["max_axis_error_deg"] = json!(error);
+            } else {
+                inconsistent |= gaps.iter().any(|g| (g - 60.).abs() > tolerance);
+            }
             report["axis_gaps_deg"] = json!(gaps);
         }
     } else {
@@ -235,5 +281,15 @@ fn main() {
             eprintln!("Projection check failed: {e}");
             std::process::exit(2)
         }
+    }
+}
+
+#[cfg(test)]
+mod measured_axes_tests {
+    use super::axis_error;
+    #[test]
+    fn matches_orientation_and_rejects_drift() {
+        assert!(axis_error([126., 18.6, 90.], [54., 161.4]) < 0.001);
+        assert!(axis_error([123., 18.6, 90.], [54., 161.4]) > 2.9);
     }
 }
