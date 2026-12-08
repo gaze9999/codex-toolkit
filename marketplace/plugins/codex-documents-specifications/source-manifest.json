@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "e117ef519fd0ab538499d5fe1a62457812ceab83b7ff189fbc214389ec4c8e34",
+      "sha256": "e4a4a4e611087584d973aa548dfce1bfb3bdbe7768ac775816b43193388f34e4",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +13,7 @@
       "source": "assets/branding/plugins/codex-documents-specifications.png"
     },
     "plugin.json": {
-      "sha256": "7819f2ec0e3ee477c91a341444ad21def7d3e4621dd3d81745364da63831606c",
+      "sha256": "f5f0c317413cf118988630bebcf164bc80823492668ea3fac6d7858a61e778ff",
       "source": "plugins/documents-specifications/plugin.json"
     },
     "skills/context-brief/SKILL.md": {
@@ -97,7 +97,7 @@
       "source": "skills/doc-updater/scripts/inspect_notion_sync_target.py"
     },
     "skills/document-production/SKILL.md": {
-      "sha256": "82e23df343186fafc309dcfcc80455a723419fab80b1654e24f39e02b4019100",
+      "sha256": "ff73bb185e8018cca34058c4787f88f118abca9741bfee7eacea36c89a693f4c",
       "source": "skills/document-production/SKILL.md"
     },
     "skills/document-production/agents/openai.yaml": {
@@ -120,6 +120,38 @@
       "sha256": "19a8fbbe3ec6c6cff0ded9bcd1128ec12cc752b5389db36801e3f2e724795563",
       "source": "skills/document-production/assets/icon.svg"
     },
+    "skills/document-production/cli/.gitignore": {
+      "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+      "source": "skills/document-production/cli/.gitignore"
+    },
+    "skills/document-production/cli/Cargo.lock": {
+      "sha256": "b3ee8174283b6508afd6f7b78c14d7507fd9d751b314b66d69d2f93c22b0e28c",
+      "source": "skills/document-production/cli/Cargo.lock"
+    },
+    "skills/document-production/cli/Cargo.toml": {
+      "sha256": "01b3d0b93d18d6c4a127e917ca5aec4720586eec7299a02ee647f6d3c34d493e",
+      "source": "skills/document-production/cli/Cargo.toml"
+    },
+    "skills/document-production/cli/src/apa7.rs": {
+      "sha256": "97f00a90722c4e344005836d0fc4d8b1347ee245046c2e30bdd83ddecf58c8a8",
+      "source": "skills/document-production/cli/src/apa7.rs"
+    },
+    "skills/document-production/cli/src/docx.rs": {
+      "sha256": "7dbda1b33e1e0cf8e9e4c30744322c618e3866574940bcc3ae0d1d5e1b9efdca",
+      "source": "skills/document-production/cli/src/docx.rs"
+    },
+    "skills/document-production/cli/src/main.rs": {
+      "sha256": "c0d0380d66da00dee6b1f2ee8db0f58413f1f2cdd14f2de509ede9a6c338305c",
+      "source": "skills/document-production/cli/src/main.rs"
+    },
+    "skills/document-production/cli/src/mcp.rs": {
+      "sha256": "014fafd8825e8dacebfe7a2bf26a0e08743c420898106ebaf659623009e8af65",
+      "source": "skills/document-production/cli/src/mcp.rs"
+    },
+    "skills/document-production/cli/src/pdf.rs": {
+      "sha256": "5533ec68854c4a3ebc9a36676a5d086cbf9a8bf4209c1e6639a97761ff6ead8e",
+      "source": "skills/document-production/cli/src/pdf.rs"
+    },
     "skills/document-production/references/document-production-guidelines.md": {
       "sha256": "d6d7f59a6deeedb31ff9e5d95a0d2567d8bbb2451134d10d681837fdd06151b6",
       "source": "skills/document-production/references/document-production-guidelines.md"
@@ -129,19 +161,23 @@
       "source": "skills/document-production/references/presentation.md"
     },
     "skills/document-production/requirements.txt": {
-      "sha256": "dce059bb39d30bb83f4c5c798e2396245b27b78f510054277e5b6a92391e8adf",
+      "sha256": "ec78512686a69273d4e771754c14f02a7e673c6af3afecfcd5e274c67235e1f4",
       "source": "skills/document-production/requirements.txt"
     },
+    "skills/document-production/scripts/_validator.py": {
+      "sha256": "d95d8c49181ab946c9b8a670b7097896c2109fb2cfe3b344f7c84a0196a2da14",
+      "source": "skills/document-production/scripts/_validator.py"
+    },
     "skills/document-production/scripts/validate_apa7.py": {
-      "sha256": "483aad04245700335c2f5c88c7c017c3999cd415901cb63aff81dc55ae598956",
+      "sha256": "8339fb15d97f355a2cc00fa11f35535bcaa26460177607ac4eeffc2a446ffe2c",
       "source": "skills/document-production/scripts/validate_apa7.py"
     },
     "skills/document-production/scripts/validate_docx.py": {
-      "sha256": "fdd8beed8ba86435e2101f6b47e928a1eef011ac51412ab44541e33e2ac59047",
+      "sha256": "95feb3c35791880facc067bc3c4ce6d664391a226edec6ce299261cb44f1740f",
       "source": "skills/document-production/scripts/validate_docx.py"
     },
     "skills/document-production/scripts/validate_pdf.py": {
-      "sha256": "78854d0408f9f0c7ba98648a82c8b40ae45273a6165d7e526786726a19f51439",
+      "sha256": "f83d509172956003260d0c7076683e0b97d7a7cb14da0578ca81403d21f66e50",
       "source": "skills/document-production/scripts/validate_pdf.py"
     },
     "skills/license-maintainer/SKILL.md": {
@@ -237,6 +273,6 @@
     "local-documents"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.1",
-  "version": "0.11.4"
+  "toolkit_version": "0.53.0",
+  "version": "0.13.2"
 }

@@ -1,0 +1,19 @@
+[package]
+authors = ["gaze9999"]
+name = "mcp-support"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+repository = "https://github.com/gaze9999/codex-toolkit"
+description = "Bounded stdio and session-scoped report resources for Toolkit MCP servers"
+
+[features]
+reports = []
+
+[dependencies]
+rmcp = { version = "3.12.1", default-features = false, features = ["server", "transport-io"] }
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["io-util", "macros", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }

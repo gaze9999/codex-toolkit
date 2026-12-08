@@ -1,9 +1,22 @@
 use code_health::{report_data, scan, summary, Check, Options, RetainedRange};
+use mcp_support::reports::Reports;
+use mcp_support::{
+    malformed_tool_call,
+    stdio::{self, EndOfInput, Stdio},
+};
 use report_html::output::{write, Emit, Rendered};
+use rmcp::model::{
+    CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, CustomRequest,
+    CustomResult, Implementation, ListResourcesResult, ListToolsResult, PaginatedRequestParams,
+    ReadResourceRequestParams, ReadResourceResponse, ServerCapabilities, ServerConfig, Tool,
+};
+use rmcp::service::RequestContext;
+use rmcp::{ErrorData, RoleServer, ServerHandler};
 use serde_json::{json, Value};
-use std::io::{self, BufRead, Read, Write};
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
+use tokio::sync::Semaphore;
 
 // Large enough for 5000 evidence items with their locations
 const MESSAGE_LIMIT: u64 = 8 * 1024 * 1024;
@@ -57,11 +70,10 @@ fn integer(value: &Value, key: &str) -> Result<usize, String> {
         .ok_or_else(|| format!("{key} requires an integer"))
 }
 
-fn execute(params: &Value, roots: &[PathBuf]) -> Result<Value, String> {
-    if params["name"] != "code_health" {
+fn execute(name: &str, args: &Value, roots: &[PathBuf]) -> Result<Value, String> {
+    if name != "code_health" {
         return Err("Unknown tool".into());
     }
-    let args = &params["arguments"];
     let fields = args.as_object().ok_or("arguments must be an object")?;
     if fields.keys().any(|key| {
         !matches!(
@@ -139,7 +151,7 @@ const INLINE_CANDIDATES: usize = 40;
 
 /// Writes the full report to the system temporary directory and returns the short form: summary,
 /// report paths, counts and the first candidates with their IDs and positions.
-fn compact(report: Value) -> Result<(Value, String), String> {
+fn compact(report: Value, reports: &Reports) -> Result<(Value, String), String> {
     let root = report["root"].as_str().unwrap_or("").to_owned();
     let rendered = Rendered {
         summary: summary(&report),
@@ -192,6 +204,7 @@ fn compact(report: Value) -> Result<(Value, String), String> {
     let result = json!({
         "summary":rendered.summary,
         "reports":{"md":written.files[0],"json":written.files[1]},
+        "resources":reports.register(&written.files),
         "root":report["root"],"files_scanned":report["files_scanned"],"partial":report["partial"],
         "counts":{"unused":count("unused"),"duplicates":count("duplicates"),"complexity":count("complexity"),
             "needs_review":count("needs_review"),"retained":count("retained")},
@@ -204,42 +217,115 @@ fn compact(report: Value) -> Result<(Value, String), String> {
     Ok((result, text))
 }
 
-fn error(id: &Value, code: i32, message: &str) -> Value {
-    json!({"jsonrpc":"2.0","id":id,"error":{"code":code,"message":message}})
+fn tool() -> Result<Tool, ErrorData> {
+    serde_json::from_value(schema()).map_err(|e| ErrorData::internal_error(e.to_string(), None))
 }
 
-fn reply(message: &str, roots: &[PathBuf]) -> Option<Value> {
-    let request: Value = match serde_json::from_str(message) {
-        Ok(value) => value,
-        Err(_) => return Some(error(&Value::Null, -32700, "Parse error")),
-    };
-    let id = &request["id"];
-    let Some(method) = request["method"]
-        .as_str()
-        .filter(|_| request["jsonrpc"] == "2.0")
-    else {
-        return Some(error(id, -32600, "Invalid request"));
-    };
-    request.get("id")?;
-    let params = &request["params"];
-    let result = match method {
-        "initialize" => json!({"protocolVersion":params["protocolVersion"].as_str()
-            .filter(|value| ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"].contains(value))
-            .unwrap_or("2025-06-18"),"serverInfo":{"name":"code-health","version":env!("CARGO_PKG_VERSION")},"capabilities":{"tools":{}}}),
-        "ping" => json!({}),
-        "tools/list" => json!({"tools":[schema()]}),
-        "tools/call" => match execute(params, roots) {
-            Ok(report) => match compact(report) {
-                Ok((result, text)) => {
-                    json!({"structuredContent":result,"content":[{"type":"text","text":text}],"isError":false})
-                }
-                Err(message) => json!({"content":[{"type":"text","text":message}],"isError":true}),
-            },
-            Err(message) => json!({"content":[{"type":"text","text":message}],"isError":true}),
-        },
-        _ => return Some(error(id, -32601, "Method not found")),
-    };
-    Some(json!({"jsonrpc":"2.0","id":id,"result":result}))
+struct Server {
+    roots: Arc<Vec<PathBuf>>,
+    reports: Arc<Reports>,
+    /// Scans run one at a time, which bounds memory use.
+    scans: Arc<Semaphore>,
+}
+
+impl Server {
+    async fn invoke(
+        &self,
+        name: String,
+        args: Value,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
+        let permit = tokio::select! {
+            biased;
+            _ = context.ct.cancelled() => {
+                return Err(ErrorData::internal_error("Request cancelled", None));
+            }
+            permit = self.scans.clone().acquire_owned() => {
+                permit.map_err(|e| ErrorData::internal_error(e.to_string(), None))?
+            }
+        };
+        let roots = self.roots.clone();
+        let reports = self.reports.clone();
+        let outcome = tokio::task::spawn_blocking(move || {
+            let _permit = permit;
+            execute(&name, &args, &roots).and_then(|report| compact(report, &reports))
+        })
+        .await
+        .map_err(|e| ErrorData::internal_error(e.to_string(), None))?;
+        let result = match outcome {
+            Ok((structured, text)) => {
+                let mut result = CallToolResult::success(vec![ContentBlock::text(text)]);
+                result.structured_content = Some(structured);
+                result
+            }
+            Err(message) => CallToolResult::error(vec![ContentBlock::text(message)]),
+        };
+        Ok(result)
+    }
+}
+
+impl ServerHandler for Server {
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(
+            ServerCapabilities::builder()
+                .enable_tools()
+                .enable_resources()
+                .build(),
+        )
+        .with_server_info(Implementation::new(
+            "code-health",
+            env!("CARGO_PKG_VERSION"),
+        ))
+    }
+
+    async fn list_tools(
+        &self,
+        _request: Option<PaginatedRequestParams>,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ListToolsResult, ErrorData> {
+        Ok(ListToolsResult::with_all_items(vec![tool()?]))
+    }
+
+    async fn call_tool(
+        &self,
+        request: CallToolRequestParams,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CallToolResponse, ErrorData> {
+        let args = request.arguments.map_or(Value::Null, Value::Object);
+        self.invoke(request.name.into_owned(), args, context)
+            .await
+            .map(Into::into)
+    }
+
+    async fn on_custom_request(
+        &self,
+        request: CustomRequest,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CustomResult, ErrorData> {
+        malformed_tool_call(
+            request,
+            context.protocol_version(),
+            "Unknown tool",
+            |name, args| self.invoke(name, args, context),
+        )
+        .await
+    }
+
+    async fn list_resources(
+        &self,
+        _request: Option<PaginatedRequestParams>,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ListResourcesResult, ErrorData> {
+        Ok(ListResourcesResult::with_all_items(self.reports.list()?))
+    }
+
+    async fn read_resource(
+        &self,
+        request: ReadResourceRequestParams,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ReadResourceResponse, ErrorData> {
+        Ok(self.reports.read(&request.uri)?.into())
+    }
 }
 
 pub fn serve(roots: Vec<PathBuf>) -> Result<(), String> {
@@ -258,36 +344,25 @@ pub fn serve(roots: Vec<PathBuf>) -> Result<(), String> {
             Ok(root)
         })
         .collect::<Result<Vec<_>, _>>()?;
-    let mut input = io::stdin().lock();
-    let mut output = io::stdout().lock();
-    loop {
-        let mut message = String::new();
-        let size = input
-            .by_ref()
-            .take(MESSAGE_LIMIT + 1)
-            .read_line(&mut message)
-            .map_err(|e| e.to_string())?;
-        if size == 0 {
-            return Ok(());
-        }
-        let response = if size as u64 > MESSAGE_LIMIT {
-            // Drop the rest of the oversized line, answer and keep serving
-            if !message.ends_with('\n') {
-                let mut rest = Vec::new();
-                input
-                    .read_until(b'\n', &mut rest)
-                    .map_err(|e| e.to_string())?;
-            }
-            Some(error(&Value::Null, -32600, "Message exceeds 8 MiB"))
-        } else if message.trim().is_empty() {
-            None
-        } else {
-            reply(&message, &roots)
-        };
-        if let Some(response) = response {
-            writeln!(output, "{response}")
-                .and_then(|_| output.flush())
-                .map_err(|e| e.to_string())?;
-        }
-    }
+    let scans = Arc::new(Semaphore::new(1));
+    let server = Server {
+        roots: Arc::new(roots),
+        reports: Arc::new(Reports::new("code-health-report")),
+        scans: scans.clone(),
+    };
+    stdio::run(async {
+        let (reader, writer) = rmcp::transport::stdio();
+        let io = Stdio::new(
+            reader,
+            writer,
+            MESSAGE_LIMIT,
+            "Message exceeds 8 MiB",
+            EndOfInput::Drain,
+        );
+        let result = io.serve(server).await;
+        // A running call finishes writing its report before the process exits.
+        let idle = scans.acquire().await.map_err(|error| error.to_string())?;
+        drop(idle);
+        result
+    })
 }

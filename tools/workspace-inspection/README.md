@@ -2,7 +2,7 @@
 
 唯讀的目錄比對與驗證證據查詢, Rust 函式庫, CLI 與 stdio MCP 共用同一份核心, 取代原本的 Python 版 workspace core 與 MCP 伺服器
 
-使用 Rust 1.89 以上的 stable 版本建置, 建置時需要同一份儲存庫內的 `tools/report-html`, 執行時無需 Python, Node 套件或網路
+使用 Rust 1.89 以上的 stable 版本建置, 建置時需要同一份儲存庫內的 `tools/report-html` 與 `tools/mcp-support`, 執行時無需 Python, Node 套件或網路
 
 ```sh
 cargo build --locked --release --manifest-path tools/workspace-inspection/Cargo.toml
@@ -109,8 +109,21 @@ workspace-inspection mcp --read-root /path/to/workspace --read-root /path/to/ano
 | `validation_evidence` | `root`, 選用 `limit`, `current` | 摘要, 每次執行一列 (`run`, `started`, 結果筆數, `validity`), 最多 40 筆未通過或已失效的結果 (`attention`), 無法讀取的執行 |
 | `compare_environment` | `source`, `target`, 選用 `includes`, `excludes`, `use_default_excludes`, `max_files` | 摘要, `status`, 各類筆數, 以及每個清單的前 40 筆 |
 
-兩個查詢工具的文字內容是摘要與報告路徑, `reports` 欄位指向寫入系統暫存目錄的 `report.md` 與 `report.json`, 完整結果在 `report.json`, 格式與 `--format json` 相同
+兩個查詢工具的文字內容是摘要與報告路徑, `reports` 欄位指向寫入系統暫存目錄的 `report.md` 與 `report.json`, 完整結果在 `report.json`, 格式與 `--format json` 相同, `resources` 欄位是這兩份報告的 MCP resource URI (`md`, `json`)
 
 工具名稱與參數沿用 Python 版, 查詢結果改為上述的精簡形式, `workspace_status.versions` 回報本工具的版本
 
 MCP 保持受檢查的專案目錄唯讀, 產生報告的工具會在暫存目錄寫入新檔案, 因此標示 `readOnlyHint: false`, `destructiveHint: false` 與 `idempotentHint: false`
+
+### 協定與報告 resource
+
+伺服器使用官方 Rust SDK `rmcp` 3.12.1, 支援 2024-11-05 至 2025-11-25 的 `initialize` 流程與 2026-07-28 的無狀態請求, 工具呼叫一次執行一個, 單一訊息上限 1 MiB
+
+`resources/list` 與 `resources/read` 只提供本次伺服器程序成功呼叫所產生的 `report.md` 與 `report.json`, 內容在報告寫入後立即擷取, 讀取時不開啟任何路徑, 報告檔保留在原處
+
+| 條件 | 行為 |
+| --- | --- |
+| 內容 1 MiB 以內 | 回傳完整內容 |
+| Markdown 超過 1 MiB | 回傳開頭的完整行, 結尾加上 `[partial: ...]`, `_meta.partial` 為 `true` |
+| JSON 超過 1 MiB | 回傳錯誤 -32602, `data.reason` 為 `too_large`, 改讀本機報告檔 |
+| 超過最近 16 次呼叫, 其他程序的 URI 或檔案路徑 | 回傳找不到 resource 的錯誤 |

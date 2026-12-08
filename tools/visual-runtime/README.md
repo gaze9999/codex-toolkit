@@ -5,7 +5,7 @@
 
 ## 建置與安裝
 
-使用 Rust 1.89 以上版本, Setup 以 `cargo install --locked --path <Toolkit>/tools/visual-runtime` 安裝, 也可在 Toolkit 根目錄手動執行同一指令, 執行時不需要 Python
+使用 Rust 1.89 以上版本, Setup 以 `cargo install --locked --path <Toolkit>/tools/visual-runtime` 安裝, 建置時需要同一份儲存庫內的 `tools/mcp-support`, 也可在 Toolkit 根目錄手動執行同一指令, 執行時不需要 Python
 Windows, macOS 與 Linux 使用相同的指令與工具 API, 在目的電腦各自建置, 不複製其他平台的執行檔
 
 ## 使用
@@ -46,6 +46,14 @@ Windows command 改成實際 `visual-runtime.exe` 路徑
 | visual_preview_status | job_id, 只查本程序擁有的工作 |
 | visual_preview_stop | job_id, 只關閉本程序擁有的 listener |
 
+協定握手, stdio 傳輸, 工具探索與分派使用官方 Rust SDK rmcp 3.12.1, 支援 2024-11-05 至 2026-07-28 的協定版本
+單一訊息上限 1 MiB (含換行), 超過時回傳 -32600 並保留連線
+
+visual_preview_start 呼叫帶有 progressToken 時回傳進度通知, 1/2 表示已受理, 2/2 表示預覽就緒, 啟動失敗只有 1/2, 未帶 token 不發送
+尚未就緒的啟動可用 notifications/cancelled 取消, 不建立工作與 listener
+中斷連線時放棄尚未就緒的啟動, 再關閉本次連線擁有的全部預覽
+已完成的預覽只由 visual_preview_stop 或連線結束關閉, 事後送出的取消通知不影響
+
 同一程序可交錯處理不同 root, 已啟動預覽保留當次資產快照, 後續呼叫不會改變既有預覽內容
 8 個預覽上限由同一程序共用, 不依 root 分別增加額度
 程序結束時清理自有預覽, 未知 job 不轉成任意 PID 操作
@@ -57,6 +65,14 @@ Three.js, Angular, Vue, React, Unity 與影片選用依專案需求, 不自動�
 0.3.0 起改為 Rust 執行檔, MCP 由 `visual-runtime mcp` 啟動, 取代原本的 `visual-runtime-mcp`, 工具名稱, 參數與回傳欄位不變
 既有設定把 command 改成新執行檔並加上 `args = ["mcp"]`, 不再需要 Python venv
 
+## 0.4.0 傳輸變更
+
+工具名稱, 參數與成功回傳欄位不變, CLI 指令不變, 協定層的錯誤行為依 SDK
+
+- 無法解析的 JSON 行直接忽略, 原本回傳 -32700
+- arguments 不是物件時回傳 JSON-RPC 錯誤 -32601, 原本回傳 isError 工具結果
+- 一般用戶端需先完成 initialize, 或依 2026-07-28 在每個請求附上協定 _meta
+
 ## 驗證
 
 ```sh
@@ -64,4 +80,4 @@ cargo test --locked --manifest-path tools/visual-runtime/Cargo.toml
 cargo clippy --locked --manifest-path tools/visual-runtime/Cargo.toml --all-targets -- -D warnings
 ```
 
-測試包含實際 loopback HTTP, 越界, Host, 快照, 工作上限與停止行為, 不代表應用程式本身通過畫面或效能驗收
+測試包含實際 loopback HTTP, 越界, Host, 快照, 工作上限與停止行為, 以及實際 stdio 程序的探索, 進度, 工作隔離, 取消與中斷清理, 不代表應用程式本身通過畫面或效能驗收

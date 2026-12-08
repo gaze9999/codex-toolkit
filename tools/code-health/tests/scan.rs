@@ -7,7 +7,7 @@ fn page_markdown(report: &Value) -> String {
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::fs;
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -243,6 +243,47 @@ fn request(id: u32, method: &str, params: Value) -> String {
     json!({"jsonrpc":"2.0","id":id,"method":method,"params":params}).to_string()
 }
 
+/// The two messages a standard client opens a session with.
+fn handshake(version: &str) -> String {
+    let initialize = request(
+        0,
+        "initialize",
+        json!({"protocolVersion":version,"capabilities":{},"clientInfo":{"name":"test","version":"1"}}),
+    );
+    format!("{initialize}\n{{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}}")
+}
+
+/// Replies arrive as each request finishes, so they are found by id.
+fn reply(replies: &[Value], id: impl Into<Value>) -> &Value {
+    let id = id.into();
+    replies
+        .iter()
+        .find(|reply| reply["id"] == id)
+        .unwrap_or_else(|| panic!("no reply {id}: {replies:?}"))
+}
+
+fn mcp(root: &Path, messages: &[String]) -> Vec<Value> {
+    let mut process = Command::new(env!("CARGO_BIN_EXE_code-health"))
+        .args(["mcp", "--allow-root"])
+        .arg(root)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = process.stdin.take().unwrap();
+    for message in messages {
+        writeln!(input, "{message}").unwrap();
+    }
+    drop(input);
+    let output = process.wait_with_output().unwrap();
+    assert!(output.status.success());
+    String::from_utf8(output.stdout)
+        .unwrap()
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect()
+}
+
 #[test]
 fn cli_and_stdio_share_the_same_scan_and_reject_outside_roots() {
     let fixture = Fixture::new();
@@ -267,16 +308,8 @@ fn cli_and_stdio_share_the_same_scan_and_reject_outside_roots() {
     let files = report_files(&cli.stdout);
     let cli = read_json(&files[0]);
     fs::remove_dir_all(files[0].parent().unwrap()).unwrap();
-    let mut process = Command::new(executable)
-        .args(["mcp", "--allow-root"])
-        .arg(&fixture.0)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .spawn()
-        .unwrap();
-    let mut input = process.stdin.take().unwrap();
     let calls = [
-        request(1, "initialize", json!({"protocolVersion":"2025-06-18"})),
+        handshake("2025-06-18"),
         request(2, "tools/list", json!({})),
         request(
             3,
@@ -289,22 +322,24 @@ fn cli_and_stdio_share_the_same_scan_and_reject_outside_roots() {
             json!({"name":"code_health","arguments":{"root":outside.0}}),
         ),
     ];
-    writeln!(input, "{}", calls.join("\n")).unwrap();
-    drop(input);
-    let output = process.wait_with_output().unwrap();
-    assert!(output.status.success());
-    let responses: Vec<Value> = String::from_utf8(output.stdout)
-        .unwrap()
-        .lines()
-        .map(|line| serde_json::from_str(line).unwrap())
-        .collect();
+    let responses = mcp(&fixture.0, &calls);
+    let initialized = &reply(&responses, 0)["result"];
+    assert_eq!(initialized["protocolVersion"], "2025-06-18");
     assert_eq!(
-        responses[1]["result"]["tools"][0]["annotations"]["readOnlyHint"],
-        false
+        initialized["serverInfo"],
+        json!({"name":"code-health","version":env!("CARGO_PKG_VERSION")})
     );
+    let tool = &reply(&responses, 2)["result"]["tools"][0];
+    assert_eq!(tool["name"], "code_health");
+    assert_eq!(
+        tool["annotations"],
+        json!({"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false,"openWorldHint":false})
+    );
+    assert_eq!(tool["inputSchema"]["required"], json!(["root"]));
+    assert_eq!(tool["inputSchema"]["additionalProperties"], false);
     // The tool answers with the same summary and writes the same full result to a report file
-    let short = &responses[2]["result"]["structuredContent"];
-    let text = responses[2]["result"]["content"][0]["text"]
+    let short = &reply(&responses, 3)["result"]["structuredContent"];
+    let text = reply(&responses, 3)["result"]["content"][0]["text"]
         .as_str()
         .unwrap();
     assert!(
@@ -318,7 +353,11 @@ fn cli_and_stdio_share_the_same_scan_and_reject_outside_roots() {
     assert!(PathBuf::from(short["reports"]["md"].as_str().unwrap()).is_file());
     assert!(!saved.starts_with(&fixture.0));
     fs::remove_dir_all(saved.parent().unwrap()).unwrap();
-    assert_eq!(responses[3]["result"]["isError"], true);
+    assert_eq!(reply(&responses, 4)["result"]["isError"], true);
+    assert_eq!(
+        reply(&responses, 4)["result"]["content"][0]["text"],
+        "Scan root is outside the server allowlist"
+    );
     let mut invalid = fixture.options();
     invalid.checks = [Check::Unused].into();
     invalid.entries.push(Path::new("../outside.ts").into());
@@ -549,30 +588,10 @@ fn candidates_carry_stable_ids_and_merge_semantic_evidence() {
 fn mcp_answers_an_oversized_message_and_keeps_serving() {
     let fixture = Fixture::new();
     fixture.put("main.ts", "export const count = () => 1;");
-    let run = |messages: &[String]| -> Vec<Value> {
-        let mut process = Command::new(env!("CARGO_BIN_EXE_code-health"))
-            .args(["mcp", "--allow-root"])
-            .arg(&fixture.0)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .spawn()
-            .unwrap();
-        let mut input = process.stdin.take().unwrap();
-        for message in messages {
-            writeln!(input, "{message}").unwrap();
-        }
-        drop(input);
-        let output = process.wait_with_output().unwrap();
-        assert!(output.status.success());
-        String::from_utf8(output.stdout)
-            .unwrap()
-            .lines()
-            .map(|line| serde_json::from_str(line).unwrap())
-            .collect()
-    };
-    // 5000 evidence items fit in one message
+    // 5000 evidence items fit in one message, close to the limit
+    let note = "n".repeat(1400);
     let items: Vec<Value> = (0..5000)
-        .map(|i| json!({"id":format!("export:src/file{i}.ts#name{i}"),"status":"confirmed","provider":"typescript-language-server"}))
+        .map(|i| json!({"id":format!("export:src/file{i}.ts#name{i}"),"status":"confirmed","provider":"typescript-language-server","note":note}))
         .collect();
     let call = request(
         1,
@@ -580,12 +599,15 @@ fn mcp_answers_an_oversized_message_and_keeps_serving() {
         json!({"name":"code_health","arguments":{"root":fixture.0,"checks":["unused"],
             "evidence":{"schema":"code-health-evidence/1","items":items}}}),
     );
-    assert!(call.len() > 256 * 1024);
-    let replies = run(&[call, request(2, "ping", json!({}))]);
-    assert_eq!(replies.len(), 2);
-    assert_eq!(replies[0]["result"]["isError"], false);
+    assert!(call.len() > 7 * 1024 * 1024 && call.len() < 8 * 1024 * 1024);
+    let replies = mcp(
+        &fixture.0,
+        &[handshake("2025-11-25"), call, request(2, "ping", json!({}))],
+    );
+    assert_eq!(replies.len(), 3);
+    assert_eq!(reply(&replies, 1)["result"]["isError"], false);
     assert_eq!(
-        replies[0]["result"]["structuredContent"]["semantic"]["unmatched"]
+        reply(&replies, 1)["result"]["structuredContent"]["semantic"]["unmatched"]
             .as_array()
             .unwrap()
             .len(),
@@ -593,10 +615,163 @@ fn mcp_answers_an_oversized_message_and_keeps_serving() {
     );
     // A message over the limit gets an error and the next request still works
     let oversized = format!("{{\"padding\":\"{}\"}}", "x".repeat(9 * 1024 * 1024));
-    let replies = run(&[oversized, request(3, "ping", json!({}))]);
-    assert_eq!(replies.len(), 2);
-    assert_eq!(replies[0]["error"]["code"], -32600);
-    assert_eq!(replies[1]["id"], 3);
+    let replies = mcp(
+        &fixture.0,
+        &[
+            handshake("2025-11-25"),
+            oversized,
+            request(3, "ping", json!({})),
+        ],
+    );
+    assert_eq!(replies.len(), 3);
+    assert_eq!(reply(&replies, Value::Null)["error"]["code"], -32600);
+    assert_eq!(reply(&replies, 3)["result"], json!({}));
+}
+
+#[test]
+fn mcp_keeps_protocol_errors_and_negotiates_known_versions() {
+    let fixture = Fixture::new();
+    for version in ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"] {
+        let replies = mcp(&fixture.0, &[handshake(version)]);
+        assert_eq!(reply(&replies, 0)["result"]["protocolVersion"], version);
+    }
+    let replies = mcp(
+        &fixture.0,
+        &[
+            handshake("2025-11-25"),
+            "not json".into(),
+            json!({"id":1,"method":"ping"}).to_string(),
+            String::new(),
+            request(2, "unknown/method", json!({})),
+            request(3, "tools/call", json!({"name":"other","arguments":{}})),
+            request(4, "tools/call", json!({"name":"code_health"})),
+            request(
+                5,
+                "tools/call",
+                json!({"name":"code_health","arguments":{"root":fixture.0,"extra":1}}),
+            ),
+            request(
+                6,
+                "tools/call",
+                json!({"name":"code_health","arguments":[1]}),
+            ),
+        ],
+    );
+    assert_eq!(reply(&replies, Value::Null)["error"]["code"], -32700);
+    assert_eq!(reply(&replies, 1)["error"]["code"], -32600);
+    assert_eq!(reply(&replies, 2)["error"]["code"], -32601);
+    for (id, text) in [
+        (3, "Unknown tool"),
+        (4, "arguments must be an object"),
+        (5, "Unknown argument"),
+        (6, "arguments must be an object"),
+    ] {
+        let result = &reply(&replies, id)["result"];
+        assert_eq!(result["isError"], true);
+        assert_eq!(result["content"][0]["text"], text);
+    }
+    // Closing input before initializing ends the server normally
+    assert!(mcp(&fixture.0, &[]).is_empty());
+}
+
+#[test]
+fn mcp_serves_stateless_requests_of_the_2026_protocol() {
+    let fixture = Fixture::new();
+    fixture.put("main.ts", "export const count = () => 1;");
+    let meta = json!({"io.modelcontextprotocol/protocolVersion":"2026-07-28",
+        "io.modelcontextprotocol/clientInfo":{"name":"test","version":"1"},
+        "io.modelcontextprotocol/clientCapabilities":{}});
+    let replies = mcp(
+        &fixture.0,
+        &[
+            request(1, "server/discover", json!({"_meta":meta})),
+            request(
+                2,
+                "tools/call",
+                json!({"_meta":meta,"name":"code_health","arguments":{"root":fixture.0}}),
+            ),
+        ],
+    );
+    assert!(reply(&replies, 1)["result"]["supportedVersions"]
+        .as_array()
+        .unwrap()
+        .contains(&json!("2026-07-28")));
+    let result = &reply(&replies, 2)["result"];
+    assert_eq!(result["isError"], false);
+    let saved = PathBuf::from(
+        result["structuredContent"]["reports"]["json"]
+            .as_str()
+            .unwrap(),
+    );
+    fs::remove_dir_all(saved.parent().unwrap()).unwrap();
+}
+
+#[test]
+fn mcp_lists_and_reads_only_the_reports_of_its_own_calls() {
+    let fixture = Fixture::new();
+    fixture.put("main.ts", "export const count = () => 1;");
+    let mut process = Command::new(env!("CARGO_BIN_EXE_code-health"))
+        .args(["mcp", "--allow-root"])
+        .arg(&fixture.0)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = process.stdin.take().unwrap();
+    let mut output = BufReader::new(process.stdout.take().unwrap()).lines();
+    let mut next = || -> Value { serde_json::from_str(&output.next().unwrap().unwrap()).unwrap() };
+    writeln!(input, "{}", handshake("2025-11-25")).unwrap();
+    assert!(next()["result"]["capabilities"]["resources"].is_object());
+    let mut ask = |id: u32, method: &str, params: Value| -> Value {
+        writeln!(input, "{}", request(id, method, params)).unwrap();
+        let reply = next();
+        assert_eq!(reply["id"], id);
+        reply
+    };
+    assert_eq!(
+        ask(1, "resources/list", json!({}))["result"]["resources"],
+        json!([])
+    );
+    let call = ask(
+        2,
+        "tools/call",
+        json!({"name":"code_health","arguments":{"root":fixture.0}}),
+    );
+    let short = &call["result"]["structuredContent"];
+    let listed = ask(3, "resources/list", json!({}))["result"]["resources"].clone();
+    assert_eq!(listed.as_array().unwrap().len(), 2);
+    for (id, format, mime) in [(4, "md", "text/markdown"), (5, "json", "application/json")] {
+        let uri = short["resources"][format].as_str().unwrap();
+        assert!(uri.starts_with("code-health-report://"));
+        assert!(!uri.contains(fixture.0.file_name().unwrap().to_str().unwrap()));
+        assert!(listed
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|row| row["uri"] == uri));
+        let path = PathBuf::from(short["reports"][format].as_str().unwrap());
+        let content =
+            ask(id, "resources/read", json!({"uri":uri}))["result"]["contents"][0].clone();
+        assert_eq!(content["mimeType"], mime);
+        assert_eq!(content["text"], fs::read_to_string(&path).unwrap());
+    }
+    // A path or a made-up URI is refused, including the local report path itself
+    let path = short["reports"]["json"].as_str().unwrap();
+    for (id, uri) in [
+        (6, path.to_owned()),
+        (7, format!("file://{path}")),
+        (
+            8,
+            "code-health-report://0000000000000000/1/report.json".into(),
+        ),
+    ] {
+        assert!(ask(id, "resources/read", json!({"uri":uri}))["error"].is_object());
+    }
+    drop(input);
+    assert!(process.wait().unwrap().success());
+    let saved = PathBuf::from(path);
+    assert!(saved.is_file());
+    fs::remove_dir_all(saved.parent().unwrap()).unwrap();
 }
 
 #[test]

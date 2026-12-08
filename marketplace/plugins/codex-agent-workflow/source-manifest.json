@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "0b6cf95f8cf46b4ed8e66b2ed3ec4fef88fe6fc2415b066f67ba5bd609a4ca5f",
+      "sha256": "6e2e7a6d4ae2bf4cee9da3dff20e825123914666d4c45c1a63bc08f765e3333b",
       "source": null
     },
     "LICENSE": {
@@ -13,11 +13,11 @@
       "source": "assets/branding/plugins/codex-agent-workflow.png"
     },
     "plugin.json": {
-      "sha256": "54312c6b1d96f1b4e5b153c9740d206482a2179719ecd2dbcb51484a68d82a59",
+      "sha256": "0c1b3a98af3000ee36d06f1e81cf4af64ab6613136fe200e83f20402c2cad637",
       "source": "plugins/agent-workflow/plugin.json"
     },
     "skills/agent-governance/SKILL.md": {
-      "sha256": "c4c1b6e7e4b52ca0dddcd6ca93b4b6bb3d7abefabeee7f2b5c2f7c2785da892e",
+      "sha256": "6e5773e4d8649aa4d8c90e0b9ecf611c1ac9fd26bcd433f8ae127f0e49c9348d",
       "source": "skills/agent-governance/SKILL.md"
     },
     "skills/agent-governance/agents/openai.yaml": {
@@ -101,7 +101,7 @@
       "source": "skills/agent-governance/references/agent-terminology.md"
     },
     "skills/agent-governance/references/component-authoring.md": {
-      "sha256": "561f41b011baa7ef72a5242b2ebe407874a0062565af6f56f1912727f8282d0f",
+      "sha256": "4ae5332e62755741f225389b0b3ada798a363ba5c6f6e8cd3c6b619bada38237",
       "source": "skills/agent-governance/references/component-authoring.md"
     },
     "skills/agent-governance/references/context-continuity.md": {
@@ -335,6 +335,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.1",
-  "version": "0.6.12"
+  "toolkit_version": "0.53.0",
+  "version": "0.6.13"
 }

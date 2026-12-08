@@ -96,13 +96,21 @@ git_tree = Path(candidate["tree"])
 subprocess.run(["git","-C",str(git_tree),"add","-f","__pycache__/demo.cpython-313.pyc"],env=env,check=True)
 assert apply(fresh,[candidate],1)["counts"] == {"skipped":1}
 # Local stdio discovery, scan and read-only recovery use the same executable.
-calls = [{"method":"initialize","params":{"protocolVersion":"2025-06-18"}},{"method":"tools/list"},
-         {"method":"tools/call","params":{"name":"scan_artifacts","arguments":{"workspace":[str(repo)],"out":str(reports)}}},
-         {"method":"tools/call","params":{"name":"report_artifacts","arguments":{"run":str(partial)}}}]
-wire = "".join(json.dumps({"jsonrpc":"2.0","id":i,**call})+"\n" for i,call in enumerate(calls))
-r = subprocess.run([str(exe),"mcp"],input=wire,env=env,text=True,encoding="utf-8",capture_output=True,check=True)
-responses = [json.loads(line)["result"] for line in r.stdout.splitlines()]
+def mcp(*calls):
+    initialize = {"jsonrpc":"2.0","id":0,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"acceptance","version":"0"}}}
+    messages = [initialize, {"jsonrpc":"2.0","method":"notifications/initialized"}]
+    messages += [{"jsonrpc":"2.0","id":i,**call} for i, call in enumerate(calls, 1)]
+    wire = "".join(json.dumps(message)+"\n" for message in messages)
+    r = subprocess.run([str(exe),"mcp"],input=wire,env=env,text=True,encoding="utf-8",capture_output=True,check=True)
+    results = {v["id"]: v["result"] for v in map(json.loads, r.stdout.splitlines())}
+    return [results[i] for i in range(len(calls) + 1)]
+
+
+responses = mcp({"method":"tools/list"},
+                {"method":"tools/call","params":{"name":"scan_artifacts","arguments":{"workspace":[str(repo)],"out":str(reports)}}},
+                {"method":"tools/call","params":{"name":"report_artifacts","arguments":{"run":str(partial)}}})
 assert len(responses[1]["tools"]) == 3 and all(not v["isError"] for v in responses[2:])
+assert all(v["structuredContent"] == json.loads(v["content"][0]["text"]) for v in responses[2:])
 # Exercise selection validity and permanent deletion over the stdio entry as well.
 older.write_bytes(b"second rotation")
 again=cli(*args)
@@ -110,9 +118,7 @@ items=json.loads(Path(again["json"]).read_bytes())["items"]
 old=next(r for r in items if r["rule"]=="setup-rotation" and r["selectable"])
 selection=base/"mcp-selection.json"
 selection.write_text(json.dumps({"batch":again["batch"],"ids":[old["id"]]}),encoding="utf-8")
-call={"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"apply_artifacts","arguments":{"report":again["json"],"selection":str(selection),"out":str(reports)}}}
-reply=subprocess.run([str(exe),"mcp"],input=json.dumps(call)+"\n",env=env,text=True,encoding="utf-8",capture_output=True,check=True)
-result_data=json.loads(reply.stdout)["result"]
+result_data=mcp({"method":"tools/call","params":{"name":"apply_artifacts","arguments":{"report":again["json"],"selection":str(selection),"out":str(reports)}}})[1]
 assert not result_data["isError"] and json.loads(result_data["content"][0]["text"])["counts"]=={"deleted":1}
 assert not older.exists() and newer.is_file()
 # Preserve a file substituted since the scan, even with equal length and mtime.

@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "48ea464cbe18b2e6a72089d5049318f77d61f5351323d362115f56861d123f4e",
+      "sha256": "c4c55cdff8421b0e9d2f133a85b9cfeea2ab45556a3b6abfaa9dde4d4a1150d9",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +13,7 @@
       "source": "assets/branding/plugins/codex-frontend-engineering.png"
     },
     "plugin.json": {
-      "sha256": "bca9871973f665bb3e26fe3c74c535ac62f745cf40bc0f6e70f88c5e9f87660f",
+      "sha256": "d08b4b33087025aee2f9cc5eb7b522ee5f10ee972e7adf1f28d69753f1c563f0",
       "source": "plugins/frontend-engineering/plugin.json"
     },
     "resources/references/angular-style.md": {
@@ -21,7 +21,7 @@
       "source": "plugins/frontend-engineering/resources/references/angular-style.md"
     },
     "skills/angular-development/SKILL.md": {
-      "sha256": "d6525be396de644dbfbb4ee3fe00cc612f99680e2bf11ddf51be7aac35e9aad2",
+      "sha256": "c9411ff45a3f6f8407a8e069963e0a43a4517e0bebb6e784e619b2ffc7b072e6",
       "source": "skills/angular-development/SKILL.md"
     },
     "skills/angular-development/agents/openai.yaml": {
@@ -45,7 +45,7 @@
       "source": "skills/angular-development/assets/icon.svg"
     },
     "skills/angular-development/references/angular-style.md": {
-      "sha256": "eaea26ed124b7115471caf29a4947f4f166e67c5d5e5a27ff5a7c5b535aff4c2",
+      "sha256": "c2ac8c0e14d3cd8e8052a27289f2c7192b58c683331686c00b21101d6ae3eb9e",
       "source": "skills/angular-development/references/angular-style.md"
     },
     "skills/angular-development/references/architecture.md": {
@@ -53,11 +53,11 @@
       "source": "skills/angular-development/references/architecture.md"
     },
     "skills/angular-development/references/code-maintainability.md": {
-      "sha256": "e6498936e9bc439c9c700b786a0e4c1b28fb1657fb26a44d513b21a11b0c09e5",
+      "sha256": "d89e324b2e84b6bb6f81bc44e6a9d49a69cd34af05fcf4bc44ed5e354d9ea2a0",
       "source": "skills/angular-development/references/code-maintainability.md"
     },
     "skills/angular-development/references/component-behavior.md": {
-      "sha256": "7648df25599cad3b975e3438ef026dcc15e50910b36861d1f881b22fc11fe51c",
+      "sha256": "6fa7db62682c7962c0d3dff64d479d0879373d2a3c7368bbee356ee0493db6d8",
       "source": "skills/angular-development/references/component-behavior.md"
     },
     "skills/angular-development/references/maintainability-review.md": {
@@ -194,6 +194,6 @@
     "spartan"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.1",
-  "version": "0.12.1"
+  "toolkit_version": "0.53.0",
+  "version": "0.12.2"
 }

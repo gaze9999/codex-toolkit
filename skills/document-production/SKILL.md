@@ -3,7 +3,7 @@ name: document-production
 description: Create requested downloadable PDF, DOCX or Markdown artifacts from supplied content and sources. Use for finished document delivery, not chat-only drafts, source extraction or repository README/license maintenance.
 metadata:
   short-description: Default-PDF document production pipeline with DOCX and Markdown support
-  version: "0.4.25"
+  version: "0.6.2"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---
@@ -39,6 +39,30 @@ For teaching order, purpose-specific outline references, examples/images and exp
 
 ## On-demand verification
 
-When a compatible Python runtime is available, resolve and run the matching validator relative to this Skill: `scripts/validate_pdf.py`, `scripts/validate_docx.py` or `scripts/validate_apa7.py`. For Markdown, run `markdown-checks validate <file>` when that CLI is installed. Otherwise use equivalent available inspection and report the bundled validator as not run. Install optional tooling only with user authorization. When rendering or another check cannot be completed, mark it unverified with the reason rather than claiming success.
+Run the bundled [document validator](cli/Cargo.toml) from this Skill directory. Use an existing compatible `document-validator` build or use Cargo with Rust 1.89 or newer. The existing `scripts/validate_pdf.py`, `scripts/validate_docx.py` and `scripts/validate_apa7.py` commands also forward to the Rust CLI. In the examples, replace the build cache and input paths with your own.
+
+```sh
+cargo run --locked --manifest-path cli/Cargo.toml --target-dir "/path/to/build-cache" -- pdf "document.pdf"
+cargo run --locked --manifest-path cli/Cargo.toml --target-dir "/path/to/build-cache" -- docx "document.docx"
+cargo run --locked --manifest-path cli/Cargo.toml --target-dir "/path/to/build-cache" -- apa7 "canonical.md"
+```
+
+The PDF command checks basic structure. The DOCX command inspects heading styles, fields and repeat-header flags inside the OOXML package. The APA 7 command checks citation signals in Markdown or plain text. Add `--require-doi` to fail when no DOI is detected. The commands return 0 for a completed check without failures, 1 for a failed check, and 2 for an invocation or input error. Warnings alone do not fail a check. Inspect the rendered PDF or DOCX when available.
+
+For Markdown structure, run `markdown-checks validate <file>` when available. Use equivalent available inspection when a validator is unavailable, and report which checks ran and what remains unverified. Install optional tooling only with user authorization.
 
 In the final response, list only deliverable links, formats, completed checks, and unverified items.
+
+### MCP (stdio)
+
+Build once, then configure the client to start the binary with one approved absolute directory:
+
+```sh
+cargo build --release --locked --manifest-path cli/Cargo.toml --target-dir "/path/to/build-cache"
+```
+
+```json
+{"command": "/path/to/build-cache/release/document-validator", "args": ["mcp", "--root", "/absolute/approved/directory"]}
+```
+
+Tools: `document_validate_pdf`, `document_validate_docx`, `document_validate_apa7`. Each takes `path` (relative to the root, or absolute inside it); APA 7 also takes `require_doi`. Results contain `verdict`, `exit_code`, `failures`, `warnings` and `checks` (`severity`, `check`, `detail`). A failed or invalid document is a normal result. Rejected arguments, inaccessible paths and budget overruns set `isError`. Each MCP call reads up to 32 MiB of file data and 16 MiB per decompressed DOCX XML part, with a 16 KiB result budget. The server reads files inside the approved root and performs up to two validations concurrently.

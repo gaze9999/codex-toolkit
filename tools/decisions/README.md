@@ -4,7 +4,7 @@
 
 ## 建置
 
-使用 Rust 1.89 以上版本, Setup 以 `cargo install --locked --path <Toolkit>/tools/decisions` 安裝, 也可在 Toolkit 根目錄手動執行同一指令, 執行時不需要 Python
+使用 Rust 1.89 以上版本, Setup 以 `cargo install --locked --path <Toolkit>/tools/decisions` 安裝, 建置時需要同一份儲存庫內的 `tools/mcp-support`, 也可在 Toolkit 根目錄手動執行同一指令, 執行時不需要 Python
 
 ## 離線使用
 
@@ -62,6 +62,10 @@ env_vars = ["OPENAI_API_KEY"]
 Windows 使用實際 `decisions.exe` 路徑, 若選 access token 則將 env_vars 改成該變數
 工具為 `decisions_status`, `decisions_validate(request)`, `decisions_evaluate(request, approved=false)`, `approved` 必須是 JSON boolean
 `approved=true` 表示呼叫端已確認本次授權, 不會自行取得授權
+
+stdio 服務使用官方 Rust SDK (rmcp 3.12.1), 用戶端依 MCP 標準初始化, 單一訊息上限 4 MiB\
+工具結果同時提供 `structuredContent` 與相同內容的 JSON 文字, 參數錯誤以 `isError` 回傳, 格式與方法錯誤以 JSON-RPC error 回傳\
+工具呼叫依序執行, 開始前已取消的請求不會送出, 已送出的請求結果不明時不要自行重送
 
 | 項目 | 本版支援與界線 |
 | --- | --- |

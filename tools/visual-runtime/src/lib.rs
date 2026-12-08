@@ -331,6 +331,17 @@ pub struct Previews {
 
 impl Previews {
     pub fn start(&self, workspace: &Workspace, entry: &str, files: &[String]) -> Checked<Value> {
+        self.start_unless(workspace, entry, files, &|| false)
+    }
+
+    /// `start` that gives up with `cancelled` before a listener exists once the caller does.
+    pub(crate) fn start_unless(
+        &self,
+        workspace: &Workspace,
+        entry: &str,
+        files: &[String],
+        cancelled: &dyn Fn() -> bool,
+    ) -> Checked<Value> {
         let mut unique = files.to_vec();
         unique.sort();
         unique.dedup();
@@ -350,6 +361,9 @@ impl Previews {
             if hidden || !ALLOWED.contains(&suffix(name).as_str()) {
                 return Err(Problem("unsupported_asset"));
             }
+            if cancelled() {
+                return Err(Problem("cancelled"));
+            }
             let raw = workspace.read(name, MAX_FILE)?;
             total += raw.len();
             if total > MAX_MANIFEST {
@@ -361,6 +375,10 @@ impl Previews {
             return Err(Problem("invalid_entry"));
         }
         let mut jobs = self.jobs.lock().map_err(|_| Problem("job_state"))?;
+        // Last exit before the job exists; waiting for the lock may have outlived the caller.
+        if cancelled() {
+            return Err(Problem("cancelled"));
+        }
         if jobs.len() >= MAX_JOBS {
             return Err(Problem("job_limit"));
         }

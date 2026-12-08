@@ -1,24 +1,61 @@
 mod fit;
 mod geometry;
+mod image;
+mod mcp;
+mod motif;
 mod spacing;
 mod surface;
 mod tracks;
+use clap::{Parser, ValueEnum};
 use geometry::{Edge, Point, Polygon};
+use opencv::prelude::*;
 use serde::Deserialize;
 use serde_json::{json, Value};
-use std::io::{self, BufRead, Read};
+use std::{fs, path::PathBuf};
 
-#[derive(Deserialize)]
-struct Request {
-    size: [usize; 2],
-    mode: String,
-    tolerance: f64,
-    #[serde(default)]
-    refine: bool,
-    #[serde(default)]
-    segments: Vec<Edge>,
-    scene: Scene,
+#[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
+enum Mode {
+    Detect,
+    Isometric,
+    Perspective,
+    Surface,
 }
+
+impl Mode {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Detect => "detect",
+            Self::Isometric => "isometric",
+            Self::Perspective => "perspective",
+            Self::Surface => "surface",
+        }
+    }
+}
+
+#[derive(Parser)]
+#[command(
+    version,
+    about = "Measure annotated projected edges and foreground occlusion in image pixels",
+    after_help = "Run `projection-check mcp --root ABSOLUTE_DIR` to serve MCP over stdio"
+)]
+struct Args {
+    #[arg(value_enum)]
+    mode: Mode,
+    image: PathBuf,
+    /// Target edges and foreground polygons (JSON)
+    #[arg(long)]
+    scene: Option<PathBuf>,
+    /// Angular tolerance in degrees
+    #[arg(long, default_value_t = 3., allow_negative_numbers = true)]
+    tolerance: f64,
+    /// Foreground boundary uncertainty radius for area (0 to 32 px)
+    #[arg(long, default_value_t = 0, value_parser = clap::value_parser!(i32).range(0..=32))]
+    boundary_px: i32,
+    /// Fit edge directions to local contrast across all exposed spans
+    #[arg(long)]
+    refine: bool,
+}
+
 #[derive(Deserialize)]
 struct Scene {
     #[serde(default)]
@@ -29,9 +66,19 @@ struct Scene {
     spacing: Vec<spacing::Row>,
     #[serde(default)]
     surface_bands: Vec<surface::Band>,
+    #[serde(default, deserialize_with = "present")]
+    silhouette: Option<Polygon>,
     scale_tolerance_pct: Option<f64>,
     ground_axes_deg: Option<[f64; 2]>,
 }
+
+// Some fields may be omitted but require a value when present.
+fn present<'de, D: serde::Deserializer<'de>, T: Deserialize<'de>>(
+    d: D,
+) -> Result<Option<T>, D::Error> {
+    T::deserialize(d).map(Some)
+}
+
 #[derive(Deserialize)]
 struct Family {
     name: String,
@@ -68,24 +115,42 @@ fn axis_error(mut observed: [f64; 3], ground: [f64; 2]) -> f64 {
         .fold(f64::INFINITY, f64::min)
 }
 
-fn run() -> Result<Value, Box<dyn std::error::Error>> {
-    let mut input = io::stdin().lock();
-    let mut header = String::new();
-    input.read_line(&mut header)?;
-    let Request {
-        size: [w, h],
-        mode,
-        tolerance,
-        refine,
-        scene,
-        segments,
-    } = serde_json::from_str(&header)?;
-    if !matches!(mode.as_str(), "perspective" | "isometric" | "surface")
-        || !(0. < tolerance && tolerance < 30.)
-    {
-        return Err("invalid mode or tolerance".into());
+fn run(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
+    let gray = image::decode(&args.image)?;
+    if args.mode == Mode::Detect {
+        return Ok(detect(&gray)?);
     }
-    if mode == "surface"
+    let scene_path = args
+        .scene
+        .as_ref()
+        .filter(|_| valid_tolerance(args.tolerance))
+        .ok_or("Supply --scene and a tolerance between 0 and 30 degrees")?;
+    let scene = serde_json::from_str(&fs::read_to_string(scene_path)?)?;
+    measure(&args, &gray, scene)
+}
+
+fn detect(gray: &Mat) -> opencv::Result<Value> {
+    let size = [gray.cols(), gray.rows()];
+    let candidates = image::segments(gray)?;
+    Ok(json!({"mode":Mode::Detect.name(),"size":size,"candidates":candidates}))
+}
+
+fn valid_tolerance(degrees: f64) -> bool {
+    (0. < degrees) && (degrees < 30.)
+}
+
+fn measure(args: &Args, gray: &Mat, scene: Scene) -> Result<Value, Box<dyn std::error::Error>> {
+    let mut report = analyze(args, gray, scene)?;
+    report["mode"] = json!(args.mode.name());
+    report["size"] = json!([gray.cols(), gray.rows()]);
+    Ok(report)
+}
+
+fn analyze(args: &Args, gray: &Mat, scene: Scene) -> Result<Value, Box<dyn std::error::Error>> {
+    let mode = args.mode.name();
+    let tolerance = args.tolerance;
+    let [w, h] = [gray.cols() as usize, gray.rows() as usize];
+    if args.mode == Mode::Surface
         && (scene.surface_bands.is_empty()
             || !scene.families.is_empty()
             || !scene.spacing.is_empty())
@@ -93,23 +158,14 @@ fn run() -> Result<Value, Box<dyn std::error::Error>> {
         return Err("surface mode requires surface bands only".into());
     }
     let valid = |p: &Point| (0.0..w as f64).contains(&p[0]) && (0.0..h as f64).contains(&p[1]);
-    for m in &scene.occluders {
-        if m.len() < 3 || !m.iter().all(valid) {
-            return Err("invalid occluder".into());
-        }
-    }
-    let mut evidence = vec![];
-    input.read_to_end(&mut evidence)?;
-    let pixels = w.checked_mul(h).ok_or("invalid dimensions")?;
-    if pixels.checked_mul(1 + usize::from(refine) + usize::from(!scene.surface_bands.is_empty()))
-        != Some(evidence.len())
-        || w == 0
-        || h == 0
-    {
-        return Err("invalid evidence dimensions".into());
-    }
-    let (evidence, extra) = evidence.split_at(pixels);
-    let (gradients, gray) = extra.split_at(pixels * usize::from(refine));
+    let foreground = image::raster(gray.size()?, &scene.occluders)?;
+    let (evidence, strength) = image::edge_evidence(gray, &foreground)?;
+    let evidence = evidence.data_typed::<u8>()?;
+    let gradients = if args.refine {
+        strength.data_typed::<u8>()?
+    } else {
+        &[]
+    };
     if let Some(limit) = scene.scale_tolerance_pct {
         if mode != "isometric" || limit < 0. {
             return Err("invalid scale tolerance".into());
@@ -241,20 +297,27 @@ fn run() -> Result<Value, Box<dyn std::error::Error>> {
         insufficient |= !has_finite;
     }
     if !scene.spacing.is_empty() {
+        let segments = image::segments(gray)?;
         let rows: Result<Vec<_>, _> = scene
             .spacing
             .iter()
-            .map(|r| r.measure(&mode, [w, h], evidence, &scene.occluders, &segments))
+            .map(|r| r.measure(mode, [w, h], evidence, &scene.occluders, &segments))
             .collect();
         report["spacing"] = json!(rows?);
     }
     if !scene.surface_bands.is_empty() {
-        let bands: Result<Vec<_>, _> = scene
-            .surface_bands
-            .iter()
-            .map(|b| b.measure([w, h], gray, &scene.occluders))
-            .collect();
-        report["surface_bands"] = json!(bands?);
+        let images = image::surface_images(gray, &foreground)?;
+        let tracking = images.tracking().data_typed::<u8>()?;
+        let mut bands = Vec::with_capacity(scene.surface_bands.len());
+        for spec in &scene.surface_bands {
+            let mut band = spec.measure([w, h], tracking, &scene.occluders)?;
+            motif::review(gray, &images, spec, &mut band)?;
+            bands.push(band);
+        }
+        report["surface_bands"] = json!(bands);
+    }
+    if let Some(silhouette) = scene.silhouette {
+        report["area"] = image::area(&foreground, silhouette, args.boundary_px)?;
     }
     report["families"] = json!(families);
     report["status"] = json!(if inconsistent {
@@ -275,7 +338,13 @@ fn run() -> Result<Value, Box<dyn std::error::Error>> {
     Ok(report)
 }
 fn main() {
-    match run() {
+    // The server has its own options. Measurement arguments keep their original grammar.
+    let mut arguments = std::env::args_os().skip(1);
+    if arguments.next().is_some_and(|first| first == "mcp") {
+        mcp::main(arguments);
+        return;
+    }
+    match run(Args::parse()) {
         Ok(report) => println!("{report}"),
         Err(e) => {
             eprintln!("Projection check failed: {e}");

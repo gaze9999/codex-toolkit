@@ -12,7 +12,7 @@ Read when adding or changing an owned Skill, executable helper, Plugin, MCP adap
 | Conditional schema, procedure, examples or troubleshooting | Linked `references/` with an explicit loading condition |
 | Template or input copied into an output | `assets/`, read only when needed |
 | Repeated deterministic processing or reliable external-tool operation | Executable helper, not prose pretending to perform the operation |
-| Independently useful processing for both people and agents | Versioned Python core and CLI in the public toolkit's Python tools area |
+| Independently useful processing for both people and agents | Versioned core and CLI in the owning repository. Use its supported runtime and native package manifest. |
 | Related installable workflows sharing dependencies or update needs | Plugin, generated from canonical Skills/resources |
 | Native structured discovery, guarded client access, resources or notifications | Thin MCP adapter around the same core when the client needs that capability |
 | Selection and distribution of Plugins | Marketplace catalog, not an additional executable core |
@@ -121,7 +121,7 @@ Use these findings when an instruction/Skill change needs effectiveness evaluati
 
 ## Version and publication decisions
 
-Follow the component's established version scheme and current official platform rules. SemVer describes public compatibility, not a release schedule: breaking interfaces require major, compatible features minor, compatible fixes patch; define an explicit policy for pre-1.0 stability. Use package-native version syntax, including Python's version rules. Skill, Plugin, core and aggregate release versions are independent. Do not bump every component for unrelated CI or documentation changes.
+Follow the component's established version scheme and current official platform rules. SemVer describes public compatibility, not a release schedule: breaking interfaces require major, compatible features minor, compatible fixes patch; define an explicit policy for pre-1.0 stability. Keep the component name, version, author and repository in its native metadata. Where the CLI or MCP reports a version, read it from that source. For a runtime migration, update build requirements, invocation and index links, then compare the generated package with its source. Skill, Plugin, core and aggregate release versions are independent. Do not bump every component for unrelated CI or documentation changes.
 
 Keep publication authorization separate from version edits, preparation and installation. Use the actual user/project definitions of delivery shorthand. A commit/push request does not authorize a Tag or Release. Apply release delivery only through the actual project's policy; documentation-only repositories may publish through a branch instead. Community examples inform cadence and communication, not mandatory release branches or automatic publication. Use an available packaging-acceptance workflow's conditional Tag guidance for version checkpoints or authorized Tag delivery.
 

@@ -1,6 +1,6 @@
 use serde_json::{json, Value};
 use std::fs;
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -500,7 +500,8 @@ fn mcp_serves_three_read_only_tools_within_read_roots() {
         .unwrap();
     let call = |id: u32, name: &str, arguments: Value| json!({"jsonrpc":"2.0","id":id,"method":"tools/call","params":{"name":name,"arguments":arguments}});
     let requests = [
-        json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}),
+        json!({"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18",
+            "capabilities":{},"clientInfo":{"name":"test","version":"1"}}}),
         json!({"jsonrpc":"2.0","method":"notifications/initialized"}),
         json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}),
         call(3, "workspace_status", json!({})),
@@ -537,7 +538,15 @@ fn mcp_serves_three_read_only_tools_within_read_roots() {
         .collect();
     assert_eq!(replies.len(), requests.len() - 1);
     let reply = |id: u32| &replies.iter().find(|reply| reply["id"] == id).unwrap()["result"];
-    assert_eq!(reply(1)["serverInfo"]["name"], "Workspace Inspection");
+    assert_eq!(
+        reply(1)["serverInfo"],
+        json!({"name":"Workspace Inspection","version":env!("CARGO_PKG_VERSION")})
+    );
+    assert_eq!(reply(1)["protocolVersion"], "2025-06-18");
+    assert!(reply(1)["instructions"]
+        .as_str()
+        .unwrap()
+        .starts_with("Project trees are read-only"));
     let names: Vec<&str> = reply(2)["tools"]
         .as_array()
         .unwrap()
@@ -620,6 +629,83 @@ fn mcp_serves_three_read_only_tools_within_read_roots() {
         cli(&["mcp", "--read-root", "relative"]).status.code(),
         Some(2)
     );
+}
+
+#[test]
+fn mcp_lists_and_reads_only_the_reports_of_its_own_calls() {
+    let (source, target) = trees();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_workspace-inspection"))
+        .args([
+            "mcp",
+            "--read-root",
+            &source.path(""),
+            "--read-root",
+            &target.path(""),
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = child.stdin.take().unwrap();
+    let mut output = BufReader::new(child.stdout.take().unwrap()).lines();
+    let mut id = 0;
+    let mut ask = |method: &str, params: Value| -> Value {
+        id += 1;
+        let request = json!({"jsonrpc":"2.0","id":id,"method":method,"params":params});
+        writeln!(input, "{request}").unwrap();
+        let reply: Value = serde_json::from_str(&output.next().unwrap().unwrap()).unwrap();
+        assert_eq!(reply["id"], id);
+        reply
+    };
+    let initialized = ask(
+        "initialize",
+        json!({"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"test","version":"1"}}),
+    );
+    assert!(initialized["result"]["capabilities"]["resources"].is_object());
+    // The status call writes no report, so it adds no resource
+    ask("tools/call", json!({"name":"workspace_status"}));
+    assert_eq!(
+        ask("resources/list", json!({}))["result"]["resources"],
+        json!([])
+    );
+    let call = ask(
+        "tools/call",
+        json!({"name":"compare_environment","arguments":{"source":source.path(""),"target":target.path("")}}),
+    );
+    let short = &call["result"]["structuredContent"];
+    let listed = ask("resources/list", json!({}))["result"]["resources"].clone();
+    assert_eq!(listed.as_array().unwrap().len(), 2);
+    for format in ["md", "json"] {
+        let uri = short["resources"][format].as_str().unwrap();
+        assert!(uri.starts_with("workspace-inspection-report://"));
+        let path = short["reports"][format].as_str().unwrap();
+        let read = ask("resources/read", json!({"uri":uri}));
+        assert_eq!(
+            read["result"]["contents"][0]["text"],
+            fs::read_to_string(path).unwrap()
+        );
+        assert!(ask("resources/read", json!({"uri":path}))["error"].is_object());
+    }
+    let saved = PathBuf::from(short["reports"]["json"].as_str().unwrap());
+    // A message over the limit gets an error and the next request still works
+    writeln!(input, "{}", "x".repeat(1024 * 1024 + 1)).unwrap();
+    let refused: Value = serde_json::from_str(&output.next().unwrap().unwrap()).unwrap();
+    assert_eq!(
+        refused["error"],
+        json!({"code":-32600,"message":"Message exceeds 1 MiB"})
+    );
+    writeln!(
+        input,
+        "{}",
+        json!({"jsonrpc":"2.0","id":99,"method":"ping"})
+    )
+    .unwrap();
+    let pong: Value = serde_json::from_str(&output.next().unwrap().unwrap()).unwrap();
+    assert_eq!((&pong["id"], &pong["result"]), (&json!(99), &json!({})));
+    drop(input);
+    assert!(child.wait().unwrap().success());
+    assert!(saved.is_file());
+    fs::remove_dir_all(saved.parent().unwrap()).unwrap();
 }
 
 #[test]

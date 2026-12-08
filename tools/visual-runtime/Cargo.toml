@@ -2,18 +2,22 @@
 authors = ["gaze9999"]
 repository = "https://github.com/gaze9999/codex-toolkit"
 name = "visual-runtime"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
 description = "Root-scoped project inspection, artifact hashes and owned loopback static previews, as a CLI and stdio MCP server"
 
 [dependencies]
+mcp-support = { path = "../mcp-support" }
 base64 = "0.22"
 getrandom = "0.3"
+rmcp = { version = "3.12.1", default-features = false, features = ["server", "transport-io"] }
 # preserve_order keeps package.json declarations and report fields in source order
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
+tokio = { version = "1", features = ["io-util", "macros", "rt", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
 
 [dev-dependencies]
 tempfile = "3"

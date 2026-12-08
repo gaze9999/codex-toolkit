@@ -11,6 +11,16 @@
 
 Authoritative starting points, select the matching documentation version: [RxJS interop](https://angular.dev/ecosystem/rxjs-interop), [Angular forms](https://angular.dev/guide/forms), [dependency injection](https://angular.dev/guide/di).
 
+For nested dialogs, identify which dialog owns Escape and how busy state affects
+dismissal. When revising a keyboard binding, exercise Escape with focus inside
+each dialog and verify where focus lands after closing. Preserve native dialog
+semantics when resolving template lint findings.
+
+For a responsive diagram based on an HTML reference, compare positions in the
+same container coordinate system. Include reserved label space, sparse data and
+overflow. Resize the container with the same data and check node positions,
+connector endpoints and the scrollable extent.
+
 ## Structural refactor acceptance
 
 When moving members into a base class or extracting services, compare initializer order, injected dependencies, constructor/super timing, lifecycle overrides, reactive subscriptions and state ownership. Text or normalized-member equality supports preservation but cannot prove runtime equivalence. Reuse affected existing checks for the real caller and lifecycle; report unexercised paths. Barrel exports must preserve public imports and avoid internal cycles; fewer imports or lines alone do not justify inheritance or splitting.

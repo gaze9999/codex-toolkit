@@ -2,7 +2,7 @@
 
 選定本機程式碼根目錄, 找出孤兒檔案, 未使用的匯出或類別成員, 重複片段, 並列出函式的分支與行數, Rust 函式庫, CLI 與 stdio MCP 共用同一份分析核心
 
-使用目的平台的 Rust 1.89 以上版本建置, 建置時需要同一份儲存庫內的 `tools/report-html`, 建置完成後, 可直接執行產生的 `code-health`, 掃描在本機唯讀執行, 無需 Node 套件, 編譯器, 網路或專案指令稿
+使用目的平台的 Rust 1.89 以上版本建置, 建置時需要同一份儲存庫內的 `tools/report-html` 與 `tools/mcp-support`, 建置完成後, 可直接執行產生的 `code-health`, 掃描在本機唯讀執行, 無需 Node 套件, 編譯器, 網路或專案指令稿
 
 ```sh
 cargo build --locked --release --manifest-path tools/code-health/Cargo.toml
@@ -110,6 +110,7 @@ CLI 使用 `--evidence FILE`, 上限 16 MiB 與 5000 筆, MCP 單一訊息上限
 | --- | --- |
 | 文字內容 | 與 CLI 相同的摘要與報告路徑 |
 | `summary`、`reports` | 摘要各行, 以及 `report.md` 與 `report.json` 的路徑 |
+| `resources` | 本次報告的 MCP resource URI (`md`, `json`) |
 | `counts`、`files_scanned`、`partial` | 各類筆數與涵蓋狀態 |
 | `candidates`、`candidates_omitted` | 前 40 筆未使用候選 (`id`, `kind`, `path`, `line`, `column`, `name`, `semantic`) 與未列出的筆數 |
 | `review`、`review_omitted` | 前 40 筆帶有符號位置的待確認項目與其餘筆數 |
@@ -118,3 +119,16 @@ CLI 使用 `--evidence FILE`, 上限 16 MiB 與 5000 筆, MCP 單一訊息上限
 要看其他候選時以 `checks` 或較小的 `root` 縮小範圍, 參數或根目錄錯誤會回傳 MCP 工具錯誤, CLI 則以狀態碼 2 結束
 
 MCP 保持受檢查的專案目錄唯讀, 產生報告的工具會在暫存目錄寫入新檔案, 因此標示 `readOnlyHint: false`, `destructiveHint: false` 與 `idempotentHint: false`
+
+### 協定與報告 resource
+
+伺服器使用官方 Rust SDK `rmcp` 3.12.1, 支援 2024-11-05 至 2025-11-25 的 `initialize` 流程與 2026-07-28 的無狀態請求, 掃描一次執行一個
+
+`resources/list` 與 `resources/read` 只提供本次伺服器程序成功呼叫所產生的 `report.md` 與 `report.json`, 內容在報告寫入後立即擷取, 讀取時不開啟任何路徑, 報告檔保留在原處
+
+| 條件 | 行為 |
+| --- | --- |
+| 內容 1 MiB 以內 | 回傳完整內容 |
+| Markdown 超過 1 MiB | 回傳開頭的完整行, 結尾加上 `[partial: ...]`, `_meta.partial` 為 `true` |
+| JSON 超過 1 MiB | 回傳錯誤 -32602, `data.reason` 為 `too_large`, 改讀本機報告檔 |
+| 超過最近 16 次呼叫, 其他程序的 URI 或檔案路徑 | 回傳找不到 resource 的錯誤 |

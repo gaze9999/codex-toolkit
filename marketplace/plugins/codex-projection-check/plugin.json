@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-projection-check",
-  "version": "0.7.1",
+  "version": "0.9.1",
   "description": "量測等軸測投影的軸線, 透視消失點, 前景遮蔽, 重複構件與曲面紋飾間距",
   "author": {
     "name": "gaze9999"

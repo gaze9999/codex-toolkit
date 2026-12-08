@@ -4,15 +4,19 @@
 
 ## 啟動
 
-在 Toolkit 根目錄使用 Python 3.11 以上版本建立獨立環境
+在 Toolkit 根目錄用 Rust 1.89 以上版本建置
 
 ```sh
-python3 -m venv .venv-wikipedia
-.venv-wikipedia/bin/python -m pip install -r mcp/mcp_servers/wikipedia/requirements.txt
-.venv-wikipedia/bin/python mcp/mcp_servers/wikipedia/server.py
+cargo build --locked --release --manifest-path mcp/mcp_servers/wikipedia/Cargo.toml
 ```
 
-最後一行會啟動 stdio 服務並等待 MCP 用戶端連線, 在用戶端新增 stdio 服務時, command 填虛擬環境內 Python 的絕對路徑, args 填 server.py 的絕對路徑, Windows 的 Python 位於虛擬環境的 Scripts 目錄
+在 MCP 用戶端新增 stdio 服務, 將 `command` 設為下方執行檔的絕對路徑, `args` 留空
+
+```text
+mcp/mcp_servers/wikipedia/target/release/wikipedia-mcp
+```
+
+Windows 的執行檔名稱是 `wikipedia-mcp.exe`, 如已使用 Python 版, 更新原有服務的啟動命令即可, Rust 執行檔啟動時不需要 Python 或 Rust 工具鏈
 
 ## 查詢方式
 

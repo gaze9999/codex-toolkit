@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "33f6238046366cf2269c415cc52ed7af7f2902b0825d180c868a88a135a4f311",
+      "sha256": "968d61db43bf672fae51eb726e9f84c7fee770d46996161bba80a99d0b83be05",
       "source": null
     },
     "LICENSE": {
@@ -13,11 +13,11 @@
       "source": "assets/branding/plugins/codex-projection-check.png"
     },
     "plugin.json": {
-      "sha256": "ea5f38e19800ba341b2f60b6822723cd3455958ce04fec7eb2f4d0eba2d49d1c",
+      "sha256": "6f27ab187fb356aabf72361d7b0cded572f8493aae2d6e793a8e9d63f270decf",
       "source": "plugins/projection-check/plugin.json"
     },
     "skills/projection-check/SKILL.md": {
-      "sha256": "355ed06c65a9f97980cdaff939da9b0b1709c2359a26c7ffb3114140c3789d24",
+      "sha256": "5d3d01fe13caa32b29ac0d1411e810f24b3123f86db8964c475b6fe84656a7c6",
       "source": "skills/projection-check/SKILL.md"
     },
     "skills/projection-check/agents/openai.yaml": {
@@ -33,11 +33,11 @@
       "source": "skills/projection-check/assets/icon.png"
     },
     "skills/projection-check/cli/Cargo.lock": {
-      "sha256": "79215231654acb23fc5de679c1f809358fce08e069d5dd62c5ec0bb972a975dd",
+      "sha256": "e13962932e1bb42df7a27653762b8e12ff03a3eb1efa5e0030d9778bdfec9521",
       "source": "skills/projection-check/cli/Cargo.lock"
     },
     "skills/projection-check/cli/Cargo.toml": {
-      "sha256": "b78bbcdc0df4279eefa04320e36b5d3dee426e87f40c85cf84aaa3d45437626d",
+      "sha256": "7146eda7433a788c0e73aee8d3e60ca16e063e0e893900941c4a811fa6238364",
       "source": "skills/projection-check/cli/Cargo.toml"
     },
     "skills/projection-check/cli/src/fit.rs": {
@@ -48,28 +48,36 @@
       "sha256": "ff10794410f3c578f5555bea44e90b9dc37ff53b6806b04de73e7f3e4d00b0c6",
       "source": "skills/projection-check/cli/src/geometry.rs"
     },
+    "skills/projection-check/cli/src/image.rs": {
+      "sha256": "72e8e2dad8df58d1ff249923807ea6737d3a2e8683793cbb17586aa0017bd213",
+      "source": "skills/projection-check/cli/src/image.rs"
+    },
     "skills/projection-check/cli/src/main.rs": {
-      "sha256": "9065aff86f9cae8f5e5fc68aba012fe1beeaf35786555bdee6b3ee7e2a600bd9",
+      "sha256": "dc2c4e0295028f7eed17fd6c06a9bf955314f7c1518888ee2a43071c7dcb7c42",
       "source": "skills/projection-check/cli/src/main.rs"
+    },
+    "skills/projection-check/cli/src/mcp.rs": {
+      "sha256": "55e438419092b765cf9793e8b21a0a888e80c578dce33406d17787530c8d1830",
+      "source": "skills/projection-check/cli/src/mcp.rs"
+    },
+    "skills/projection-check/cli/src/motif.rs": {
+      "sha256": "47d173fbaf9d8da0628639b562710461885c837dbb69f8f85f4ea85802d58d4d",
+      "source": "skills/projection-check/cli/src/motif.rs"
     },
     "skills/projection-check/cli/src/spacing.rs": {
       "sha256": "a8134556b816ef8c534e3442d1df6ebc15992d3b72f4707cf2323e9d02c64e53",
       "source": "skills/projection-check/cli/src/spacing.rs"
     },
     "skills/projection-check/cli/src/surface.rs": {
-      "sha256": "5e78485dffa68fc5d01527b3e6ca784f283c36fb8456bd907b41ec60d00a8c9d",
+      "sha256": "b196b7807ff5d8a8174e33d7c0e9b62e4d44687a6f06000447f7fc1236aaeb34",
       "source": "skills/projection-check/cli/src/surface.rs"
     },
     "skills/projection-check/cli/src/tracks.rs": {
       "sha256": "a8b49151aea3f325c35fd34b4e1cca5f0167a32f3dbe9ec414c29a3ea0ff52d5",
       "source": "skills/projection-check/cli/src/tracks.rs"
     },
-    "skills/projection-check/requirements.txt": {
-      "sha256": "9dc11c747727f7380dab74004d17311aaccfc8ac019bd2767222242e07c11b88",
-      "source": "skills/projection-check/requirements.txt"
-    },
     "skills/projection-check/scripts/projection.py": {
-      "sha256": "18434d34c52faba92f3efec76cf451e9cb58ccabad6129ccdf3f599eb4462205",
+      "sha256": "1df6f1c501dfba8ffb958e7ff1310b70e7af870e16442c32b9e48d41ba58da05",
       "source": "skills/projection-check/scripts/projection.py"
     }
   },
@@ -79,6 +87,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.1",
-  "version": "0.7.1"
+  "toolkit_version": "0.53.0",
+  "version": "0.9.1"
 }

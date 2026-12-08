@@ -1,9 +1,22 @@
 //! Stdio MCP server exposing status, validate and evaluate over the same core.
 use crate::{evaluate, preview, status, Config, Https};
+use mcp_support::{
+    malformed_tool_call,
+    stdio::{self, EndOfInput, Stdio},
+};
+use rmcp::{
+    model::{
+        CallToolRequestParams, CallToolResponse, CallToolResult, ContentBlock, CustomRequest,
+        CustomResult, Implementation, ListToolsResult, PaginatedRequestParams, ServerCapabilities,
+        ServerConfig, Tool,
+    },
+    service::RequestContext,
+    ErrorData, RoleServer, ServerHandler,
+};
 use serde_json::{json, Value};
-use std::io::{self, BufRead, Read, Write};
+use std::sync::Arc;
+use tokio::sync::Mutex;
 
-const MESSAGE_LIMIT: u64 = 4 * 1024 * 1024;
 const INSTRUCTIONS: &str = "Optional bounded evaluation of authorized evidence. Main chooses tools and delegation; answers never authorize actions. No ChatGPT credential reuse or provider fallback.";
 
 fn tools() -> Value {
@@ -57,84 +70,111 @@ pub fn call(config: &Config, name: &str, args: &Value) -> Result<Value, String> 
     Ok(evaluate(request, config, approved, &Https).unwrap_or_else(invalid))
 }
 
-fn error(id: &Value, code: i32, message: &str) -> Value {
-    json!({"jsonrpc":"2.0","id":id,"error":{"code":code,"message":message}})
+fn definitions() -> Result<Vec<Tool>, ErrorData> {
+    serde_json::from_value(tools()).map_err(|e| ErrorData::internal_error(e.to_string(), None))
 }
 
-pub fn reply(message: &str, config: &Config) -> Option<Value> {
-    let request: Value = match serde_json::from_str(message) {
-        Ok(value) => value,
-        Err(_) => return Some(error(&Value::Null, -32700, "Parse error")),
-    };
-    let id = &request["id"];
-    let Some(method) = request["method"]
-        .as_str()
-        .filter(|_| request["jsonrpc"] == "2.0")
-    else {
-        return Some(error(id, -32600, "Invalid request"));
-    };
-    // Notifications carry no id and get no reply
-    request.get("id")?;
-    let params = &request["params"];
-    let result = match method {
-        "initialize" => {
-            let version = params["protocolVersion"]
-                .as_str()
-                .filter(|value| {
-                    ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"].contains(value)
-                })
-                .unwrap_or("2025-06-18");
-            json!({"protocolVersion":version,"serverInfo":{"name":"Decisions","version":crate::VERSION},
-                "capabilities":{"tools":{}},"instructions":INSTRUCTIONS})
-        }
-        "ping" => json!({}),
-        "tools/list" => json!({"tools":tools()}),
-        "tools/call" => match params["name"]
-            .as_str()
-            .ok_or("Tool name is required".to_owned())
-            .and_then(|name| call(config, name, &params["arguments"]))
-        {
-            Ok(result) => {
-                json!({"structuredContent":result,"content":[{"type":"text","text":result.to_string()}],"isError":false})
-            }
-            Err(message) => json!({"content":[{"type":"text","text":message}],"isError":true}),
-        },
-        _ => return Some(error(id, -32601, "Method not found")),
-    };
-    Some(json!({"jsonrpc":"2.0","id":id,"result":result}))
+struct Server {
+    config: Config,
+    // Calls run one at a time, in arrival order
+    gate: Arc<Mutex<()>>,
 }
 
-/// Serves newline-delimited JSON-RPC on standard input and output until input ends.
-pub fn serve(config: &Config) -> Result<(), String> {
-    let mut input = io::stdin().lock();
-    let mut output = io::stdout().lock();
-    loop {
-        let mut message = String::new();
-        let size = input
-            .by_ref()
-            .take(MESSAGE_LIMIT + 1)
-            .read_line(&mut message)
-            .map_err(|e| e.to_string())?;
-        if size == 0 {
-            return Ok(());
+impl Server {
+    async fn invoke(
+        &self,
+        name: String,
+        args: Value,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
+        let turn = self.gate.clone().lock_owned().await;
+        // A request cancelled while waiting must not send evidence
+        if context.ct.is_cancelled() {
+            return Err(ErrorData::internal_error("Cancelled before start", None));
         }
-        let response = if size as u64 > MESSAGE_LIMIT {
-            // Drain the oversized line before answering
-            let mut rest = Vec::new();
-            input
-                .read_until(b'\n', &mut rest)
-                .map_err(|e| e.to_string())?;
-            Some(error(&Value::Null, -32600, "Message too large"))
-        } else if message.trim().is_empty() {
-            None
-        } else {
-            reply(message.trim_end(), config)
-        };
-        if let Some(response) = response {
-            writeln!(output, "{response}").map_err(|e| e.to_string())?;
-            output.flush().map_err(|e| e.to_string())?;
-        }
+        let config = self.config.clone();
+        // The blocking task owns the turn, so cancellation cannot overlap a sent request
+        let outcome = tokio::task::spawn_blocking(move || {
+            let _turn = turn;
+            call(&config, &name, &args)
+        })
+        .await
+        .map_err(|_| ErrorData::internal_error("Operation outcome is unknown", None))?;
+        Ok(match outcome {
+            Ok(value) => CallToolResult::structured(value),
+            Err(message) => CallToolResult::error(vec![ContentBlock::text(message)]),
+        })
     }
+}
+
+impl ServerHandler for Server {
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
+            .with_server_info(Implementation::new("Decisions", crate::VERSION))
+            .with_instructions(INSTRUCTIONS)
+    }
+
+    async fn list_tools(
+        &self,
+        _request: Option<PaginatedRequestParams>,
+        _context: RequestContext<RoleServer>,
+    ) -> Result<ListToolsResult, ErrorData> {
+        Ok(ListToolsResult::with_all_items(definitions()?))
+    }
+
+    fn get_tool(&self, name: &str) -> Option<Tool> {
+        definitions().ok()?.into_iter().find(|t| t.name == name)
+    }
+
+    async fn call_tool(
+        &self,
+        request: CallToolRequestParams,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CallToolResponse, ErrorData> {
+        let args = request.arguments.map_or(Value::Null, Value::Object);
+        self.invoke(request.name.into_owned(), args, context)
+            .await
+            .map(Into::into)
+    }
+
+    async fn on_custom_request(
+        &self,
+        request: CustomRequest,
+        context: RequestContext<RoleServer>,
+    ) -> Result<CustomResult, ErrorData> {
+        malformed_tool_call(
+            request,
+            context.protocol_version(),
+            "Tool name is required",
+            |name, args| self.invoke(name, args, context),
+        )
+        .await
+    }
+}
+
+async fn run(config: Config) -> Result<(), String> {
+    let gate = Arc::new(Mutex::new(()));
+    let server = Server {
+        config,
+        gate: gate.clone(),
+    };
+    let (reader, writer) = rmcp::transport::stdio();
+    let io = Stdio::new(
+        reader,
+        writer,
+        4 * 1024 * 1024,
+        "Message too large",
+        EndOfInput::Drain,
+    );
+    let result = io.serve(server).await;
+    // A request already being sent finishes before the process exits
+    drop(gate.lock().await);
+    result
+}
+
+/// Serves MCP on standard input and output until input ends.
+pub fn serve(config: &Config) -> Result<(), String> {
+    stdio::run(run(config.clone()))
 }
 
 #[cfg(test)]
@@ -148,13 +188,8 @@ mod tests {
             ..Config::default()
         };
         std::env::remove_var("DECISIONS_TEST_KEY_MCP");
-        let listed = reply(r#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#, &config).unwrap();
-        let mut names: Vec<&str> = listed["result"]["tools"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|t| t["name"].as_str().unwrap())
-            .collect();
+        let listed = definitions().unwrap();
+        let mut names: Vec<&str> = listed.iter().map(|t| t.name.as_ref()).collect();
         names.sort();
         assert_eq!(
             names,
@@ -192,10 +227,5 @@ mod tests {
             call(&config, "decisions_status", &json!({})).unwrap()["status"],
             "needs_credentials"
         );
-        assert!(reply(
-            r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
-            &config
-        )
-        .is_none());
     }
 }

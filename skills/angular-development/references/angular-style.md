@@ -180,6 +180,7 @@ ownership, reactive timing and side effects when moving members.
 | Falsy default | `const label = query.trim() \|\| '全部';` | Use only when every falsy result should fall back |
 | Conditional value | `const label = done ? '已完成' : '待處理';` | Keep branches short and meaningful |
 | Single guard | `if (!id) return;` | Only if `0` is invalid under the actual ID format |
+| Early exit after a synchronous effect | `if (invalid) return void this.focusField();` | Combines the call and its immediately following bare return when the project uses this style. Preserve earlier effects, awaited work and meaningful return values |
 | Conditional effect | `enabled && refresh();` | Keep evaluation order and returned-value semantics |
 | Nullish assignment | `cache[key] ??= create();` | Evaluate the factory only when absent |
 | Falsy assignment | `options.label \|\|= '未命名';` | Replaces every falsy value, including empty text, `0`, `false` and `NaN` |

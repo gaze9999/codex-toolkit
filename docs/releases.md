@@ -1,6 +1,6 @@
 # 版本與發布
 
-整包版本由根目錄 `VERSION` 管理, Skill, Plugin, `python-tools/VERSION` 與各 Python package 保留各自版本, 同一個整包 Tag 的 manifest 記錄實際元件組合, 不要求套件版本與整包相同
+整包版本取自根目錄 `VERSION`, Rust CLI、MCP 和共用 crate 的版本取自各自的 `Cargo.toml`, Skill 和 Plugin 分別使用 `SKILL.md` 的 `metadata.version` 與 `plugin.json` 的 `version`, Python 工具集和個別套件也保留獨立版本
 
 來源基準使用指向已審查 commit 的完整 annotated Tag `vX.Y.Z`, patch 與 minor 都可依交付需求建立, 0.x 表示開發階段, 不禁止 GitHub Release, 1.0.0 仍須符合公開 API 與產品驗收條件
 

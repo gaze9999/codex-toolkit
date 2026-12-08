@@ -8,6 +8,8 @@
 | 市集 | [Plugins](plugins.md) | 依任務領域選用外掛, Catalog 欄位與檢查 |
 | 市集 | [Skills](skills.md) | 自訂 Skill 清單與使用位置 |
 | 市集 | [版本與發布](releases.md) | 整包 / 元件版本, 來源 Tag 與 Python 工具資產 |
+| 工具 | [文件驗證](../skills/document-production/SKILL.md)、[投影量測](../skills/projection-check/SKILL.md) | 各 Skill 的 Rust CLI、MCP 操作與建置條件 |
+| 工具 | [Decisions](../tools/decisions/README.md)、[視覺預覽](../tools/visual-runtime/README.md)、[工作區比對](../tools/workspace-inspection/README.md) | 依任務選用原生 CLI 或 stdio MCP |
 | 工具 | [跨工作區產出物盤點](../tools/agent-artifact-audit/README.md) | 備份辨識, 可刪規則, 選取清單與中斷復原 |
 | 工具 | [程式碼健檢](../tools/code-health/README.md) | 模組圖, 未使用候選, 重複片段與函式統計, 共用 Rust, CLI 與 MCP 入口 |
 | 工具 | [開發產物清理](../tools/work-artifact-cleanup/README.md) | 預覽, 隔離與清除開發快取及中間產物 |

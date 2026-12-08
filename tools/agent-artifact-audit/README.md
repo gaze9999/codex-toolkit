@@ -27,3 +27,9 @@ agent-artifact-audit report --run CHANGE_RUN
 Windows 本機資料位於 Local AppData, macOS 使用家目錄的 Library/Application Support, 此目錄的寫入權限等同本機使用者  
 CLI 結束碼 0 表示完整, 1 表示有缺口或項目未完整刪除且已產生報表, 2 表示呼叫失敗, MCP 摘要使用 `partial` 與報表路徑呈現實際結果
 
+## MCP
+
+`agent-artifact-audit mcp` 使用官方 Rust SDK (rmcp 3.12.1) 提供 stdio 服務, 建置需要 Rust 1.89 以上版本與同一份儲存庫內的 `tools/mcp-support`, 單一訊息上限為 8 MiB\
+成功結果同時提供 `structuredContent` 與相同內容的 JSON 文字, 操作失敗以 `isError` 回傳, 格式與方法錯誤以 JSON-RPC error 回傳\
+工具呼叫依序執行, 輸入結束後仍會完成並回覆已收到的請求, 結果不明時先用 `report_artifacts` 查核, 不要重送 `apply_artifacts`
+

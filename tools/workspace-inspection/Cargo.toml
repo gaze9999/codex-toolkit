@@ -2,15 +2,19 @@
 authors = ["gaze9999"]
 repository = "https://github.com/gaze9999/codex-toolkit"
 name = "workspace-inspection"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT"
 description = "Read-only directory tree comparison and validation evidence lookup, as a library, CLI and stdio MCP"
 
 [dependencies]
+mcp-support = { path = "../mcp-support", features = ["reports"] }
 regex = "1"
 report-html = { path = "../report-html" }
+rmcp = { version = "3.12.1", default-features = false, features = ["server", "transport-io"] }
+serde = "1"
 # preserve_order keeps reasons and fields in the order the evidence files state them
 serde_json = { version = "1", features = ["preserve_order"] }
 sha2 = "0.10"
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "rt", "sync", "time"] }

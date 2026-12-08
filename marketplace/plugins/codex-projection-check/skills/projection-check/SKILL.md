@@ -3,18 +3,20 @@ name: projection-check
 description: Measure repeated patterns on round vessels and spacing in railings, windows and grids, isometric axes, perspective vanishing points and foreground occlusion in an image. Measure projected edge lengths and silhouette coverage using visible structural edges and annotated foreground polygons.
 metadata:
   short-description: Measure projection geometry and occlusion
-  version: "0.7.0"
+  version: "0.9.1"
   author: "gaze9999"
   repository: "https://github.com/gaze9999/codex-toolkit"
 ---
 
 # Projection check
 
-Use Rust/Cargo and Python 3 with [requirements.txt](requirements.txt) in a compatible environment. Run the bundled [measurement helper](scripts/projection.py) from this Skill directory. The helper uses OpenCV for decoding, detection, contrast and raster masks, and builds the locked [Rust measurement core](cli/Cargo.toml) on first analysis. Cargo must have access to the locked crates locally or through its registry. Use CARGO_TARGET_DIR for a selected writable build cache. Keep source images unchanged.
+Run the bundled [Rust CLI](cli/Cargo.toml) from this Skill directory with `cargo run --quiet --locked --release --manifest-path cli/Cargo.toml -- MODE IMAGE [OPTIONS]`. Source builds require Rust/Cargo 1.89 or later, a C++ compiler, Clang with libclang, and native OpenCV 4 or 5 with `imgcodecs`, `imgproc` and `photo`. Make OpenCV discoverable through pkg-config or another supported method in the [OpenCV Rust setup guide](https://github.com/twistedfall/opencv-rust/blob/v0.102.0/INSTALL.md). Set `CARGO_TARGET_DIR` to a writable build cache for a read-only Skill directory. Run an existing `projection-check` binary directly with the same arguments when available. Keep source images unchanged.
 
-1. Inspect the displayed image. Use one target object and one depth ordering per scene. Select the requested projection. When unspecified, check both plausible hypotheses and retain ambiguity. Run `python scripts/projection.py detect IMAGE` for candidates and display-oriented pixel dimensions. The origin is top left. Match candidates to distinct physical edges on the image. Ignore decorative lines and both borders of the same stroke.
+Existing automation may continue to call `python scripts/projection.py MODE IMAGE [OPTIONS]`. That compatibility command forwards arguments to the locked Rust CLI and uses only the Python standard library.
+
+1. Inspect the displayed image. Use one target object and one depth ordering per scene. Select the requested projection. When unspecified, check both plausible hypotheses and retain ambiguity. Run `detect IMAGE` for candidates and display-oriented pixel dimensions. The origin is top left. Match candidates to distinct physical edges on the image. Ignore decorative lines and both borders of the same stroke.
 2. Build a temporary scene JSON using the format below. Group edges that represent one physical direction in 3D. Mark only foreground contours known to cover this target. Split scenes where depth order changes. For an edge crossing a mask, extend its endpoints only as far as the full extent is supported by visible continuation, a reference or known geometry. Check every retained visible portion against the image. Exclude an inferred-only direction from the fit. If an endpoint or depth order is ambiguous, measure alternative supported extents separately or report it as unknown.
-3. Run `python scripts/projection.py isometric IMAGE --scene SCENE.json` or replace `isometric` with `perspective`. Default angular tolerance is 3 degrees. Use `--tolerance DEG` for an explicitly chosen tolerance. Report evidence per family and localized exceptions. The JSON status applies to the annotated edges.
+3. Run `isometric IMAGE --scene SCENE.json` or replace `isometric` with `perspective`. Default angular tolerance is 3 degrees. Use `--tolerance DEG` for an explicitly chosen tolerance. Report evidence per family and localized exceptions. The JSON status applies to the annotated edges.
 4. Report visible and occluded projected lengths separately, with the assumed extent and mask source. A silhouette is the full projected target outline, including inferred portions. Supply it only when supportable. Area uses inclusive raster pixels and the union of foreground masks. Describe geometric uncertainty separately from numerical precision. Absolute 3D depth or physical dimensions require calibration.
 
 Scene example for a perspective family receding toward (100, 20), on an image at least 181 by 151 pixels:
@@ -34,6 +36,23 @@ For isometric geometry, provide three distinct parallel families and at least tw
 Line candidate extraction uses the OpenCV detector illustrated in its [upstream sample](https://github.com/opencv/opencv/blob/4.x/samples/cpp/lsd_lines.cpp).
 
 For a parallel scene with measured ground axes, add optional `"ground_axes_deg":[54.05,161.43]` to an isometric scene. Supply angles counter-clockwise from horizontal in display coordinates. The core matches all three observed families to these two axes and vertical within the requested tolerance. Omit this field for the original 60-degree gap test.
+
+## MCP tools
+
+`projection-check mcp --root ABSOLUTE_DIR` serves the same analysis over MCP stdio. From source, run `cargo run --quiet --locked --release --manifest-path cli/Cargo.toml -- mcp --root ABSOLUTE_DIR`. Prefer a prebuilt binary in client configuration, since a first source build can outlast a client's startup timeout. The root is the only directory tools read from. Select a project or image directory; the filesystem root and home directory are refused.
+
+| Tool | Arguments | Structured result |
+| --- | --- | --- |
+| `projection_detect` | `image` | CLI `detect` JSON: `mode`, `size`, `candidates` |
+| `projection_measure` | `image`, `mode` (`isometric`, `perspective` or `surface`), exactly one of `scene` (inline object) or `scene_file` (JSON path), optional `tolerance` (default 3, between 0 and 30 exclusive), `boundary_px` (0–32), `refine` | CLI JSON for that mode |
+
+```json
+{"image":"photo.png","mode":"perspective","scene":{"families":[{"name":"depth","kind":"finite","edges":[[[20,140],[60,80]],[[100,140],[100,80]],[[180,140],[140,80]]]}]}}
+```
+
+Paths are relative to the root or absolute inside it. Symlinks and `..` are resolved before the containment check. The server reads regular files through the opened file handle. On Unix it pins the root directory and opens each resolved component without following symlinks. On Windows it verifies the final path of the opened file before reading. Coordinates, scene format and measurement rules match the CLI sections here. Tools additionally reject unknown arguments and unknown scene fields, which the CLI ignores in scene files.
+
+Each call accepts an image file up to 32 MiB. The MCP process loads OpenCV with a 40 million pixel limit checked before allocation of the decoded raster. The scene allows up to 256 KiB, 4096 numbers, 256 entries per array, 16 `families`, 32 `spacing` rows and 16 `surface_bands`. Results are limited to 2 MiB. One protocol message is limited to 1 MiB, and exceeding it ends the session. Calls are analyzed one at a time. Cancelling a call that is already running does not interrupt its analysis. Input and analysis failures return `isError: true` with a text reason. For an oversized `detect` result, use a smaller or cropped copy and keep its coordinates distinct from the original's.
 
 ## Detailed analysis
 
@@ -60,7 +79,7 @@ The helper traces both signed sides through the baseline using visible line segm
 
 ## Repeated decoration on a round vessel
 
-Use `python scripts/projection.py surface IMAGE --scene SCENE.json` for an upright vessel with an approximately circular cross-section viewed nearly level under weak perspective. Select one visible horizontal band and mark the same local feature in successive motifs. Use a separate band at each height. Enter the actual left and right silhouette at two or more heights spanning the band, in increasing y order. Keep at least 16 image rows above and below the marks when possible. Document any uncertainty about the outline, section shape or camera angle.
+Run `surface IMAGE --scene SCENE.json` for an upright vessel with an approximately circular cross-section viewed nearly level under weak perspective. Select one visible horizontal band and mark the same local feature in successive motifs. Use a separate band at each height. Enter the actual left and right silhouette at two or more heights spanning the band, in increasing y order. Keep at least 16 image rows above and below the marks when possible. Document any uncertainty about the outline, section shape or camera angle.
 
 ```json
 {"surface_bands":[{"name":"painted band","y":100,"contours":[[80,38,242],[120,42,238]],"ridge":"bright","profile_half_width":8,"marks":[[85,100],[115,100],[145,100],null,[205,100]]}]}

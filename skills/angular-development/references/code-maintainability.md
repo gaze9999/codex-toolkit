@@ -13,7 +13,11 @@ request ownership, cancellation, error translation or an established public API.
 
 - Inline a private pass-through when it only forwards already-valid arguments or
   results and the caller remains clear. Check all references, receiver binding,
-  evaluation order, side effects and return/Promise behavior first.
+  evaluation order, side effects and return/Promise behavior first. For a template
+  event wrapper, check that the receiver is already accessible to the template.
+  Trace formatting helpers through bindings, accessible names and confirmations.
+  Remove a display transformation only when the field's display contract calls
+  for the supplied value, and verify edit, search and submit values separately.
 - Keep meaningful helpers for shared rules, reusable transformations, validation
   boundaries or substantial feature logic. File length, call count and a desire
   for fewer Component lines do not justify extraction or removal.
@@ -79,6 +83,12 @@ Scope source-specific behavior to those verified paths. If the confirmed rule is
 display-only, changing the placeholder must preserve the raw form/query/save value
 and avoid synthetic fallback rows, change events or extra lookups. Preserve static
 lists and inactive/commented feature entrypoints unless their change is authorized.
+
+Keep ordered headers, step labels and other fixed lists in a readonly field of
+the component that renders them when order or reuse matters. Iterate that field
+in the template. Derive headers and cells from the same column definitions when
+they share an order. Use the existing reactive source for options that depend on
+inputs, permissions or locale. Check rendered text, order and option values.
 
 Review these representative cases against actual artifacts; they are acceptance
 criteria, not claims of automated model execution:

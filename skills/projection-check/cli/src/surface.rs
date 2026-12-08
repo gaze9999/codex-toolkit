@@ -1,16 +1,18 @@
 //! Follow annotated motifs on the visible half of a locally circular surface.
 use crate::geometry::{inside, intervals, sub, Point, Polygon};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 #[derive(Deserialize)]
 pub struct Band {
     name: String,
-    contours: Vec<[f64; 3]>, // y, left, right
-    marks: Vec<Option<Point>>,
+    pub contours: Vec<[f64; 3]>, // y, left, right
+    pub marks: Vec<Option<Point>>,
     y: usize,
     #[serde(default = "default_width")]
     profile_half_width: f64,
+    #[serde(default, deserialize_with = "crate::present")]
+    pub motif_half_height_px: Option<f64>,
     ridge: Ridge,
 }
 fn default_width() -> f64 {
@@ -30,11 +32,39 @@ struct Slice<'a> {
     gray: &'a [u8],
     masks: &'a [Polygon],
 }
-struct Trace {
+#[derive(Serialize)]
+pub struct Trace {
     path: Vec<Point>,
-    anchor: Point,
+    pub anchor: Point,
+    #[serde(skip)]
     signature: Vec<f64>,
     contrast: f64,
+}
+
+#[derive(Serialize)]
+pub struct Gap {
+    pub members: [usize; 2],
+    image_px: f64,
+    pub arc_deg: f64,
+    pub arc_px_equivalent: f64,
+    pub flags: Vec<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reference_arc_deg: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pitch_ratio: Option<f64>,
+}
+
+#[derive(Serialize)]
+pub struct Report<'a> {
+    name: &'a str,
+    model: &'static str,
+    pub center_x: f64,
+    pub radius_px: f64,
+    pub intervals: Vec<Gap>,
+    pair_checks: Vec<Value>,
+    pub tracks: Vec<Option<Trace>>,
+    pub motif_checks: Vec<crate::motif::Check>,
+    pub regular_intervals: Vec<[usize; 2]>,
 }
 
 fn normalize(values: &mut [f64]) -> Option<()> {
@@ -55,6 +85,12 @@ fn similarity(a: &[f64], b: &[f64]) -> f64 {
     a.iter().zip(b).map(|(v, w)| v * w).sum()
 }
 
+pub fn interpolate(pair: &[[f64; 3]], y: f64) -> (f64, f64) {
+    let t = (y - pair[0][0]) / (pair[1][0] - pair[0][0]);
+    let at = |i: usize| pair[0][i] + t * (pair[1][i] - pair[0][i]);
+    (at(1), at(2))
+}
+
 impl Band {
     fn section(&self, y: usize) -> Option<(f64, f64)> {
         let y = y as f64;
@@ -62,9 +98,7 @@ impl Band {
             .contours
             .windows(2)
             .find(|p| p[0][0] <= y && y <= p[1][0])?;
-        let t = (y - pair[0][0]) / (pair[1][0] - pair[0][0]);
-        let interpolate = |i: usize| pair[0][i] + t * (pair[1][i] - pair[0][i]);
-        let (l, r) = (interpolate(1), interpolate(2));
+        let (l, r) = interpolate(pair, y);
         Some(((r + l) * 0.5, (r - l) * 0.5))
     }
     fn profile(
@@ -193,7 +227,7 @@ impl Band {
         size: [usize; 2],
         gray: &[u8],
         masks: &[Polygon],
-    ) -> Result<Value, String> {
+    ) -> Result<Report<'_>, String> {
         if !(3.0..=32.).contains(&self.profile_half_width)
             || self.contours.len() < 2
             || self.contours.iter().any(|&[y, l, r]| {
@@ -238,21 +272,30 @@ impl Band {
                 } else {
                     let angle = |x: f64| ((x - center) / radius).asin();
                     let dt = angle(b.anchor[0]) - angle(a.anchor[0]);
-                    gaps.push(json!({"members":[i,i+1],"image_px":d[0],"arc_deg":dt.to_degrees(),"arc_px_equivalent":radius*dt}));
+                    gaps.push(Gap {
+                        members: [i, i + 1],
+                        image_px: d[0],
+                        arc_deg: dt.to_degrees(),
+                        arc_px_equivalent: radius * dt,
+                        flags: vec![],
+                        reference_arc_deg: None,
+                        pitch_ratio: None,
+                    });
                     reason = "matched";
                 }
             }
             diagnostics.push(json!({"members":[i,i+1],"reason":reason,"similarity":corr}));
         }
-        let tracking: Vec<_> = traces
-            .iter()
-            .map(|t| {
-                t.as_ref()
-                    .map(|v| json!({"path":v.path,"anchor":v.anchor,"contrast":v.contrast}))
-            })
-            .collect();
-        Ok(
-            json!({"name":self.name,"model":"circular_orthographic","center_x":center,"radius_px":radius,"intervals":gaps,"pair_checks":diagnostics,"tracks":tracking}),
-        )
+        Ok(Report {
+            name: &self.name,
+            model: "circular_orthographic",
+            center_x: center,
+            radius_px: radius,
+            intervals: gaps,
+            pair_checks: diagnostics,
+            tracks: traces,
+            motif_checks: vec![],
+            regular_intervals: vec![],
+        })
     }
 }
