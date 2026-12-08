@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "381f27bc91328c3d22020d3df545dd2e572b1c68b52f988f4e77c37c36522372",
+      "sha256": "1d718018b6c4fed0646bfe0698bf28975aa23e0844e2b1395fde4db96e34250a",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-multilingual-proofreading.png": {
-      "sha256": "4591c69de5340758f10a5f7f8ebdd66accd3524af29a7b61e88246e8a8d34ecd",
+      "sha256": "b2ad1618e044117b3f08b9683ea198351914273fa09492a7d7ce116a1d3bc715",
       "source": "assets/branding/plugins/codex-multilingual-proofreading.png"
     },
     "plugin.json": {
-      "sha256": "b32496a24e49a0aa494160a21c892afb245212703ef6fb7bb5f90e0072393a42",
+      "sha256": "23b01767320c84e48dcc5289aafa11b9cc7b3986feede8103ca5f7d9d213fa6a",
       "source": "plugins/multilingual-proofreading/plugin.json"
     },
     "resources/proofreading/authored-style.cjs": {
@@ -114,6 +114,6 @@
     "cspell"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.2.14"
+  "toolkit_version": "0.52.1",
+  "version": "0.2.15"
 }

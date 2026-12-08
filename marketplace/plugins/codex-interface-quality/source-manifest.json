@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "8543e119eb15150a6be09958609bacfced61eaefd536e0aa959307806d8220f0",
+      "sha256": "5b347d29fe121942a7cc3960efa533b82ce9fa205aad9498da68f8ee4f0d9cd9",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-interface-quality.png": {
-      "sha256": "1b3531adf6cfdbc50ee0714a26ce618e6bf576ef57d5a1f5ca3f965e7caee0ac",
+      "sha256": "4414c764a7abe00612720bb65f1c7d45fa342b9641ce81d308a27cc9c6453e4e",
       "source": "assets/branding/plugins/codex-interface-quality.png"
     },
     "plugin.json": {
-      "sha256": "9fa9add45c27dd5ad279fbb578bec73a7054c41c2f06f627e9edc90dd75ab18c",
+      "sha256": "e4afe5bded136cfdea9255281330c80a09125b0f1ee218a68870c5ec368493f9",
       "source": "plugins/interface-quality/plugin.json"
     },
     "skills/accessibility-engineering/SKILL.md": {
@@ -167,6 +167,6 @@
     "chrome-devtools"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.1.2"
+  "toolkit_version": "0.52.1",
+  "version": "0.1.3"
 }

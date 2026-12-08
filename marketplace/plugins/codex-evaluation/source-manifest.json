@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "90c50015e11e3c0cc64ab26e23656485f886b4d17131d1de512eba7edce71ec9",
+      "sha256": "7b6633ea5e52bb0513798228614d55606254d072518ca860762b36a7a91f2c35",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-evaluation.png": {
-      "sha256": "de7e2a79ab3f8720862f9530d7f49c26d0c3fef2dcba2ce77fc1f7a11b5f13df",
+      "sha256": "64a59097ca3308219e644fbf96ba5b58e20b4163b751e435f1ee26b2c3430bb2",
       "source": "assets/branding/plugins/codex-evaluation.png"
     },
     "plugin.json": {
-      "sha256": "8b1fe4dae018d7d98dab4536ab8b9c46f19e3dc0327a0b820c7b8252a4bb1f71",
+      "sha256": "443cade3ed1e6888f3e9155c4f20276f6ee980f0fbbdfb85338213f5f17b2bb5",
       "source": "plugins/evaluation/plugin.json"
     },
     "skills/decisions-evaluation/SKILL.md": {
@@ -121,6 +121,6 @@
     "jev"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.2.3"
+  "toolkit_version": "0.52.1",
+  "version": "0.2.4"
 }

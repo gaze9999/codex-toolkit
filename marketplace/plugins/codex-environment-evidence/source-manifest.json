@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "5b407b2dc838af781c779846626c41d72be57e46dbfb8aca672b0c8dafc89bee",
+      "sha256": "d09275cf10206155ef264741f8d5fb53878e4d22a40252bad8700d41c26a0dc4",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-environment-evidence.png": {
-      "sha256": "47c2935e9fc83bc82454df7eb44de24a7602c7e4c3d024282936a994826766b4",
+      "sha256": "61a3e0a03cbe84a61dba6055ae6a092704c41eedcadff7a306c58b05a3b1192d",
       "source": "assets/branding/plugins/codex-environment-evidence.png"
     },
     "plugin.json": {
-      "sha256": "a13ec2839e03b1be2c461feca29e22266580be409477ddb323c436ab72ded63a",
+      "sha256": "267ce9fe640331b1da826fd4f1f6665f262075cf984f1d262556498061f465c5",
       "source": "plugins/environment-evidence/plugin.json"
     },
     "skills/maintainability-review/SKILL.md": {
@@ -181,6 +181,6 @@
     "workspace-inspection"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.10.3"
+  "toolkit_version": "0.52.1",
+  "version": "0.10.4"
 }

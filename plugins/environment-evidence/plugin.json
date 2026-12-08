@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-environment-evidence",
-  "version": "0.10.3",
+  "version": "0.10.4",
   "description": "審查可維護性、測試策略與環境證據, 驗證套件來源、版本及搬移後的啟動行為",
   "author": {
     "name": "gaze9999"

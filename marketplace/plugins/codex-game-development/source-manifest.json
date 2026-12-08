@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "af28313acb5eff1da033b7f3d4eca97f4c1ecab14199dc0db15b4c5ca44e5c15",
+      "sha256": "5c35178a798dc355727ad582ca19b88697c22a6bd550fc62c14d2c2541dd0d30",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-game-development.png": {
-      "sha256": "4af42aa7e303d9bb0ae94b334823e381928b681ddbcfa22562344d615959fe86",
+      "sha256": "4a00f0e80af093d023781afc75f8514276a6dd846a5d0f567203b44cb6fbd0af",
       "source": "assets/branding/plugins/codex-game-development.png"
     },
     "plugin.json": {
-      "sha256": "932740ee75bbc05f21161de862578377119521af7dc5fdeec8ee6beff6c2b438",
+      "sha256": "35433cae5d04db9104e924f4ce592abe231289f439f0eea1db383edb84812b1f",
       "source": "plugins/game-development/plugin.json"
     },
     "skills/game-balance-simulation/SKILL.md": {
@@ -71,6 +71,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.1.5"
+  "toolkit_version": "0.52.1",
+  "version": "0.1.6"
 }

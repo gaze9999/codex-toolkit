@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "35ba45467ff4dc574b37c302c8b0b799e1c35e64fc779b9b7cd2952b36606edb",
+      "sha256": "e8da8bc37f8114b987ee69f44ca8e00241745677252c40f1b770e9b769f6807b",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-ai-engineering.png": {
-      "sha256": "937d96915ca5363ff306236fb67baaf23d7526fa1d1df11922e6594b8956828e",
+      "sha256": "686218c06fb04aee47f09b23d4bbc23e44ec71adf1e831bbb66418c35093844e",
       "source": "assets/branding/plugins/codex-ai-engineering.png"
     },
     "plugin.json": {
-      "sha256": "b0f48729358bedf136dae7b8fe21ee2d792f24ceeea9c64ae8663f9dfcd9fa69",
+      "sha256": "37fbbb29b1e4d1ca1c1279843b1b023def46452de4fce75adc70ed7f61449fd3",
       "source": "plugins/ai-engineering/plugin.json"
     },
     "skills/ai-application-engineering/SKILL.md": {
@@ -65,6 +65,6 @@
     "openai-docs"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.1.8"
+  "toolkit_version": "0.52.1",
+  "version": "0.1.9"
 }

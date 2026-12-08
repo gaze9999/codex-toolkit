@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "445db2eec4f2de663da22f79a6128efe8ecd5b3f3d85813062253b0ab8aa4b24",
+      "sha256": "fd681c8ef273c7b6f7e6321a233de3a9e11e8cbe28744f54f04b6b10be5d16cd",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-research.png": {
-      "sha256": "68dea37bacf94099e1da52ad946cb3ca994e957592da1c8e20561bcf94c90268",
+      "sha256": "22b213e5ca8829e827e6ca94d68cbc0115b5e00e8f48267816bc2f7c526d8fdc",
       "source": "assets/branding/plugins/codex-research.png"
     },
     "plugin.json": {
-      "sha256": "85c5362c1dc9608dfd3be76ee278a0910e87af458b6bca5197b217d9d86bb853",
+      "sha256": "1e29f5ec160c456cc698fec0d3ee58bd493049ac296c8f0d424cba2aa45d6a37",
       "source": "plugins/research/plugin.json"
     },
     "skills/research-learning-synthesis/SKILL.md": {
@@ -58,6 +58,6 @@
     "context7"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.1.7"
+  "toolkit_version": "0.52.1",
+  "version": "0.1.8"
 }

@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "5b6bbac35c37a62ef6245e0b0b47f172c34e952af1c9099b98af1811772eb160",
+      "sha256": "48ea464cbe18b2e6a72089d5049318f77d61f5351323d362115f56861d123f4e",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-frontend-engineering.png": {
-      "sha256": "f105051647a589b4e16a676d69eedb06f83e06921a51b15406af13949dd872e0",
+      "sha256": "1023fa9bf39b2f1f7b719b931f01893310ec03dd9fef02231909ed8d5eb0f380",
       "source": "assets/branding/plugins/codex-frontend-engineering.png"
     },
     "plugin.json": {
-      "sha256": "f710f2e3eb628dc014f685ce0d7e9c62dc2ce13f930f5bed96c7aa9aefabab5c",
+      "sha256": "bca9871973f665bb3e26fe3c74c535ac62f745cf40bc0f6e70f88c5e9f87660f",
       "source": "plugins/frontend-engineering/plugin.json"
     },
     "resources/references/angular-style.md": {
@@ -194,6 +194,6 @@
     "spartan"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.12.0"
+  "toolkit_version": "0.52.1",
+  "version": "0.12.1"
 }

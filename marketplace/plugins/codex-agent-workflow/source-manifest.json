@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "92b88252bfce7aa04e2a9e9ac31a8b7555b4c008539c57e99ca11c376523d598",
+      "sha256": "0b6cf95f8cf46b4ed8e66b2ed3ec4fef88fe6fc2415b066f67ba5bd609a4ca5f",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-agent-workflow.png": {
-      "sha256": "1bbcaf98094fa1136972cc7dc179c74675c59d35fb80a953f1a28bcf69148c99",
+      "sha256": "696159255160b92f6b8deec0284e9a6e56e40c45288eb0331548411ff3ce4e3f",
       "source": "assets/branding/plugins/codex-agent-workflow.png"
     },
     "plugin.json": {
-      "sha256": "585bec5d365fa3663c88d2ec7195a566068d8f51c192b193aa76fbc8efc8613e",
+      "sha256": "54312c6b1d96f1b4e5b153c9740d206482a2179719ecd2dbcb51484a68d82a59",
       "source": "plugins/agent-workflow/plugin.json"
     },
     "skills/agent-governance/SKILL.md": {
@@ -335,6 +335,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.6.11"
+  "toolkit_version": "0.52.1",
+  "version": "0.6.12"
 }

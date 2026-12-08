@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "301c6e0f98cfbf2fef0cc8717219823b64bd410fd97087b0314183ce9385018a",
+      "sha256": "51a620723003af6fc123190b2397c2978b12a8e9fbcada95f9e09689449e7e5a",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-visual-development.png": {
-      "sha256": "c089aae6061e9e93a18101ad31a7056d6ebd3f6c4bd8caa7584d0dc500e4ca95",
+      "sha256": "cb61bb676872bacc2fc83c3ad542aaa9f0d68e7378fc05b22c4eac47feafb7ec",
       "source": "assets/branding/plugins/codex-visual-development.png"
     },
     "plugin.json": {
-      "sha256": "c47b36339a3b4751124d9bdfd77f1cb375030de2fa09d553d2380e24384f2436",
+      "sha256": "b547d0b8dfe91c7a6a1c373b75bcc1ffe2714a1b5dd9d36477d65c823575091a",
       "source": "plugins/visual-development/plugin.json"
     },
     "skills/data-visualization/SKILL.md": {
@@ -102,6 +102,6 @@
     "excalidraw"
   ],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.6.3"
+  "toolkit_version": "0.52.1",
+  "version": "0.6.4"
 }

@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "afef099d3d4e238c080c0bfe74e87e1d35969d0c480d70565e58b00f69f5a3d6",
+      "sha256": "33f6238046366cf2269c415cc52ed7af7f2902b0825d180c868a88a135a4f311",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-projection-check.png": {
-      "sha256": "91c68f768908b5e6472745f70b361cf1ff57e221294346b35b20e94dc6c6bad0",
+      "sha256": "8b8f923f441bb75d1573684d457c7cd561b20a07eda0508b8f81bd61c4f53b7c",
       "source": "assets/branding/plugins/codex-projection-check.png"
     },
     "plugin.json": {
-      "sha256": "8bd9c57d86e3494a38c6cdbdc689f99b7f2b9463e8a04278f109d8f16dd08761",
+      "sha256": "ea5f38e19800ba341b2f60b6822723cd3455958ce04fec7eb2f4d0eba2d49d1c",
       "source": "plugins/projection-check/plugin.json"
     },
     "skills/projection-check/SKILL.md": {
@@ -79,6 +79,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.7.0"
+  "toolkit_version": "0.52.1",
+  "version": "0.7.1"
 }

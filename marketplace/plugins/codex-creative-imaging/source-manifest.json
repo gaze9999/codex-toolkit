@@ -1,7 +1,7 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "edfec089edafd44f06831755ef848eaccc4c334ac4f83a8e3816c1ddcc24e317",
+      "sha256": "ba05dbb2a9b1041d4b493cf66c3b5afaa93d935721913dda228fd3fdfcde2e34",
       "source": null
     },
     "LICENSE": {
@@ -9,11 +9,11 @@
       "source": "LICENSE"
     },
     "assets/codex-creative-imaging.png": {
-      "sha256": "4f6293d4e50bf00ed8709d0bf62af5138443fdf619b1716eda6e03e906debbd0",
+      "sha256": "184cae50781e678d21657998f8f1a25b57456e73e5ac629092ae0577ede484ec",
       "source": "assets/branding/plugins/codex-creative-imaging.png"
     },
     "plugin.json": {
-      "sha256": "a55dfb1023af1df9a791f650ba91ea97c4f90e9f057ba585ef15799c81735195",
+      "sha256": "7e7c3f198857b7b6c192ac014f08eb2a6ea80bd3b9843269f52c371e45176d16",
       "source": "plugins/creative-imaging/plugin.json"
     },
     "skills/comfyui-workflow/SKILL.md": {
@@ -75,6 +75,6 @@
   "runtime_policy": "existing setup; no automatic installation or duplicate MCP registration",
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
-  "toolkit_version": "0.52.0",
-  "version": "0.1.5"
+  "toolkit_version": "0.52.1",
+  "version": "0.1.6"
 }
