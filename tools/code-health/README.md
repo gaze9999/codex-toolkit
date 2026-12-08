@@ -17,6 +17,8 @@ code-health mcp --allow-root /path/to/project
 
 每次執行在標準輸出印出數行摘要, 最後是報告檔的路徑, 完整結果只寫入報告檔, 結果再多摘要長度也不變
 
+檢查未使用程式碼時, CLI 與 MCP 摘要列出解析到的入口數和前 3 個路徑, 完整清單在 JSON 的 `entry_points`, `coverage complete` 只描述這次掃描的檔案, 判讀未使用候選前, 請核對建置設定裡的主程式、worker 和其他獨立入口, 缺少的入口可用 CLI 重複指定 `--entry`, 或在 MCP 的 `entries` 一起傳入
+
 | 選項 | 內容 |
 | --- | --- |
 | 省略 `--format` | 只寫入 `report.md` |
@@ -27,7 +29,7 @@ Markdown 與 HTML 由同一份 report-html 資料產生, 基本資訊以 report-
 
 ```text
 code-health: 400 files, coverage partial
-unused 1500 (export 1100, member 400); most in src/feat/f0.ts (11), src/feat/f1.ts (11), src/feat/f2.ts (11)
+unused 1500 (export 1100, member 400); most in src/feat/f0.ts (11), src/feat/f1.ts (11), src/feat/f2.ts (11); entry points (1): src/main.ts
 duplicates 1500 regions in 320 file pairs
 complexity: 1500 functions; most branches 14 in src/feat/f3.ts calc3_0 (9 lines)
 needs_review 2

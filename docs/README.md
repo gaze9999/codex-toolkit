@@ -13,6 +13,9 @@
 | 工具 | [跨工作區產出物盤點](../tools/agent-artifact-audit/README.md) | 備份辨識, 可刪規則, 選取清單與中斷復原 |
 | 工具 | [程式碼健檢](../tools/code-health/README.md) | 模組圖, 未使用候選, 重複片段與函式統計, 共用 Rust, CLI 與 MCP 入口 |
 | 工具 | [開發產物清理](../tools/work-artifact-cleanup/README.md) | 預覽, 隔離與清除開發快取及中間產物 |
+| 工具 | [Token 計數](../tools/token-count/README.md) | 計算檔案或文字的 token 數, 比較編碼與上下文預算 |
+| 工具 | [Angular 檢查](../tools/angular-checks/README.md) | 盤點 Nx 元件、比對表單欄位或檢查變更影響 |
+| 工具 | [HTML 報告](../tools/report-html/README.md) | 將結構化 JSON 報告轉為可離線開啟的 HTML |
 | 工具 | [Markdown 檢查](../tools/markdown-checks/README.md) | 結構差異, context brief 檢查, 變更影響分類與雜湊保護的同步寫入 |
 | 使用教學 | [Local Documents](usage/local-documents.md) | 擷取, OCR, Markdown 定位與安全寫入 |
 | 使用教學 | [維基百科跨語言查詢](usage/wikipedia.md) | 查詢各語言版本並以指定語言整理原文 |

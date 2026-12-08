@@ -11,6 +11,9 @@
 | 類別 | Skill | 用途 |
 |---|---|---|
 | Agent 與 context | [Agent Governance](../skills/agent-governance/SKILL.md) | 重整 global, root, nested `AGENTS.md`, tool-specific routing 與 subagent 職責 |
+| Agent 與 context | [Token Count](../skills/token-count/SKILL.md) | 精確計算文字 token 數, 比較編碼或估算指定來源的上下文用量 |
+| Agent 與 context | [Agent Artifact Audit](../skills/agent-artifact-audit/SKILL.md) | 盤點工作區與 worktree 的代理產物, 依已審閱的選取清單處理或復原 |
+| Agent 與 context | [Decisions Evaluation](../skills/decisions-evaluation/SKILL.md) | 依明確條件評估獲准的文字、JSON 或影像證據, 回傳有限選項或分級結果 |
 | Agent 與 context | [Task Guide](../skills/task-guide/SKILL.md) | 依實際專案與來源建立功能 / 交易的條件式任務指引, 含跨平台 Markdown 產生器 |
 | Agent 與 context | [Task Routing](../skills/task-routing/SKILL.md) | 判斷直接執行, 新 task, fork 與 subagent, 並整理必要交接資訊 |
 | Agent 與 context | [Coding Prompt](../skills/coding-prompt/SKILL.md) | 僅在明確要求 prompt 或 handoff 時產生可執行的 coding prompt 與當下 model 建議 |
@@ -38,6 +41,7 @@
 | 架構與研究 | [Research Learning Synthesis](../skills/research-learning-synthesis/SKILL.md) | 按問題選用 [官方, 社群, 論文, 原始碼與實測來源](../skills/research-learning-synthesis/references/source-selection.md), 追溯版本, 反例與可採取的結論 |
 | 測試與交付 | [Test Strategy](../skills/test-strategy/SKILL.md) | 依變更與風險選測試, 條件式涵蓋應用程式, 遊戲, AI, [效能與串流](../skills/test-strategy/references/performance-and-streams.md) 及發布驗收 |
 | 證據與來源 | [Validation Evidence Review](../skills/validation-evidence-review/SKILL.md) | 檢視驗證記錄, 或按需唯讀比對 [環境鏡像](../skills/validation-evidence-review/references/environment-comparison.md) 的相對路徑與 hash |
+| 視覺開發 | [Visual Development](../skills/visual-development/SKILL.md) | 將互動圖表、2D 動畫或 WebGL / WebGPU 場景整合進既有網頁 |
 | 視覺化 | [Data Visualization](../skills/data-visualization/SKILL.md) | 依問題選圖, 產生可追溯的圖表, 關係圖與互動說明, 核對資料及輸出 |
 | 文件 | [Doc Updater](../skills/doc-updater/SKILL.md) | 實作後依 verified diff 同步必要的 docs, memo, changelog 或 API reference |
 | 文件 | [Local Document Processing](../skills/local-document-processing/SKILL.md) | 唯讀 [比對抽出版來源](../skills/local-document-processing/references/source-matching.md), 或沿用文件核心擷取與預覽安全更新 |

@@ -365,6 +365,25 @@ fn cli_and_stdio_share_the_same_scan_and_reject_outside_roots() {
 }
 
 #[test]
+fn unused_summary_names_the_resolved_entries_and_bounds_the_preview() {
+    let mut report = json!({"files_scanned": 5, "unused": [], "entry_points": []});
+    assert_eq!(
+        code_health::summary(&report)[1],
+        "unused 0; no entry points resolved"
+    );
+    report["entry_points"] = json!(["main.ts", "worker.ts"]);
+    assert_eq!(
+        code_health::summary(&report)[1],
+        "unused 0; entry points (2): main.ts, worker.ts"
+    );
+    report["entry_points"] = json!(["a.ts", "b.ts", "c.ts", "d.ts"]);
+    assert_eq!(
+        code_health::summary(&report)[1],
+        "unused 0; entry points (4): a.ts, b.ts, c.ts, ..."
+    );
+}
+
+#[test]
 fn writes_report_formats_with_builtin_or_packaged_styles() {
     let fixture = Fixture::new();
     fixture.put("main.ts", "export const unused = '<b>&</b>';");

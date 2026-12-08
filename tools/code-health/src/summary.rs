@@ -41,7 +41,7 @@ pub fn summary(report: &Value) -> Vec<String> {
             *kinds.entry(text(&row["kind"])).or_default() += 1;
         }
         let detail: Vec<String> = kinds.iter().map(|(k, n)| format!("{k} {n}")).collect();
-        lines.push(if unused.is_empty() {
+        let mut line = if unused.is_empty() {
             "unused 0".into()
         } else {
             format!(
@@ -50,7 +50,24 @@ pub fn summary(report: &Value) -> Vec<String> {
                 detail.join(", "),
                 top(unused, "path", 3)
             )
-        });
+        };
+        if let Some(entries) = rows(report, "entry_points") {
+            let shown = entries
+                .iter()
+                .take(3)
+                .map(text)
+                .collect::<Vec<_>>()
+                .join(", ");
+            if entries.is_empty() {
+                line.push_str("; no entry points resolved");
+            } else {
+                line.push_str(&format!("; entry points ({}): {shown}", entries.len()));
+                if entries.len() > 3 {
+                    line.push_str(", ...");
+                }
+            }
+        }
+        lines.push(line);
     }
     if let Some(groups) = rows(report, "duplicates") {
         let regions: usize = groups
