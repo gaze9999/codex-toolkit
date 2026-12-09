@@ -4,10 +4,10 @@
   },
   "description": "審查可維護性、測試策略與環境證據, 驗證套件來源、版本及搬移後的啟動行為",
   "displayName": "環境與套件驗證",
-  "homepage": "https://github.com/gaze9999/codex-toolkit",
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-environment-evidence",
   "icon": "./assets/codex-environment-evidence.png",
   "license": "MIT",
   "name": "codex-environment-evidence",
   "repository": "https://github.com/gaze9999/codex-toolkit",
-  "version": "0.10.4"
+  "version": "0.10.5"
 }

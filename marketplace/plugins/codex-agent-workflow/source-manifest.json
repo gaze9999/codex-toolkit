@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "6e2e7a6d4ae2bf4cee9da3dff20e825123914666d4c45c1a63bc08f765e3333b",
+      "sha256": "d0fe8dc5dca47ffac6412e041eea7fb5e640a93211826a126bd417fe92c9f980",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "f9046487c6c9c778ae4eaa82dfbe69fb1f794a1596407531fd14250b87879f64",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-agent-workflow.png"
     },
     "plugin.json": {
-      "sha256": "0c1b3a98af3000ee36d06f1e81cf4af64ab6613136fe200e83f20402c2cad637",
+      "sha256": "c27b096b7ee94f7f0515beaeedd3d9741fea7e058e22a28e6cccbd41a84dcc52",
       "source": "plugins/agent-workflow/plugin.json"
     },
     "skills/agent-governance/SKILL.md": {
@@ -336,5 +340,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.6.13"
+  "version": "0.6.14"
 }

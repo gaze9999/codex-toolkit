@@ -4,10 +4,10 @@
   },
   "description": "以 Jev 排序候選內容, 以 OpenAI Decisions 做有限範圍的語意判定",
   "displayName": "語意評估",
-  "homepage": "https://github.com/gaze9999/codex-toolkit",
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-evaluation",
   "icon": "./assets/codex-evaluation.png",
   "license": "MIT",
   "name": "codex-evaluation",
   "repository": "https://github.com/gaze9999/codex-toolkit",
-  "version": "0.2.4"
+  "version": "0.2.5"
 }

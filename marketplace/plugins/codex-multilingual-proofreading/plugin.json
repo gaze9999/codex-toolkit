@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-multilingual-proofreading",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "description": "校對繁體中文、英文與日文文件的用語、標點、拼字與語法",
   "author": {
     "name": "gaze9999"
@@ -15,9 +15,11 @@
         "logo": "./assets/codex-multilingual-proofreading.png",
         "composerIcon": "./assets/codex-multilingual-proofreading.png",
         "brandColor": "#EF8A3C",
-        "websiteURL": "https://github.com/gaze9999/codex-toolkit"
+        "websiteURL": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-multilingual-proofreading",
+        "developerName": "gaze9999",
+        "defaultPrompt": "校對這段繁體中文說明, 保留程式碼與專有名詞"
       }
     }
   },
-  "homepage": "https://github.com/gaze9999/codex-toolkit"
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-multilingual-proofreading"
 }

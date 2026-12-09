@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "51a620723003af6fc123190b2397c2978b12a8e9fbcada95f9e09689449e7e5a",
+      "sha256": "ec01619013e90d29ffb1613188b8d82eec29d603be5ec09c2edfbddbe08a42e0",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "4b5672f6e6c040fc2f6312a6f4dfbfe44b45675e6f15b7d0042229c0c232735b",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-visual-development.png"
     },
     "plugin.json": {
-      "sha256": "b547d0b8dfe91c7a6a1c373b75bcc1ffe2714a1b5dd9d36477d65c823575091a",
+      "sha256": "7bc92a49c7a22b5447bb972c9f6f2f8a9940ed4aeff14ae5952b970e43453a07",
       "source": "plugins/visual-development/plugin.json"
     },
     "skills/data-visualization/SKILL.md": {
@@ -103,5 +107,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.6.4"
+  "version": "0.6.5"
 }

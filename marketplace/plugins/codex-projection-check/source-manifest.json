@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "968d61db43bf672fae51eb726e9f84c7fee770d46996161bba80a99d0b83be05",
+      "sha256": "d9e3da4d7e41de92ef5dbd9e337243c45d20fb4bd28f2e17ed8773ce09cfb91a",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "c9789b387fc605149b88158c6aed122dcbf66bb3d0a3ae0c6c5719668f6ffdc6",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-projection-check.png"
     },
     "plugin.json": {
-      "sha256": "6f27ab187fb356aabf72361d7b0cded572f8493aae2d6e793a8e9d63f270decf",
+      "sha256": "0944c0fa210941005f4cc53ae29abacdb8a8c8f313804f81ad46b4208d59792a",
       "source": "plugins/projection-check/plugin.json"
     },
     "skills/projection-check/SKILL.md": {
@@ -88,5 +92,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.9.1"
+  "version": "0.9.2"
 }

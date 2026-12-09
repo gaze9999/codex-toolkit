@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "fd681c8ef273c7b6f7e6321a233de3a9e11e8cbe28744f54f04b6b10be5d16cd",
+      "sha256": "d12031bf67eb0136cefd3a587aea2681820ecc5410fadf1ceda20298b1ce6a7d",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "5df6b72a15a09e40df3c69f3a0ac5ce7568c92bcb3428a4198465f9ba053577d",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-research.png"
     },
     "plugin.json": {
-      "sha256": "1e29f5ec160c456cc698fec0d3ee58bd493049ac296c8f0d424cba2aa45d6a37",
+      "sha256": "37fcb8bdd5b94d52e1833ad201963dbccc4cfff40b5065f052091fb88d91261e",
       "source": "plugins/research/plugin.json"
     },
     "skills/research-learning-synthesis/SKILL.md": {
@@ -59,5 +63,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.8"
+  "version": "0.1.9"
 }

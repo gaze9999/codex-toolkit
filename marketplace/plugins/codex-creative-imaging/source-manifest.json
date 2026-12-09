@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "ba05dbb2a9b1041d4b493cf66c3b5afaa93d935721913dda228fd3fdfcde2e34",
+      "sha256": "bc8fa0567772bc893b7e7ef1926792ee82bb196d0cd33c29f494201770133150",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "dbe6adc24db9fcc89c20a0e4081c5789b372f9789ce8498caa67ddb08cbce1f1",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-creative-imaging.png"
     },
     "plugin.json": {
-      "sha256": "7e7c3f198857b7b6c192ac014f08eb2a6ea80bd3b9843269f52c371e45176d16",
+      "sha256": "f906df459b2d84c90c3e9a2a41110b2f5818129e5e20b90617d2c9bb60ae3018",
       "source": "plugins/creative-imaging/plugin.json"
     },
     "skills/comfyui-workflow/SKILL.md": {
@@ -76,5 +80,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

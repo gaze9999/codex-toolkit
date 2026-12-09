@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "5c35178a798dc355727ad582ca19b88697c22a6bd550fc62c14d2c2541dd0d30",
+      "sha256": "67f8793770a820d87f43c020346a312c4a26df9456898066a19d1630e37c79da",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "6a653a35e1569a84c3f3d038da78faabe5859eae7774179a84409110fe0eb3b4",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-game-development.png"
     },
     "plugin.json": {
-      "sha256": "35433cae5d04db9104e924f4ce592abe231289f439f0eea1db383edb84812b1f",
+      "sha256": "c1d552c3007561b0d501d7c2ffe48eb27d8aaa7187b9834fe23f69e20b87fc3f",
       "source": "plugins/game-development/plugin.json"
     },
     "skills/game-balance-simulation/SKILL.md": {
@@ -72,5 +76,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

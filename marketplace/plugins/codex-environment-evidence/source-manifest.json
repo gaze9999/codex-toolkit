@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "d09275cf10206155ef264741f8d5fb53878e4d22a40252bad8700d41c26a0dc4",
+      "sha256": "aa361eb279c95219a116d49c096efb3b2fa531391dd42665a820e8b1d51fc59d",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "e2db59fb26f333142a590433eab5ff2e2f389313a015d837b95c03d366759b21",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-environment-evidence.png"
     },
     "plugin.json": {
-      "sha256": "267ce9fe640331b1da826fd4f1f6665f262075cf984f1d262556498061f465c5",
+      "sha256": "66707d6414af1e64f62ce19e0f8c662d4438a80e6088b7eda00417b32f82680b",
       "source": "plugins/environment-evidence/plugin.json"
     },
     "skills/maintainability-review/SKILL.md": {
@@ -182,5 +186,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.10.4"
+  "version": "0.10.5"
 }

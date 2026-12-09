@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "c4c55cdff8421b0e9d2f133a85b9cfeea2ab45556a3b6abfaa9dde4d4a1150d9",
+      "sha256": "07794c7158e28fa331b469f8c150b6ee841e37c2f0c14e825094a566c938a550",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "f533625f0b50cb802820dec22a325888537c86f6cb92d6dea57d74290c2d213c",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-frontend-engineering.png"
     },
     "plugin.json": {
-      "sha256": "d08b4b33087025aee2f9cc5eb7b522ee5f10ee972e7adf1f28d69753f1c563f0",
+      "sha256": "460d75b6422e20263eff9d2c1a04195ff95ef0a242fb0f2f7f52b8d323be5b46",
       "source": "plugins/frontend-engineering/plugin.json"
     },
     "resources/references/angular-style.md": {
@@ -195,5 +199,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.12.2"
+  "version": "0.12.3"
 }

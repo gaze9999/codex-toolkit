@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "83d634c18ce3cd5418cbe68967919b039d35e7f67e99882907de54e5e37acc69",
+      "sha256": "8b993f32029efc5a67865af9e643b20216e779b2a33b8c54cc0677bda56b2354",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "3cd045a82743061ac4eb36e2e8586af2b1a917c952f8fb4814e10588a9d0c3a2",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-interface-quality.png"
     },
     "plugin.json": {
-      "sha256": "a9dd84291d3faaee47b3f0b0d73f28035f21702aa5ea17ca7ce0ce0780fa9232",
+      "sha256": "26a706f4cf9951229d7921e9d01c7812ba5d4466907b612f81c94ac78ad5b922",
       "source": "plugins/interface-quality/plugin.json"
     },
     "skills/accessibility-engineering/SKILL.md": {
@@ -168,5 +172,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

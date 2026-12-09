@@ -4,10 +4,10 @@
   },
   "description": "設計介面互動, 實作無障礙與多語支援, 並以瀏覽器驗證操作流程",
   "displayName": "介面品質",
-  "homepage": "https://github.com/gaze9999/codex-toolkit",
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-interface-quality",
   "icon": "./assets/codex-interface-quality.png",
   "license": "MIT",
   "name": "codex-interface-quality",
   "repository": "https://github.com/gaze9999/codex-toolkit",
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "1d718018b6c4fed0646bfe0698bf28975aa23e0844e2b1395fde4db96e34250a",
+      "sha256": "e2a6888110e465db05c1f67480754139d87bb8ce37d1f29a04f90ff97d2d1673",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "dc1097b2ecfa6f68dec6e72c2b7d81490ce989756982935f480a158a5ed56d5d",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-multilingual-proofreading.png"
     },
     "plugin.json": {
-      "sha256": "23b01767320c84e48dcc5289aafa11b9cc7b3986feede8103ca5f7d9d213fa6a",
+      "sha256": "bcd415a3c793737041055914051162dfd21a111ad098f14bca8e09dac20bb1a3",
       "source": "plugins/multilingual-proofreading/plugin.json"
     },
     "resources/proofreading/authored-style.cjs": {
@@ -115,5 +119,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.2.15"
+  "version": "0.2.16"
 }

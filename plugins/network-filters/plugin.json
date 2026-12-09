@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-network-filters",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "維護 AdGuard、uBlock、DNS 與 hosts 的封鎖與改寫規則",
   "author": {
     "name": "gaze9999"
@@ -13,11 +13,13 @@
         "displayName": "過濾規則",
         "shortDescription": "維護 AdGuard、uBlock、DNS 與 hosts 的封鎖與改寫規則",
         "brandColor": "#EF8A3C",
-        "websiteURL": "https://github.com/gaze9999/codex-toolkit",
+        "websiteURL": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-network-filters",
         "logo": "./assets/codex-network-filters.png",
-        "composerIcon": "./assets/codex-network-filters.png"
+        "composerIcon": "./assets/codex-network-filters.png",
+        "developerName": "gaze9999",
+        "defaultPrompt": "檢查這條過濾規則是否會誤擋同網域的圖片, 用範例網址驗證"
       }
     }
   },
-  "homepage": "https://github.com/gaze9999/codex-toolkit"
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-network-filters"
 }

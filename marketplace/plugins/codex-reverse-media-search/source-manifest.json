@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "6591bc8930bb025c30dd4386cff5cf572c54bfc7b14f1cb6254155cf901d6403",
+      "sha256": "fbae846aa32fc8ea682b9d60569895d46ebc3f0c12ef3252e442c7eeae1ae26b",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "e64c03a7bec9e1947888653910007a4f35af1c53ac8f4761612a27d9e473e30b",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-reverse-media-search.png"
     },
     "plugin.json": {
-      "sha256": "3b767c7a65fda1058c3a310f35fa0e297e4ec3d6fafc967b4727bf86559f1c69",
+      "sha256": "11b8a22848ddda1df41ef122893fe20895a7d0fe6108eef86b1304ac7aa889da",
       "source": "plugins/reverse-media-search/plugin.json"
     },
     "skills/reverse-media-search/SKILL.md": {
@@ -60,5 +64,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.1"
+  "version": "0.1.2"
 }

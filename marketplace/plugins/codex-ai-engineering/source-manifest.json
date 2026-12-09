@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "e8da8bc37f8114b987ee69f44ca8e00241745677252c40f1b770e9b769f6807b",
+      "sha256": "e42bba560ce035fedff549af4eb05d84d55f644d2bc543042cdcb75e30edc6ad",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "f717f1e3e2140354c9a829c2592fd59a71b8f377169dd060c54fbce0f94f7c18",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-ai-engineering.png"
     },
     "plugin.json": {
-      "sha256": "37fbbb29b1e4d1ca1c1279843b1b023def46452de4fce75adc70ed7f61449fd3",
+      "sha256": "af657da3dafe826c2b431010435851deb38a9d7e6198c1a0b8b06ba1f297b842",
       "source": "plugins/ai-engineering/plugin.json"
     },
     "skills/ai-application-engineering/SKILL.md": {
@@ -66,5 +70,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.9"
+  "version": "0.1.10"
 }

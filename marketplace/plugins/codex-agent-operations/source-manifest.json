@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "1ed7e869e6c29c7e8e48798dbb11e1429f8d464d4627cec40de1e22cfd3e9e7c",
+      "sha256": "eb0ba6e012f9bc239db2ff991370fee4777c1c8187d276103b35a4c72717daf7",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "113a9df07af875aadce4ab51a71c3461511789a555e268acf7ce0b4cc3cad952",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-agent-operations.png"
     },
     "plugin.json": {
-      "sha256": "241b959503e9ed7f5f361f89ef8a06d65d11b1fc8a528b5e606c5f0e428dc3a5",
+      "sha256": "80ecfed8843f6e7a8988eee894da3e092149796d6c65b1d870929fbe8c3c6e5d",
       "source": "plugins/agent-operations/plugin.json"
     },
     "skills/agent-artifact-audit/SKILL.md": {
@@ -78,5 +82,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "225a6d40a9a33ea9c1e0c5f64ce2c0cfc071bd90f8484a91fe8a8c21069068b9",
+      "sha256": "6ff26c24cac9f1b45090be520234d3fa062df5a32f5b74744f12764c70494c31",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "d1aae1044ba8900fc4b10a435d0084bc747d227b2009f60e7427ece48c671583",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-system-design.png"
     },
     "plugin.json": {
-      "sha256": "eff9326d045cfb8e0ad5b7fd9ae186af6c31bbec755dd5174b512fee1c4ca70e",
+      "sha256": "d5f91bc4a24c1ca3fa4c801547720753603852f9b303f651567c02e5512e288c",
       "source": "plugins/system-design/plugin.json"
     },
     "skills/system-design-analysis/SKILL.md": {
@@ -48,5 +52,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

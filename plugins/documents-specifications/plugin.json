@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-documents-specifications",
-  "version": "0.13.2",
+  "version": "0.13.3",
   "description": "擷取本機文件、維護規格與既有文件、產出 PDF/DOCX/Markdown 交付物、維護 README 與授權檔",
   "author": {
     "name": "gaze9999"
@@ -15,9 +15,11 @@
         "logo": "./assets/codex-documents-specifications.png",
         "composerIcon": "./assets/codex-documents-specifications.png",
         "brandColor": "#EF8A3C",
-        "websiteURL": "https://github.com/gaze9999/codex-toolkit"
+        "websiteURL": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-documents-specifications",
+        "developerName": "gaze9999",
+        "defaultPrompt": "把這份規格整理成開發摘要, 保留需求依據、限制與驗收條件"
       }
     }
   },
-  "homepage": "https://github.com/gaze9999/codex-toolkit"
+  "homepage": "https://github.com/gaze9999/codex-toolkit/tree/main/marketplace/plugins/codex-documents-specifications"
 }

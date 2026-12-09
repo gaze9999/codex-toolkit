@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "9d02a5dd46e05fca5aa68c242a54157552916b8de1cf0a05224391ef6ed3472c",
+      "sha256": "24244cd8d5c02385685ef580f36269231df00d35537c79fa56c61a4c4837a519",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "70dac3a59a321926fd44ddafbfc47b07fe5baaa7055a956ec8d2a56e99379456",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-network-filters.png"
     },
     "plugin.json": {
-      "sha256": "b5ec2c97aff95709855364b3673f323680fd0f964d112c7e78ae338a48992982",
+      "sha256": "116aaf27cd23815dfb46d046d2b26d8b1c48529939486af9ea5de53f2b1d540a",
       "source": "plugins/network-filters/plugin.json"
     },
     "skills/network-filter-rules/SKILL.md": {
@@ -48,5 +52,5 @@
   "runtime_profiles": [],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.1.6"
+  "version": "0.1.7"
 }

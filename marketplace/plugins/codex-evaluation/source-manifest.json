@@ -1,7 +1,11 @@
 {
   "files": {
     ".claude-plugin/plugin.json": {
-      "sha256": "7b6633ea5e52bb0513798228614d55606254d072518ca860762b36a7a91f2c35",
+      "sha256": "bb36f48409649643e11f8a7eba8ab2f4055e983aa99dec29c199e93a62bf2729",
+      "source": null
+    },
+    "EXAMPLES.md": {
+      "sha256": "1f89ae4ab3db0f49180d8be638c5059a67c51520dfc428a680014946f748c7f2",
       "source": null
     },
     "LICENSE": {
@@ -13,7 +17,7 @@
       "source": "assets/branding/plugins/codex-evaluation.png"
     },
     "plugin.json": {
-      "sha256": "443cade3ed1e6888f3e9155c4f20276f6ee980f0fbbdfb85338213f5f17b2bb5",
+      "sha256": "fb806b379366759444fa721cde8b4a8bb7aa805dd1316ecbd84ddac2d31016bf",
       "source": "plugins/evaluation/plugin.json"
     },
     "skills/decisions-evaluation/SKILL.md": {
@@ -122,5 +126,5 @@
   ],
   "source_state": "canonical-file-hashes",
   "toolkit_version": "0.53.2",
-  "version": "0.2.4"
+  "version": "0.2.5"
 }
